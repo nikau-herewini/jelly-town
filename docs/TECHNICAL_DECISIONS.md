@@ -4,6 +4,8 @@
 
 T01-T20 were confirmed on 2026-11-30. See the [architecture](ARCHITECTURE.md) for the integrated design and the [validation plan](VALIDATION_PLAN.md) for P01-P06. The choices below are accepted design directions, not implementation authorisation. In particular, T19's proposed official-admin layout still requires validation.
 
+**Validation status:** At Phase 3 intake, the choices below remain accepted but not yet tested by the prototypes. The [validation report](VALIDATION_REPORT.md) tracks evidence separately from decision history; preflight inventory does not validate a decision.
+
 ## T01 - Frontend technology stack
 
 **Status:** Accepted (2026-11-30). Deployment, playback and performance claims still require validation.
