@@ -1,0 +1,78 @@
+# Jelly Town
+
+**Your media. Your world.**
+
+Jelly Town is a planned cozy, game-inspired alternative web client for [Jellyfin](https://jellyfin.org/). It transforms your accessible media library into a procedurally generated, explorable low-poly town, where movies become cinemas, television series become studios, albums become record shops, and books become bookshops.
+
+Jelly Town is an independent project and is not officially affiliated with or endorsed by Jellyfin.
+
+## Project status
+
+Product design is defined. The initial development milestone is **v0.1 — The First Street**, a polished movie-focused vertical slice. The features below describe the intended product, not verified functionality in a released build.
+
+## Product vision
+
+- Explore a charming town from a first-person perspective.
+- Discover distinctive media buildings inspired by metadata and original artwork.
+- Browse and play media through contextual pixel-art-inspired panels.
+- Use JellyPad for direct search, browsing, navigation and playback without walking through the town.
+- Enjoy simulated weather, friendly Jelly residents and automatically personalised spaces as later milestones arrive.
+- Participate in shared media playback through supported Jellyfin SyncPlay capabilities in a later release.
+
+## Architecture principles
+
+Jelly Town is a frontend-only, stateless drop-in replacement for Jellyfin's web directory.
+
+- No additional production backend, database, companion service or Jellyfin plugin.
+- No Jelly Town-specific persistent state anywhere, including browser storage and Jellyfin custom preferences. Only necessary login state may persist locally.
+- Standard Jellyfin operations such as playback reporting, favourites, playlists and supported SyncPlay are permitted for their intended purposes.
+- World generation is deterministic for equivalent inputs and generator versions; all application-specific runtime state is held in memory.
+- No mandatory external services, runtime AI, analytics or advertising.
+- Media access and playback take precedence over optional game-like features.
+
+See [PRD.md](PRD.md), especially Decision 00 (Section 2), for the authoritative requirements.
+
+## Roadmap
+
+| Milestone | Focus |
+| --- | --- |
+| v0.1 — The First Street | Movie-only vertical slice, procedural cinemas, exploration and playback |
+| v0.2 — The Growing Town | Additional media types, districts, JellyPad, search and fast travel |
+| v0.3 — The Living Town | Weather, time, NPCs and environmental activity |
+| v0.4 — A Place Called Home | Automatically personalised homes and media-derived achievements |
+| v0.5 — Movie Night | Supported SyncPlay and immersive playback |
+| v1.0 — Welcome to Jelly Town | Accessibility, scalability, browser support and polish |
+
+See [the roadmap](docs/ROADMAP.md) for details. Milestones are not delivery commitments.
+
+## Installation and development
+
+The planned distribution methods are static release archives, Docker packaging with the existing Jellyfin backend, and source builds. Installation should preserve server configuration, accounts and media data, and allow restoration of the official web client. Access to the official administration interface is planned, subject to packaging and compatibility validation.
+
+Verified build commands, installation instructions, supported server versions and browser requirements will be documented once the implementation is established. Do not replace a working Jellyfin web directory without retaining a restorable copy.
+
+## Project documentation
+
+| Document | Purpose |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Coding-agent instructions |
+| [PRD.md](PRD.md) | Authoritative product requirements |
+| [Design](docs/DESIGN.md) | World and experience design |
+| [Building design](docs/design/BUILDING_DESIGN.md) | Procedural architecture guidelines |
+| [UI design](docs/design/UI_DESIGN.md) | Interaction and interface guidelines |
+| [Branding](docs/design/BRANDING.md) | Visual identity and naming |
+| [Roadmap](docs/ROADMAP.md) | Milestones and priorities |
+| [Decisions](docs/DECISIONS.md) | Product decisions and rationale |
+| [Acceptance criteria](docs/ACCEPTANCE_CRITERIA.md) | Verification and quality requirements |
+
+Jelly Workshop is an internal development tool for procedural content and visual evaluation, not a production dependency. A public Demo Town is planned using fictional or appropriately licensed content.
+
+## Contributing
+
+Contributions should respect Decision 00 and the current milestone. Architectural components, build-time content packs, accessibility, performance and documentation are welcome areas for future contributions. Ensure that contributed code and assets have compatible licences and appropriate attribution.
+
+## Licence
+
+Independently authored Jelly Town code is intended to be released under the [MIT License](LICENSE). Third-party code and assets, including any bundled official Jellyfin web client, retain their respective licences and obligations. Compatibility and attribution must be reviewed before distribution.
+
+Jelly Town is intended to remain free and optionally donation-supported.
