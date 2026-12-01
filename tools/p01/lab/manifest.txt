@@ -1,0 +1,22 @@
+# Pinned package manifest for the disposable P01 lab.
+# Columns: source | package | version | filename | sha256
+# Sources: jellyfin (repo.jellyfin.org, signed) | debian (deb.debian.org bookworm main, signed)
+# Verify each download against the sha256 here before extraction.
+
+jellyfin	jellyfin	12.4+deb12	jellyfin_12.4+deb12_all.deb	8672a1c403d3cdf114e2fd770cad83ae09ad170181c2c3997b8348814c66d451
+jellyfin	jellyfin-server	12.4+deb12	jellyfin-server_12.4+deb12_amd64.deb	18936ab3ae48b49d412301421b4b6eaee3dd25455adf7d3b429024f8c4e9032e
+jellyfin	jellyfin-web	12.4+deb12	jellyfin-web_12.4+deb12_all.deb	0a676b7498b808f3a56282b45c0204e22d1eeb20968b00d1528d8da7143ac0ca
+jellyfin	jellyfin-ffmpeg8	8.1.3-2-bookworm	jellyfin-ffmpeg8_8.1.3-2-bookworm_amd64.deb	75558a2282c6f6f3ce88dd10e87c4b4d3af4736a1a1c812a57c1c57f849b58f6
+debian	libjemalloc2	5.3.0-1	libjemalloc2_5.3.0-1_amd64.deb	a4117c23c5c8acf6c9678a6cb086f000b79476369da7efe8a78a70826956ad3d
+debian	libbluray2	1:1.3.4-1	libbluray2_1.3.4-1_amd64.deb	41781aa7af257a7c5083b2b9c4564e02a760361ce332dbc1313ffcf6a0958993
+debian	libudfread0	1.1.2-1	libudfread0_1.1.2-1_amd64.deb	93169ca95de3825c5ebda01db79f800fa1c5c4820ac5c760e1234e590d7b4c7b
+debian	libopenmpt0	0.6.9-1	libopenmpt0_0.6.9-1_amd64.deb	69c1de4890044359551e4874b230f7ff8b0568687988582ba996d41af602d711
+debian	libvorbisfile3	1.3.7-1	libvorbisfile3_1.3.7-1_amd64.deb	68f84034ae1c9fa0ab6a45f5b6c406a50faae4421f0d78874260aefa2df68efc
+debian	libvpx7	1.12.0-1+deb12u5	libvpx7_1.12.0-1+deb12u5_amd64.deb	7d8fada67fc9e11a08304499fe5beb7f809194d284202b9c9f1a0b8e54b90db4
+debian	libwebpmux3	1.2.4-0.2+deb12u1	libwebpmux3_1.2.4-0.2+deb12u1_amd64.deb	cc7d04d56ff8112ef5ed94050b0a440a9b4cea9d1d6f97e2a4016c8cc042c2f1
+debian	libx264-164	2:0.164.3095+gitbaee400-3	libx264-164_0.164.3095+gitbaee400-3_amd64.deb	2b9f0d79ab1dccc10c24963c1debaf5a37d839bdba369ac358deefd1a7d56a12
+debian	libx265-199	3.5-2+b1	libx265-199_3.5-2+b1_amd64.deb	9cd87d1b0c56f34f51bcbe8bdb55ebb45dd08ce6c0c6ff2dc77378bac3f64cc0
+debian	libnuma1	2.0.16-1	libnuma1_2.0.16-1_amd64.deb	639e1ab6bd66ead40db8a22c332d7199679fa22db261cac34444eb8eb4c17dda
+debian	libzvbi0	0.2.41-1+deb12u1	libzvbi0_0.2.41-1+deb12u1_amd64.deb	b16e63009c643c71136fefa227c77e6d88609a2ac273091b43ce363d1dedf492
+debian	libzvbi-common	0.2.41-1+deb12u1	libzvbi-common_0.2.41-1+deb12u1_all.deb	2115a125736144bc46bec2c185a24e4fd67b392f1b069950f4f45f11633de0e1
+debian	ocl-icd-libopencl1	2.3.1-1	ocl-icd-libopencl1_2.3.1-1_amd64.deb	ddd8509c0430545173752bed272c7f44f8b5f7d125265b20456207aaefbb52c8

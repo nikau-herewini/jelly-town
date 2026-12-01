@@ -1,0 +1,3 @@
+# Generated crash dumps must never be committed.
+core
+core.*
