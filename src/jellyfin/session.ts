@@ -61,6 +61,8 @@ export class JellyfinSession implements Session {
   private readonly ctx: AdapterContext;
   private readonly permitted = new Map<string, PermittedMeta>();
   private readonly playbacks = new Map<string, PlaybackContext>();
+  // A track index is relative to a server media source, not to a movie in general.
+  private readonly sourceForItem = new Map<string, string>();
   private epoch = 0;
   private closed = false;
 
@@ -114,6 +116,7 @@ export class JellyfinSession implements Session {
     this.epoch += 1;
     this.permitted.clear();
     this.playbacks.clear();
+    this.sourceForItem.clear();
   }
 
   async page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number }> {
@@ -213,6 +216,9 @@ export class JellyfinSession implements Session {
           subtitleStreamIndex: choice.subtitleIndex ?? -1,
           maxStreamingBitrate: MAX_STREAMING_BITRATE,
           playbackInfoDto: {
+            MediaSourceId: this.sourceForItem.get(id),
+            AudioStreamIndex: choice.audioIndex,
+            SubtitleStreamIndex: choice.subtitleIndex ?? -1,
             DeviceProfile: makeDeviceProfile(),
             EnableDirectPlay: true,
             EnableDirectStream: false,
@@ -242,12 +248,10 @@ export class JellyfinSession implements Session {
 
     const sourceId = source.Id as string;
     const playMethod = resolvePlayMethod(source);
-    if (playMethod === 'DirectPlay' && source.Protocol !== MediaProtocol.File) {
-      // A remote URL source is not a local file; it cannot be served by the static
-      // file stream endpoint and must not be exposed as a direct-play URL.
-      throw mediaError('unsupported', 'remote source cannot be direct-played');
+    if (playMethod === 'DirectPlay' && (source.Protocol !== MediaProtocol.File || source.SupportsDirectPlay !== true)) {
+      throw mediaError('unsupported', 'direct play requires a supported local file');
     }
-    if (playMethod === 'Transcode' && source.SupportsTranscoding === false) {
+    if (playMethod === 'Transcode' && source.SupportsTranscoding !== true) {
       // With DirectStream and video stream copy disabled, this source cannot be
       // video-encoded and is therefore a remux-only source we must not guess about.
       throw mediaError('unsupported', 'remux-only source is not supported');
@@ -276,6 +280,7 @@ export class JellyfinSession implements Session {
       subtitleUrl,
     };
 
+    this.sourceForItem.set(id, sourceId);
     this.playbacks.set(playSessionId, {
       itemId: id,
       sourceId,
@@ -367,12 +372,16 @@ export class JellyfinSession implements Session {
     }
   }
 
+  forgetLogin(): void {
+    if (this.ctx.authStore.get()?.token === this.api.accessToken) this.ctx.authStore.remove();
+  }
+
   async logout(): Promise<boolean> {
     if (this.closed) return true;
     const api = this.api;
     this.fence();
     // Clear local credentials immediately; remote revocation is attempted below.
-    this.ctx.authStore.remove();
+    this.forgetLogin();
     let remoteConfirmed = false;
     try {
       await getSessionApi(api).reportSessionEnded();
@@ -386,12 +395,15 @@ export class JellyfinSession implements Session {
 
   invalidate(): void {
     this.fence();
-    this.ctx.authStore.remove();
+    this.forgetLogin();
     this.api.update({ accessToken: '' });
   }
 
   private buildStreamUrl(itemId: string, sourceId: string, source: MediaSourceInfo, playMethod: PlayMethod): string {
     if (playMethod === 'DirectPlay') {
+      // The native element follows redirects. CSP constrains origin, not a subpath.
+      // Do not issue a native credentialed URL for a prefixed installation in P01.
+      if (this.ctx.installation.apiPathPrefix) throw mediaError('unsupported');
       const raw = this.api.getUri(`/Videos/${itemId}/stream`, {
         static: 'true',
         mediaSourceId: sourceId,
@@ -404,10 +416,7 @@ export class JellyfinSession implements Session {
     if (typeof transcodingUrl !== 'string' || transcodingUrl.length === 0) {
       throw mediaError('unsupported', 'missing stream endpoint');
     }
-    const raw = this.api.getUri(transcodingUrl);
-    const url = this.credentialUrl(raw);
-    assertSafeInstallationUrl(url, this.ctx.installation);
-    return url;
+    return this.cleanUrl(this.api.getUri(transcodingUrl)).toString();
   }
 
   private buildSubtitleUrl(source: MediaSourceInfo, subtitleIndex?: number): string | undefined {
@@ -421,10 +430,7 @@ export class JellyfinSession implements Session {
     );
     const deliveryUrl = stream?.DeliveryUrl;
     if (typeof deliveryUrl !== 'string' || deliveryUrl.length === 0) return undefined;
-    const raw = this.api.getUri(deliveryUrl);
-    const url = this.credentialUrl(raw);
-    assertSafeInstallationUrl(url, this.ctx.installation);
-    return url;
+    return this.cleanUrl(this.api.getUri(deliveryUrl)).toString();
   }
 
   /** Stop the active HLS encoder for this device and play session (VOD teardown). */
@@ -439,20 +445,23 @@ export class JellyfinSession implements Session {
     });
   }
 
-  /** Put the token in the query only for the native media element; strip it elsewhere. */
+  private cleanUrl(raw: string): URL {
+    const url = assertSafeInstallationUrl(raw, this.ctx.installation);
+    for (const k of [...url.searchParams.keys()]) if (/^(api_?key|access_?token)$/i.test(k)) url.searchParams.delete(k);
+    return url;
+  }
+
+  /** Put the token in the query only for the native media element. */
   private credentialUrl(absoluteUrl: string): string {
-    const url = new URL(absoluteUrl);
-    url.searchParams.delete('api_key');
-    url.searchParams.delete('ApiKey');
+    const url = this.cleanUrl(absoluteUrl);
     url.searchParams.set('ApiKey', this.api.accessToken);
     return url.toString();
   }
 
   /** Auth-safe same-installation request construction (header, never query). */
   private mediaRequest(rawUrl: string, init: RequestInit): Request {
-    const url = assertSafeInstallationUrl(rawUrl, this.ctx.installation);
-    url.searchParams.delete('api_key');
-    url.searchParams.delete('ApiKey');
+    this.activeEpoch();
+    const url = this.cleanUrl(rawUrl);
     const headers = new Headers(init?.headers);
     headers.set('Authorization', this.api.authorizationHeader);
     // Always fail closed on redirects, even if a caller omitted the option.

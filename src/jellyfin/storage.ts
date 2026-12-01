@@ -23,9 +23,10 @@ function isAuthRecord(value: unknown): value is AuthRecord {
   if (typeof value !== 'object' || value === null) return false;
   const record = value as Partial<AuthRecord>;
   return (
-    typeof record.token === 'string' &&
-    typeof record.serverId === 'string' &&
-    typeof record.deviceId === 'string'
+    Object.keys(record).length === 3 &&
+    typeof record.token === 'string' && record.token.length > 0 &&
+    typeof record.serverId === 'string' && record.serverId.length > 0 &&
+    typeof record.deviceId === 'string' && record.deviceId.length > 0
   );
 }
 

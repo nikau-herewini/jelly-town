@@ -64,7 +64,9 @@ async function playback(h,title,method){const pg=h.pg,log=h.log,id=await openIte
   check(reports[0].kind==='start' && reports[0].method===method && end.kind==='stop' && reports.filter(r=>r.kind==='start').length===1 && reports.some(r=>r.kind==='progress' && r.paused) && end.ticks>=85e7 && reports.every(r=>r.item===id && r.session===source?.play && source?.ids.includes(r.source) && r.status>=200 && r.status<300),'Incorrect report sequence, position or identity');
   stats.segments=new Set(log.segments.slice(iSegment).filter(s=>s.kind==='segment'&&s.auth&&s.status>=200&&s.status<300).map(s=>s.segment)).size;stats.firstSegmentResponseMs=Math.round((log.segments.slice(iSegment).find(s=>s.kind==='segment')?.ms??t)-t)||null;stats.playbackInfoMs=Math.round((source?.ms??t)-t);
   check(stats.serverMethod===method,'Actual server method did not match selected path');if(method==='Transcode')check(tr && !tr.IsVideoDirect && stats.segments>=2,'No corroborated video encoder or authorised segments');
-  stats.stopSeconds=end.ticks/1e7;const stockResult=await oracles.b.resume(title);stats.stock=stockResult;stats.deltaSeconds=+Math.abs(stockResult.observedSeconds-stats.stopSeconds).toFixed(3);check(stats.deltaSeconds<=5,'Stock resumed position exceeds five-second tolerance');
+  await wait(async()=>!(await api('/Sessions',{token:admin})).some(s=>s.Id===serverSession.Id && s.NowPlayingItem?.Id===id),'Server still shows diagnostic playback after stop');stats.sessionCleared=true;
+  if(method==='Transcode'){await wait(()=>log.cleanup.some(r=>r.play===end.session && r.status===204),'Missing accepted encoder cleanup');stats.encodingRelease=204;}
+  stats.stopSeconds=end.ticks/1e7;const stockResult=await oracles.b.resume(title);stats.stock=stockResult;stats.deltaSeconds=+Math.abs(stockResult.observedSeconds-stats.stopSeconds).toFixed(3);check(stats.deltaSeconds<=5 && Math.abs(stockResult.savedSeconds-stats.stopSeconds)<=5,'Stock resumed position exceeds five-second tolerance');
   return {observations:method};}
 let h;
 try {

@@ -14,9 +14,9 @@ export function storageProbe() {
   }finally{inspecting=false;}};
 }
 export function networkProbe(page,origin) {
-  const requests=[],reports=[],pages=[],art=[],segments=[],sources=[],sessions=[],problem=[],pending=new Set();
+  const cleanup=[],requests=[],reports=[],pages=[],art=[],segments=[],sources=[],sessions=[],problem=[],pending=new Set();
   const diag=msg=>{if(/[?&](?:api_?key|access_?token)=[^\s&]+|Token="[^"\s]+"/i.test(msg))problem.push('credential-bearing diagnostic');};
-  page.on('console',m=>diag(m.text()));page.on('pageerror',e=>{diag(e.message);problem.push('uncaught page error');});
+  page.on('console',m=>{diag(m.text());diag(m.location().url??'');});page.on('pageerror',e=>{diag(e.message);problem.push('uncaught page error');});
   page.on('request',r=>{const u=new URL(r.url());if(!['http:','https:'].includes(u.protocol))return;const path=u.pathname;
     if(u.origin!==origin){problem.push('unexpected origin');return;}
     // Retain only known route classes in summaries. Actual item/source/session IDs stay in RAM for matching.
@@ -27,6 +27,7 @@ export function networkProbe(page,origin) {
   });
   page.on('response',r=>{
     const job=(async()=>{const req=r.request(),u=new URL(r.url()),p=u.pathname,ms=performance.now();if(u.origin!==origin)return;
+      if(p==='/Videos/ActiveEncodings' && req.method()==='DELETE')cleanup.push({play:u.searchParams.get('playSessionId'),status:r.status()});
       if(/^\/Users\/AuthenticateByName$/i.test(p) && r.ok()) {const result=await r.json();sessions.push(result.SessionInfo?.DeviceId);}
       if(/^\/Items$/i.test(p) && r.ok()){const res=await r.json(); pages.push({start:Number(u.searchParams.get('startIndex')),limit:Number(u.searchParams.get('limit')),items:(res.Items??[]).map(i=>({id:i.Id,title:i.Name,year:i.ProductionYear,genres:i.Genres??[],tag:!!i.ImageTags?.Primary,hash:i.ImageBlurHashes?.Primary?.[i.ImageTags?.Primary]??null}))});}
       if(/\/PlaybackInfo$/i.test(p)&&r.ok()){const d=await r.json();sources.push({item:p.split('/')[2],play:d.PlaySessionId,ids:d.MediaSources?.map(s=>s.Id)??[],ms});}
@@ -34,5 +35,5 @@ export function networkProbe(page,origin) {
       if(/^\/videos\/.+\.(?:m3u8|ts|m4s|mp4)$/i.test(p)) {segments.push({kind:p.endsWith('.m3u8')?'playlist':'segment',segment:p,auth:!!req.headers().authorization || [...u.searchParams.keys()].some(k=>['api_key','apikey'].includes(k.toLowerCase())),status:r.status(),ms});}
     })().catch(()=>{if(!page.isClosed())problem.push('unreadable observation');});pending.add(job);job.finally(()=>pending.delete(job));
   });
-  return {requests,reports,pages,art,segments,sources,sessions,problem,drain:()=>Promise.all([...pending])};
+  return {cleanup,requests,reports,pages,art,segments,sources,sessions,problem,drain:()=>Promise.all([...pending])};
 }

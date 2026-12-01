@@ -3,10 +3,12 @@ import { join } from 'node:path';
 export async function resumeAndTracks({h,title,method,openItem,dir,check,wait,knownStop,test,stats}) {
   const {pg}=h,vid=pg.locator('video'),tid=k=>pg.getByTestId(k);
   const resumed=await test('app-resume-'+method,async()=>{
+    const ix=h.log.reports.length;
     await openItem(h,title);await tid('resume').click();
     await pg.waitForFunction(()=>{const v=document.querySelector('video');return v && !v.paused && v.getVideoPlaybackQuality().totalVideoFrames>=4 && !v.seeking && v.currentTime>1;},null,{timeout:15_000});
     const t=await vid.evaluate(v=>{v.pause();return v.currentTime;});stats.appResumeSeconds=t;
     await vid.screenshot({path:join(dir,'resume-'+method+'.png')});
+    await wait(()=>h.log.reports.slice(ix).some(r=>r.kind==='progress' && r.paused && Math.abs(r.ticks/1e7-t)<=1 && r.status===204),'No accepted absolute progress for resumed session');
     check(Math.abs(t-knownStop)<=5,'Application did not resume on the absolute movie timeline');
     await vid.evaluate(v=>v.play());return {positionSeconds:t};
   });

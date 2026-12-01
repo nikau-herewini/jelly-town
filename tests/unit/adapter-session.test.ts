@@ -94,6 +94,17 @@ describe('login and remembered auth', () => {
     expect(store.get()).toBeNull();
   });
 
+  it('drops its opt-in synchronously without removing a subsequent login during delayed teardown', async () => {
+    const {session,store,mock}=await setup({remember:true});
+    session.forgetLogin();
+    expect(store.get()).toBeNull();
+    const next={deviceId:'new-device',serverId:SERVER_ID,token:'other-issued-token'};
+    store.set(next);
+    mock.post('/Sessions/Logout',()=>({data:undefined}));
+    await session.logout();
+    expect(store.get()).toEqual(next);
+  });
+
   it('does not persist by default', async () => {
     const { store } = await setup({ remember: false });
     expect(store.get()).toBeNull();
@@ -349,7 +360,7 @@ describe('negotiate()', () => {
       { index: 2, kind: 'subtitle', label: 'English' },
     ]);
     expect(plan.subtitleUrl).toContain('/Videos/m1/src-1/Subtitles/2/Stream.vtt');
-    expect(plan.subtitleUrl).toContain('ApiKey=token-secret');
+    expect(plan.subtitleUrl).not.toContain(TOKEN);
   });
 
   it('requests a full VOD timeline and reports a video transcode', async () => {
@@ -389,7 +400,9 @@ describe('negotiate()', () => {
     expect(plan.timelineOriginTicks).toBe(0);
     const url = new URL(plan.url);
     expect(url.pathname).toBe('/videos/m1/master.m3u8');
-    expect(url.searchParams.get('ApiKey')).toBe(TOKEN);
+    expect(url.searchParams.get('ApiKey')).toBeNull();
+    await session.negotiate('m1', { startTicks: 600_000_000, audioIndex: 1 }, new AbortController().signal);
+    expect(mock.requests.at(-1)?.body).toMatchObject({MediaSourceId: 'src-2', AudioStreamIndex: 1});
   });
 
   it('reports a streaming endpoint as Transcode without codec guessing', async () => {

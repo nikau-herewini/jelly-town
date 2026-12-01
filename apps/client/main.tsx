@@ -334,6 +334,7 @@ function App() {
 
   async function invalidateSession(message: string) {
     const { session, player } = teardownSession();
+    session?.forgetLogin();
     setLoginMessage({ kind: 'expired', text: message });
     setLoginRetry(false);
     setLoginBusy(false);
@@ -357,6 +358,8 @@ function App() {
 
   async function logout() {
     const { session, player } = teardownSession();
+    const logoutEpoch = epochRef.current;
+    session?.forgetLogin();
     setLoginMessage(null);
     setLoginRetry(false);
     setLoginBusy(false);
@@ -371,7 +374,7 @@ function App() {
     }
     if (session) {
       const ok = await session.logout().catch(() => false);
-      if (ok === false) {
+      if (ok === false && epochRef.current === logoutEpoch) {
         setLoginMessage({
           kind: 'network',
           text: 'Signed out locally. The server could not be reached, so remote sign-out was not confirmed.',

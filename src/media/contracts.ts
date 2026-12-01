@@ -26,6 +26,8 @@ export interface Session extends MediaOps {
   page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number }>;
   poster(id: string, signal: AbortSignal): Promise<Blob>;
   setWatched(id: string, watched: boolean): Promise<void>;
+  // Drop only this session's opt-in record before awaiting any final playback reports.
+  forgetLogin(): void;
   // Fence future calls and clear local credentials immediately; return false if remote logout failed.
   logout(): Promise<boolean>;
   // Confirmed invalid login, not a network outage.

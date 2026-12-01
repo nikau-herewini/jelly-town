@@ -166,6 +166,7 @@ function playbackInfoResponse() {
         {
           Id: 'src-1',
           Container: 'mp4',
+          Protocol: 'File',
           SupportsDirectPlay: true,
           SupportsDirectStream: true,
           SupportsTranscoding: true,
@@ -332,6 +333,24 @@ async function login(page: Page, username: string, password = 'pw'): Promise<voi
 const alpha = (): FixtureMovie => ({ id: 'a1', title: 'Alpha', year: 2021, genres: ['Action'], primaryTag: 'tag-a1' });
 const beta = (): FixtureMovie => ({ id: 'a2', title: 'Beta', year: 2022, genres: ['Drama'], primaryTag: 'tag-a2' });
 const bravo = (): FixtureMovie => ({ id: 'b1', title: 'Bravo', year: 2023, genres: ['Comedy'], primaryTag: 'tag-b1' });
+
+test('native media cannot follow a redirect outside the root installation origin', async ({ page }) => {
+  const state = newState(); state.catalogues.alice = [alpha()];
+  await installMock(page,state);
+  let redirects = 0, foreignRequests = 0;
+  await page.route('http://127.0.0.1:18999/**', route => { foreignRequests++; return route.abort(); });
+  await page.route('**/Videos/*/stream?**', route => {
+    redirects++;
+    return route.fulfill({ status:302, headers:{location:'http://127.0.0.1:18999/refused.mp4'} });
+  });
+  await page.goto(ENTRY); await login(page,'alice');
+  await page.evaluate(() => document.addEventListener('securitypolicyviolation', event => {
+    if (event.effectiveDirective === 'media-src') document.body.dataset.mediaBlocked = 'true';
+  }));
+  await page.getByTestId('movie-select-a1').click(); await page.getByTestId('play').click();
+  await expect(page.locator('body')).toHaveAttribute('data-media-blocked','true');
+  expect(redirects).toBeGreaterThan(0); expect(foreignRequests).toBe(0);
+});
 
 test.describe('auth fixture states', () => {
   test('logs in by name and shows the account, paging and a real poster', async ({ page }) => {
