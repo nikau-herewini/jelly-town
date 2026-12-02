@@ -10,6 +10,8 @@ Jelly Town is an independent project and is not officially affiliated with or en
 
 Product design is defined. The initial development milestone is **v0.1 — The First Street**, a polished movie-focused vertical slice. The features below describe the intended product, not verified functionality in a released build.
 
+The first [technical validation experiment](docs/validation/P01-jellyfin/RESULTS.md) tested a restricted movie round trip against a disposable Jellyfin installation. Its diagnostic page is not a drop-in release. See the [Phase 3 tracker](docs/VALIDATION_REPORT.md) for what has and has not been tested.
+
 ## Product vision
 
 - Explore a charming town from a first-person perspective.

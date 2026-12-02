@@ -1,0 +1,30 @@
+{
+  "name": "jelly-town",
+  "version": "0.0.0-p01",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:client": "vite build",
+    "test": "vitest run --config vitest.config.ts",
+    "test:browser": "playwright test --config tests/browser.config.ts",
+    "test:p01:real": "node tools/p01/measure.mjs"
+  },
+  "dependencies": {
+    "@jellyfin/sdk": "1.0.2",
+    "axios": "1.21.1",
+    "hls.js": "1.7.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}

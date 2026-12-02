@@ -4,7 +4,9 @@
 
 T01-T20 were confirmed on 2026-11-30. See the [architecture](ARCHITECTURE.md) for the integrated design and the [validation plan](VALIDATION_PLAN.md) for P01-P06. The choices below are accepted design directions, not implementation authorisation. In particular, T19's proposed official-admin layout still requires validation.
 
-**Validation status:** At Phase 3 intake, the choices below remain accepted but not yet tested by the prototypes. The [validation report](VALIDATION_REPORT.md) tracks evidence separately from decision history; preflight inventory does not validate a decision.
+**Validation status:** The [validation report](VALIDATION_REPORT.md) tracks evidence separately from decision history. At Phase 3 intake no prototype had run. The original decision text below records the requirements at acceptance, not current test results.
+
+**P01 evidence update ([run and limits](validation/P01-jellyfin/RESULTS.md)):** T03's auth, restricted movie projection and T13's direct/HLS playback/reporting pass for the named root installation, browser and synthetic sources. T04 has account-fencing evidence, not view-continuity evidence. T10 has tagged poster/hash counts, not a validated palette or GPU budget. T01/T02/T18 have a checked non-3D build and real/fixture test separation. T19 has a verified root installation identity only: deployment, prefix, proxy, admin, upgrade and rollback are not tested. No decision is promoted to universal compatibility or production readiness.
 
 ## T01 - Frontend technology stack
 
