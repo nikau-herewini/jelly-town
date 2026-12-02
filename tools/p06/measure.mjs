@@ -1,0 +1,43 @@
+// Run against the fixed, verified, disposable installation. Refuse mocks and arbitrary targets.
+import {execFileSync} from 'node:child_process';import {readFileSync,writeFileSync} from 'node:fs';import {join} from 'node:path';
+import {prepare,backend,proxy} from './runtime.mjs';import {snapshot,check} from './control.mjs';
+import {launch,profile,appGates,residue,tid,login,logout,stockLogin} from './browser.mjs';import {probeOfficialAdmin,probeOfficialLimited,officialStorage} from './official.mjs';import {names,titles} from '../p01/lab-guard.mjs';
+const [layout='official']=process.argv.slice(2);check(['official','fallback'].includes(layout)&&process.argv.length<=3,'Specify official or fallback');
+const lab=prepare(),{browser,close}=await launch();const record={layout,utc:new Date().toISOString(),revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),browser:browser.version(),packageReceipts:{},cases:{}};
+const officialPath=layout==='official'?'web/official/index.html':'web/stock.html';
+function stage(op){const args=['tools/p06/lab/web.mjs',op,...(['assemble','reapply'].includes(op)?[layout]:[])];const info=JSON.parse(execFileSync(process.execPath,args,{encoding:'utf8'}));record.packageReceipts[op]=JSON.parse(readFileSync(info.receipt,'utf8'));return info.webdir;}
+function failReason(e){return e.safe?e.message:e.name==='TimeoutError'?'Timed out waiting for required state':`Runner or integration error (${e.name})`;}
+async function test(name,fn){try{const data=await fn();record.cases[name]={status:'PASS',...data};console.log(name,'PASS');return true;}catch(e){record.cases[name]={status:'FAIL',reason:failReason(e)};console.log(name,'FAIL',record.cases[name].reason);return false;}}
+const credentials=role=>({username:names[role],password:lab.state.passwords[role]});const expected={serverName:lab.state.serverName,serverId:lab.state.serverId,libraryNames:['Shared','Restricted','Empty'].map(n=>'P01 '+n+' Library')};
+let baseline;
+async function stateCheck(){const now=await snapshot(lab);baseline??=now;check(now.digest===baseline.digest,'Semantic baseline changed');return now;}
+async function installed(path,mode,web,fn){const addr=await lab.serve(web,mode);try{check(addr===path,'Wrong deployment address');await fn();}finally{await lab.shutdown();}}
+async function switchToLimited(pg){await logout(pg);await login(pg,lab.state,'b');await tid(pg,'movie-list').getByText(titles[0],{exact:true}).waitFor();check(!await tid(pg,'official-dashboard').count()&&!await tid(pg,'details').count(),'Stale admin role or details');for(let i=0;i<3;i++){await tid(pg,'movie-list').getByText(titles[i],{exact:true}).waitFor();check(!await pg.getByText(titles[3],{exact:true}).count(),'Stale admin-only movie');if(i<2)await tid(pg,'pager-next').click();}check(!await tid(pg,'pager-next').isEnabled(),'Unexpected fourth limited-user page');return true;}
+async function officialGates(id,base,web){
+  const h=await profile(browser,base,web);try{h.setLabel('mixed');const pg=await h.c.newPage();await pg.goto(base+'/web/');await login(pg,lab.state,'admin');await tid(pg,'official-dashboard').waitFor();
+    // Select actual admin-only data before the transition, not a vacant view.
+    for(let i=0;i<3;i++){await tid(pg,'movie-list').getByText(titles[i],{exact:true}).waitFor();await tid(pg,'pager-next').click();}
+    await tid(pg,'movie-list').getByText(titles[3],{exact:true}).waitFor();await pg.locator('[data-testid^="movie-select-"]').click();await tid(pg,'details').waitFor();
+    await test(id+'-dashboard',async()=>{const result=await probeOfficialAdmin({context:h.c,jtPage:pg,baseUrl:base,officialPath,admin:credentials('admin'),expected});const switched=await result.afterSwitch(()=>switchToLimited(pg));await h.drain();const b=h.summary('mixed');check(!b.credentialNavigation&&!b.credentialBoundary&&!b.externalSockets,'Official credential or socket boundary failed');return {...result.evidence,switched,externalAttempts:b.external,outsidePrefix:b.outsidePrefix};});
+  }finally{await h.c.close();}
+  const limited=await profile(browser,base,web);try{limited.setLabel('limited');const pg=await limited.c.newPage();await pg.goto(base+'/web/index.html');await login(pg,lab.state,'b');await test(id+'-limited',async()=>{const result=await probeOfficialLimited({context:limited.c,jtPage:pg,baseUrl:base,officialPath,limited:credentials('b')});const b=limited.summary('limited');check(!b.credentialNavigation&&!b.credentialBoundary&&!b.externalSockets,'Official limited boundary failed');return {...result,externalAttempts:b.external,outsidePrefix:b.outsidePrefix};});}finally{await limited.c.close();}
+}
+async function cycle(which,mode,stock,candidate,restored){const base=mode==='root'?backend:proxy+'/family';const id=which+'-'+mode;
+  const warm=await profile(browser,base,candidate);let pg;try{
+    await installed(base,mode,stock,async()=>{await test(id+'-before',stateCheck);pg=await warm.c.newPage();await test(id+'-preused-stock',async()=>{const result=await stockLogin(pg,base,lab.state);return {...result,stockStores:await officialStorage(pg)};});});
+    await installed(base,mode,candidate,async()=>{
+      const fresh=await profile(browser,base,candidate);try{const cleanPg=await fresh.c.newPage();await test(id+'-clean',()=>appGates(fresh,cleanPg,lab.state));}finally{await fresh.c.close();}
+      await test(id+'-preused',async()=>{check(record.cases[id+'-preused-stock']?.status==='PASS','No qualified prior stock session');return appGates(warm,pg,lab.state);});
+      await officialGates(id,base,candidate);await test(id+'-after',stateCheck);
+    });
+  }finally{await warm.c.close();}
+  await installed(base,mode,restored,async()=>{await test(id+'-rollback',async()=>{const h=await profile(browser,base,restored);try{const pg=await h.c.newPage();return {...await stateCheck(),...await stockLogin(pg,base,lab.state)};}finally{await h.c.close();}});});
+}
+try{
+  const original=stage('init');stage('backup');const candidate=stage('assemble'),restored=stage('restore');
+  for(const mode of ['root','prefix'])await cycle('replacement',mode,original,candidate,restored);
+  if(Object.values(record.cases).every(c=>c.status==='PASS')){const stock=stage('reinstall'),reapplied=stage('reapply');for(const mode of ['root','prefix'])await cycle('reapply',mode,stock,reapplied,restored);}else record.reapply='NOT TESTED: initial layout did not pass';
+}catch(e){record.interrupted=failReason(e);console.log('Run interrupted:',record.interrupted);process.exitCode=1;}
+finally{try{await lab.shutdown();}finally{await close();}
+  if(!Object.keys(record.cases).length||Object.values(record.cases).some(c=>c.status!=='PASS'))process.exitCode=1;
+  for(const dst of [join(lab.work,'measurement.json'),join(lab.dir,'p06-runtime','latest-'+layout+'.json')])writeFileSync(dst,JSON.stringify(record,null,2)+'\n',{mode:0o600});}

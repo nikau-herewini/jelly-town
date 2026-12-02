@@ -88,6 +88,7 @@ interface UserIdentity {
   Id?: string;
   Name?: string | null;
   ServerId?: string | null;
+  Policy?: { IsAdministrator?: unknown } | null;
 }
 
 function readUser(data: unknown): UserIdentity {
@@ -134,7 +135,7 @@ class JellyfinConnection implements Connection {
     if (typeof user.Id !== 'string' || user.Id.length === 0) {
       throw mediaError('malformed', 'missing user id');
     }
-    return new JellyfinSession(this.ctx, api, user.Id, user.Name ?? '', record.deviceId);
+    return new JellyfinSession(this.ctx, api, user.Id, user.Name ?? '', record.deviceId, user.Policy?.IsAdministrator === true);
   }
 
   async login(username: string, password: string, remember: boolean): Promise<Session> {
@@ -180,7 +181,10 @@ class JellyfinConnection implements Connection {
       throw mediaError('malformed', 'missing user id');
     }
 
-    const session = new JellyfinSession(this.ctx, api, user.Id, user.Name ?? '', deviceId);
+    if (user.ServerId && user.ServerId !== this.ctx.installation.serverId) {
+      throw mediaError('unsafe', 'current user server identity mismatch');
+    }
+    const session = new JellyfinSession(this.ctx, api, user.Id, user.Name ?? '', deviceId, user.Policy?.IsAdministrator === true);
 
     if (remember) {
       const record: AuthRecord = {

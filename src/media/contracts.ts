@@ -23,6 +23,8 @@ export interface MediaOps {
 }
 export interface Session extends MediaOps {
   readonly name: string;
+  readonly isAdministrator: boolean;
+  verifyAdministrator(signal: AbortSignal): Promise<boolean>;
   page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number }>;
   poster(id: string, signal: AbortSignal): Promise<Blob>;
   setWatched(id: string, watched: boolean): Promise<void>;

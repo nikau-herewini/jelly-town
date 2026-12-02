@@ -36,7 +36,7 @@ function deferred<T>(): { promise: Promise<T>; resolve: (value: T) => void } {
   return { promise, resolve };
 }
 
-async function setup(options: { remember?: boolean; deviceIdFactory?: () => string } = {}): Promise<{
+async function setup(options: { remember?: boolean; deviceIdFactory?: () => string; prefix?: string; policy?: unknown } = {}): Promise<{
   mock: MockAxios;
   store: ReturnType<typeof createMemoryStore>;
   session: Awaited<ReturnType<Awaited<ReturnType<typeof connect>>['login']>>;
@@ -44,14 +44,16 @@ async function setup(options: { remember?: boolean; deviceIdFactory?: () => stri
 }> {
   const mock = createMockAxios();
   const store = createMemoryStore();
-  mock.get('/System/Info/Public', () => ({ data: PUBLIC_INFO }));
-  mock.post('/Users/AuthenticateByName', () => ({
-    data: { AccessToken: TOKEN, ServerId: SERVER_ID, User: { Id: USER_ID, Name: 'Alice' } },
+  const prefix = options.prefix ?? '';
+  const entry = `https://host${prefix}/web/p01.html`;
+  mock.get(prefix + '/System/Info/Public', () => ({ data: PUBLIC_INFO }));
+  mock.post(prefix + '/Users/AuthenticateByName', () => ({
+    data: { AccessToken: TOKEN, ServerId: SERVER_ID, User: { ...USER, Policy: { IsAdministrator: true } } },
   }));
-  mock.get('/Users/Me', () => ({ data: USER }));
+  mock.get(prefix + '/Users/Me', () => ({ data: { ...USER, Policy: options.policy } }));
 
-  const connection = await connect('https://host/web/p01.html', {
-    baseUrl: 'https://host/web/p01.html',
+  const connection = await connect(entry, {
+    baseUrl: entry,
     axiosInstance: mock.instance,
     authStore: store,
     deviceIdFactory: options.deviceIdFactory,
@@ -68,6 +70,22 @@ describe('login and remembered auth', () => {
     expect(auth?.method).toBe('post');
     expect(auth?.body).toEqual({ Username: 'alice', Pw: 'pw' });
     // Password must be sent only in this one request body and never retained in a record.
+  });
+
+  it.each([undefined, null, {}, { IsAdministrator: 'true' }, { IsAdministrator: 1 }, { IsAdministrator: false }])(
+    'rejects unverified admin policy %j at login and restore', async (policy) => {
+      const { session, connection } = await setup({ remember: true, policy });
+      expect(session.isAdministrator).toBe(false);
+      expect((await connection.restore())?.isAdministrator).toBe(false);
+    },
+  );
+
+  it('recognizes only the verified current-user admin policy and rechecks it on restore', async () => {
+    const { session, connection, mock } = await setup({ remember: true, policy: { IsAdministrator: true } });
+    expect(session.isAdministrator).toBe(true);
+    expect((await connection.restore())?.isAdministrator).toBe(true);
+    mock.get('/Users/Me', () => ({ data: USER }));
+    expect((await connection.restore())?.isAdministrator).toBe(false);
   });
 
   it('binds the issued token before validating the current user', async () => {
@@ -296,6 +314,43 @@ describe('poster()', () => {
 });
 
 describe('negotiate()', () => {
+  it.each(['/videos/m1/master.m3u8', '/family/videos/m1/master.m3u8'])(
+    'requests encoded HLS under /family for server endpoint %s', async (endpoint) => {
+      const { session, mock } = await setup({ prefix: '/family' });
+      const signal = new AbortController().signal;
+      mock.get('/family/Items', () => ({ data: { Items: [movieDto()], TotalRecordCount: 1 } }));
+      await session.page(0, 1, signal);
+      mock.post('/family/Items/m1/PlaybackInfo', (req) => {
+        expect(req.url.searchParams.get('enableDirectPlay')).toBe('false');
+        expect(req.body).toMatchObject({
+          EnableDirectPlay: false, EnableDirectStream: false, EnableTranscoding: true, AllowVideoStreamCopy: false,
+        });
+        return { data: {
+          PlaySessionId: 'ps-family',
+          MediaSources: [{ Id: 'src-family', SupportsTranscoding: true, TranscodingSubProtocol: 'hls',
+            TranscodingUrl: endpoint + '?api_key=server-token&VideoCodec=h264' }],
+        } };
+      });
+      const plan = await session.negotiate('m1', { startTicks: 0 }, signal);
+      expect(plan.method).toBe('Transcode');
+      expect(plan.url).toBe('https://host/family/videos/m1/master.m3u8?VideoCodec=h264');
+      const media = plan.mediaRequest(plan.url, {});
+      expect(media.headers.get('Authorization')).toContain(`Token="${TOKEN}"`);
+      expect(media.redirect).toBe('error');
+      expect(() => plan.mediaRequest('https://host/videos/m1/segment.ts', {})).toThrow();
+    },
+  );
+
+  it('never builds native direct media under /family even if the server offers it', async () => {
+    const { session, mock } = await setup({ prefix: '/family' });
+    const signal = new AbortController().signal;
+    mock.get('/family/Items', () => ({ data: { Items: [movieDto()], TotalRecordCount: 1 } }));
+    await session.page(0, 1, signal);
+    mock.post('/family/Items/m1/PlaybackInfo', () => ({ data: {
+      PlaySessionId: 'ps-family', MediaSources: [{ Id: 'src-family', Protocol: 'File', SupportsDirectPlay: true }],
+    } }));
+    await expect(session.negotiate('m1', { startTicks: 0 }, signal)).rejects.toMatchObject({ code: 'unsupported' });
+  });
   it('builds a credentialed direct-play plan with tracks and timeline origin 0', async () => {
     const { session, mock } = await setup();
     mock.get('/Items', () => ({ data: { Items: [movieDto()], TotalRecordCount: 1 } }));
