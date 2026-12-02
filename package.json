@@ -14,7 +14,9 @@
     "build:p06:fallback": "vite build --mode p06-fallback",
     "test:p06:real": "node tools/p06/measure.mjs",
     "test:p06:upgrade-seed": "node tools/p06/upgrade-seed.mjs",
-    "test:p06:upgrade": "node tools/p06/measure.mjs official --upgrade"
+    "test:p06:upgrade": "node tools/p06/measure.mjs official --upgrade",
+    "test:p06:upgrade-seed:stable": "node tools/p06/upgrade-seed.mjs --stable-path",
+    "test:p06:upgrade:stable": "node tools/p06/measure.mjs official --stable-path-upgrade"
   },
   "dependencies": {
     "@jellyfin/sdk": "1.0.2",

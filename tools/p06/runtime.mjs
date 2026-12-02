@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { spawn, execFileSync } from 'node:child_process';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { requireLab, readPrivate } from '../p01/lab-guard.mjs';
+import { stateInventory } from './offline-backup.mjs';
 export const backend = 'http://127.0.0.1:18798',
   proxy = 'http://127.0.0.1:18799';
 const nginxDeb = 'nginx_1.22.1-9+deb12u9_amd64.deb',
@@ -79,19 +80,23 @@ function ownerOnly(path) {
     realpathSync(path) === path && s.isDirectory() && s.uid === process.getuid() && !(s.mode & 0o077)
   );
 }
-export function prepare(upgrade = false) {
+export function prepare(upgrade = false, stable = false) {
+  if (stable && !upgrade) throw Error('Stable data paths require a one-shot upgrade seed');
   process.umask(0o077);
   const dir = requireLab();
   let seed = dir,
     handoff;
   if (upgrade) {
-    const lower = join(dir, 'p06-upgrade');
+    const lower = join(dir, stable ? 'p06-upgrade-stable' : 'p06-upgrade');
     if (!ownerOnly(lower) || listeners(18802).length)
       throw Error('Lower-version experiment must be private and offline');
     handoff = readPrivate(lower, 'handoff.json');
     if (
       handoff.version !== '12.2.0' ||
-      !/^[A-Za-z0-9][\w-]*$/.test(handoff.seed) ||
+      !/^seed-[A-Za-z0-9]+$/.test(handoff.seed) ||
+      handoff.webPackageSha256 !== 'f34f8a1520fc0a112e249931596bb6d7d24a1a183ad6eee9189e7df60da3f976' ||
+      handoff.serverPackageSha256 !==
+        'efc5c695b739b6db2f9cfb26f4ba34ac21de001935bbe7ef234f6c402688a7ff' ||
       handoff.stockVerified !== true ||
       !/^[a-f\d]{64}$/.test(handoff.baseline?.digest)
     )
@@ -103,6 +108,23 @@ export function prepare(upgrade = false) {
     )
       throw Error('Unsafe upgrade seed');
   }
+  const verifyBackup = () => {
+    if (!stable) return;
+    const backup = stateInventory(join(seed, 'backup12.2'));
+    if (
+      handoff.purpose !== 'one-shot-forward-upgrade' ||
+      backup.sha256 !== handoff.offlineBackup?.sha256 ||
+      backup.files !== handoff.offlineBackup?.files ||
+      !backup.files
+    )
+      throw Error('Unqualified offline backup');
+    return backup;
+  };
+  const marker = join(seed, 'forward-12.4.started');
+  if (stable && existsSync(marker))
+    throw Error('Stable seed was already used; never downgrade or rerun on it');
+  if (stable && verifyBackup().sha256 !== stateInventory(seed).sha256)
+    throw Error('Seed differs from its offline backup');
   const state = readPrivate(seed, 'accounts.json');
   if (existsSync(join(dir, 'server.pid')) || listeners(18796).length)
     throw Error('Stop the P01 lab before copying its database');
@@ -114,7 +136,9 @@ export function prepare(upgrade = false) {
     throw Error('Unexpected P06 private runtime');
   // Each invocation gets its own server data; the original P01 database/config are never opened by this server.
   const work = mkdtempSync(join(root, 'run-'));
-  for (const n of ['config', 'data']) cpSync(join(seed, n), join(work, n), { recursive: true });
+  const serverState = stable ? seed : work;
+  if (!stable)
+    for (const n of ['config', 'data']) cpSync(join(seed, n), join(work, n), { recursive: true });
   for (const n of ['home', 'tmp', 'cache', 'log', 'nginx-tmp']) mkdirSync(join(work, n));
   const deb = join(root, nginxDeb);
   if (!existsSync(deb))
@@ -154,7 +178,8 @@ export function prepare(upgrade = false) {
       join(dir, 'sysroot/usr/lib/x86_64-linux-gnu'),
   };
   const child = {};
-  let mode;
+  let mode,
+    claimed = false;
   const address = () => (mode === 'prefix' ? proxy + '/family' : backend);
   async function shutdown() {
     try {
@@ -195,15 +220,25 @@ export function prepare(upgrade = false) {
     const template = readFileSync('tools/p01/lab/config/network.xml', 'utf8')
       .replaceAll('18796', '18798')
       .replace('<BaseUrl />', mode === 'prefix' ? '<BaseUrl>/family</BaseUrl>' : '<BaseUrl />');
-    writeFileSync(join(work, 'config/network.xml'), template);
     if (listeners(18798).length || listeners(18799).length) throw Error('Test port occupied');
+    if (stable && !claimed) {
+      if (listeners(18802).length || stateInventory(seed).sha256 !== verifyBackup().sha256)
+        throw Error('Stable seed is not offline and unchanged');
+      writeFileSync(
+        marker,
+        'Forward migration to 12.4.0; never open this state with the older binary.\n',
+        { flag: 'wx', mode: 0o600 },
+      );
+      claimed = true;
+    }
+    writeFileSync(join(serverState, 'config/network.xml'), template);
     child.server = spawnPrivate(
       jf,
       [
         '--datadir',
-        join(work, 'data'),
+        join(serverState, 'data'),
         '--configdir',
-        join(work, 'config'),
+        join(serverState, 'config'),
         '--cachedir',
         join(work, 'cache'),
         '--logdir',
@@ -250,5 +285,5 @@ export function prepare(upgrade = false) {
     await shutdown();
     throw Error('Failed to qualify isolated deployment listener and public JSON');
   }
-  return { dir, work, state, address, serve, verify, shutdown, handoff };
+  return { dir, work, state, address, serve, verify, shutdown, handoff, verifyBackup };
 }

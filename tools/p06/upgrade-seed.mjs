@@ -1,6 +1,6 @@
 // Development only. Prepare fresh 12.2 state for an offline upgrade; never open existing server state.
 import {
-  closeSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, openSync,
+  closeSync, copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, openSync,
   readFileSync, readdirSync, readlinkSync, realpathSync, statSync, writeFileSync,
 } from 'node:fs';
 import { basename, join } from 'node:path';
@@ -13,6 +13,7 @@ import { chromium } from '@playwright/test';
 import { names, readPrivate, requireLab, titles } from '../p01/lab-guard.mjs';
 import { login, logout, tid } from './browser.mjs';
 import { check, digest, snapshot } from './control.mjs';
+import { stateInventory } from './offline-backup.mjs';
 
 const port = 18802;
 const address = 'http://127.0.0.1:18802';
@@ -30,6 +31,20 @@ function owned(path, type, privateMode = true) {
 }
 function write(path, data) { writeFileSync(path, data, { flag: 'wx', mode: 0o600 }); }
 function json(path, data) { write(path, JSON.stringify(data, null, 2) + '\n'); }
+
+function offlineBackup(work) {
+  check(!sockets().length, 'Cannot back up while the seed port is listening');
+  const original = stateInventory(work);
+  const dst = join(work, 'backup12.2');
+  mkdirSync(dst, { mode: 0o700 });
+  owned(dst, 'dir');
+  for (const n of ['config', 'data']) cpSync(join(work, n), join(dst, n), { recursive: true, force: false, errorOnExist: true });
+  for (const measured of [stateInventory(work), stateInventory(dst)]) {
+    check(original.files > 0 && measured.files === original.files && measured.sha256 === original.sha256, 'Offline backup differs from seed config/data');
+  }
+  return original;
+}
+
 function run(cmd, args, timeout = 30_000) {
   return execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout });
 }
@@ -370,10 +385,12 @@ async function smoke(lab, work, web, useStock) {
 
 async function main() {
   process.umask(0o077);
-  check(process.getuid() !== 0 && process.argv.length === 2, 'Run as an unprivileged user without arguments');
+  const args = process.argv.slice(2);
+  const stable = args.length === 1 && args[0] === '--stable-path';
+  check(process.getuid() !== 0 && (args.length === 0 || stable), 'Run as an unprivileged user with no arguments or --stable-path');
   const dir = requireLab();
   check(!sockets().length, 'Seed port is already occupied');
-  const root = join(dir, 'p06-upgrade');
+  const root = join(dir, stable ? 'p06-upgrade-stable' : 'p06-upgrade');
   try { mkdirSync(root, { mode: 0o700 }); } catch (e) { if (e.code !== 'EEXIST') throw e; }
   owned(root, 'dir');
   const handoff = join(root, 'handoff.json');
@@ -422,12 +439,20 @@ async function main() {
     const before = await snapshot(lab);
     check(before.digest === baseline.digest, 'Lower web smoke changed the semantic baseline');
     await lab.stop();
+    let stableHandoff = {};
+    if (stable) {
+      check(candidateVerified, 'Stable-path handoff requires the lower candidate smoke');
+      phase = '12.2 stable-path offline backup';
+      stableHandoff = { purpose: 'one-shot-forward-upgrade', offlineBackup: offlineBackup(work) };
+      console.log('Verified offline config/data backup:', stableHandoff.offlineBackup.files, 'files.');
+    }
     json(join(work, 'receipt.json'), { ...receipt, stockLibrary: true, candidateRoot: candidateVerified, cleanShutdown: true,
       sentinel: { role: 'a', watched: titles[0], progress: titles[1], positionTicks: position } });
     json(join(work, 'snapshot.json'), before);
     // Publish the completion marker only after successful shutdown and all seed checks.
     json(handoff, { version: fromVersion, seed: basename(work), baseline: before, stockVerified: true, candidateVerified,
-      webPackageSha256: receipt.packages['jellyfin-web'].sha256, serverPackageSha256: receipt.packages['jellyfin-server'].sha256 });
+      webPackageSha256: receipt.packages['jellyfin-web'].sha256, serverPackageSha256: receipt.packages['jellyfin-server'].sha256,
+      ...stableHandoff });
     console.log('Qualified 12.2.0 seed stopped cleanly. Semantic BEFORE digest:', before.digest);
     console.log('Offline handoff:', work, '(config/, data/, media/, accounts.json, snapshot.json, receipt.json)');
   } catch (e) {

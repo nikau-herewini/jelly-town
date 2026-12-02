@@ -8,12 +8,13 @@ import { launch, profile, appGates, residue, tid, login, logout, stockLogin } fr
 import { probeOfficialAdmin, probeOfficialLimited, officialStorage } from './official.mjs';
 import { names, titles } from '../p01/lab-guard.mjs';
 const [layout = 'official', transition] = process.argv.slice(2);
-const upgrade = transition === '--upgrade';
+const stable = transition === '--stable-path-upgrade';
+const upgrade = stable || transition === '--upgrade';
 check(
   ['official', 'fallback'].includes(layout) && process.argv.length <= 4 && (!transition || upgrade),
-  'Specify layout and optional --upgrade',
+  'Specify layout and optional --upgrade or --stable-path-upgrade',
 );
-const lab = prepare(upgrade),
+const lab = prepare(upgrade, stable),
   { browser, close } = await launch();
 const record = {
   layout,
@@ -58,6 +59,7 @@ const expected = {
 let baseline = lab.handoff?.baseline;
 if (upgrade)
   record.upgrade = {
+    dataPaths: stable ? 'unchanged' : 'relocated offline copy',
     from: lab.handoff.version,
     to: '12.4.0',
     baseline: lab.handoff.baseline,
@@ -70,6 +72,13 @@ async function stateCheck() {
   const now = await snapshot(lab);
   baseline ??= now;
   check(now.digest === baseline.digest, 'Semantic baseline changed');
+  if (stable)
+    check(
+      now.libraryIds === 3 &&
+        now.readerAFirstMovieWatched === true &&
+        now.readerASecondMovieResumeSeconds === 102,
+      'Missing migrated library IDs or media-state sentinel',
+    );
   return now;
 }
 async function installed(path, mode, web, fn) {
@@ -254,6 +263,8 @@ try {
 } finally {
   try {
     await lab.shutdown();
+    if (stable)
+      await test('offline-backup-after', () => ({ files: lab.verifyBackup().files, unchanged: true }));
   } finally {
     await close();
   }
@@ -261,7 +272,11 @@ try {
     process.exitCode = 1;
   for (const dst of [
     join(lab.work, 'measurement.json'),
-    join(lab.dir, 'p06-runtime', (upgrade ? 'upgrade-' : 'latest-') + layout + '.json'),
+    join(
+      lab.dir,
+      'p06-runtime',
+      (stable ? 'stable-upgrade-' : upgrade ? 'upgrade-' : 'latest-') + layout + '.json',
+    ),
   ])
     writeFileSync(dst, JSON.stringify(record, null, 2) + '\n', { mode: 0o600 });
 }

@@ -15,4 +15,24 @@ The command checks the real stock library in Chromium. The candidate check is a 
 
 A successful command stops the 12.2 server before writing private `handoff.json` under `$P01_LAB/p06-upgrade`. It names the seed and its before snapshot. The seed's `accounts.json` is private. A candidate smoke failure is recorded as `candidateVerified: false`; a stock, seed, or shutdown failure must not publish a handoff. Failed attempts are retained, and a completed handoff is never replaced by this command.
 
-For the upgrade, keep the seed offline. Copy its `config/` and `data/` into a new private runtime and use only the matching 12.4 binary and stock web package at first start. Keep the referenced seed `media/` paths available because Jellyfin uses absolute library locations. Compare the new snapshot with the private before snapshot. The seed itself is not evidence of a successful upgrade. Same-pin re-extraction also does not count as an upgrade.
+## Relocation control: 12.2 to 12.2
+
+1. Use a stopped default-mode seed and keep it offline. Read its private `handoff.json` for the seed directory and baseline. Copy `config/` and `data/` into a new private directory. Keep the referenced seed `media/` available at the existing path.
+2. Start the seed's verified 12.2 binary and matching stock web against the **copy**. Use the copy's `--configdir` and `--datadir`, fresh private `--cachedir` and `--logdir`, and only `127.0.0.1:18802`. Verify the child owns that exact listener, its executable and command line match, and the public endpoint reports version 12.2.0, the seed identity, and a completed wizard before sending credentials.
+3. Run `snapshot` from `tools/p06/control.mjs` with the copy's qualified listener and the private seed accounts. Compare the digest to the handoff. Inspect `/Library/VirtualFolders` with the temporary admin session to count missing `ItemId` fields. Report only aggregates. Sign out and stop the child cleanly.
+
+In the relocation control, all three `ItemId` fields were omitted even on the same 12.2 binary. The database retained those folder IDs and the original data-directory paths. The same omission appeared on a separate relocated copy started with 12.4. Accounts, title scopes, media IDs, and the watched/progress sentinel survived. A private diagnostic restored the handoff digest by filling only those three fields in memory; this was not an accepted normalization. Missing library IDs can affect clients, so the strict comparison remained failed.
+
+## Stable-path forward upgrade seed
+
+```sh
+npm run test:p06:upgrade-seed:stable
+```
+
+The stable mode creates a separate seed under `$P01_LAB/p06-upgrade-stable` and leaves the default seed untouched. It requires both the 12.2 stock library and the standalone candidate smoke to pass. After the server stops, the command copies `config/` and `data/` to `backup12.2/` within the seed and verifies the relative names and file bytes with `stateInventory` from `tools/p06/offline-backup.mjs`.
+
+The private stable `handoff.json` adds `purpose: "one-shot-forward-upgrade"` and `offlineBackup: {sha256, files}`. The digest covers the `config/` and `data/` trees together, and the count includes only regular files. It does not include account credentials, fixture bytes, or log files outside those trees.
+
+Only the stable seed's original `config/` and `data/` are intended for a single forward migration. Before starting the matched 12.4 server and stock web package, the consumer must verify the offline backup against the live directories and claim the private handoff exclusively. Use separate paths for logs and cache. Never start 12.2 on the consumed state or use the backup as a runtime. Do not touch the default relocation seed.
+
+A stable seed does not by itself demonstrate a successful migration. Compare the strict semantic baseline on 12.4 before any candidate test. A same-pin re-extraction does not count as a version upgrade.

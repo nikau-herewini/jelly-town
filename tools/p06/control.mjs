@@ -93,6 +93,7 @@ export async function snapshot(lab) {
     check(config.ServerName === lab.state.serverName, 'Configuration identity changed');
     summary.accounts = users.length;
     summary.libraries = lib.length;
+    summary.libraryIds = lib.filter((l) => typeof l.ItemId === 'string' && l.ItemId.length > 0).length;
   });
   for (const [role, count] of [
     ['a', 4],
@@ -121,6 +122,12 @@ export async function snapshot(lab) {
         ])
         .sort();
       summary[role] = count;
+      if (role === 'a') {
+        summary.readerAFirstMovieWatched =
+          rows.find((i) => i.Name === titles[0])?.UserData?.Played === true;
+        const ticks = rows.find((i) => i.Name === titles[1])?.UserData?.PlaybackPositionTicks;
+        summary.readerASecondMovieResumeSeconds = typeof ticks === 'number' ? ticks / 1e7 : null;
+      }
     });
   // The comparison includes IDs privately. Return only aggregate observations and an irreversible digest.
   return { ...summary, digest: digest(JSON.stringify(canonical)) };
