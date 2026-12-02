@@ -1,0 +1,547 @@
+{
+  "revision": "a49ef6a1f730211a54a11acdcba626b192d09c15",
+  "browser": "156.0.8078.108",
+  "utc": "2026-12-02T02:37:46.134Z",
+  "fixtureFiles": [
+    {
+      "title": "P01 Direct",
+      "bytes": 16609171,
+      "sha256": "29ce1a3b58695122c3481789d2138ad5fe5174bb583edf792aebf8ba46edd49d",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "360.000000"
+      }
+    },
+    {
+      "title": "P01 Encode",
+      "bytes": 40350780,
+      "sha256": "997edc84a0ba1fc933cc171053d34388caff59014366e31103295833fc9e4a08",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mpeg2video",
+          "codec_type": "video",
+          "width": 320,
+          "height": 180,
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "360.021000"
+      }
+    },
+    {
+      "title": "P01 No Poster",
+      "bytes": 16609171,
+      "sha256": "29ce1a3b58695122c3481789d2138ad5fe5174bb583edf792aebf8ba46edd49d",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "360.000000"
+      }
+    },
+    {
+      "title": "P01 Restricted",
+      "bytes": 16609171,
+      "sha256": "29ce1a3b58695122c3481789d2138ad5fe5174bb583edf792aebf8ba46edd49d",
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 320,
+          "height": 180
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio"
+        }
+      ],
+      "format": {
+        "duration": "360.000000"
+      }
+    }
+  ],
+  "cases": {
+    "stock-a": {
+      "status": "PASS",
+      "aliases": [
+        "P01 Direct",
+        "P01 Encode",
+        "P01 No Poster",
+        "P01 Restricted"
+      ]
+    },
+    "stock-b": {
+      "status": "PASS",
+      "aliases": [
+        "P01 Direct",
+        "P01 Encode",
+        "P01 No Poster"
+      ]
+    },
+    "held-account-switch": {
+      "status": "PASS",
+      "heldReached": 2,
+      "logoutHttpStatus": 204,
+      "releasedFulfilled": 2,
+      "releasedAborted": 0,
+      "bRowsAfterSwitch": 1,
+      "forbiddenRowsAfterSwitch": 0,
+      "aRowsAfterSwitch": 0,
+      "aPosterImagesAfterSwitch": 0,
+      "aDetailsAfterSwitch": 0,
+      "aPlayerAfterSwitch": 0,
+      "lateARowMutations": 0,
+      "lateDetailsMutations": 0
+    },
+    "catalogue-a": {
+      "status": "PASS",
+      "aliases": [
+        "P01 Direct",
+        "P01 Encode",
+        "P01 No Poster",
+        "P01 Restricted"
+      ],
+      "pages": 4,
+      "decodedPosters": 3,
+      "missingPosters": 1,
+      "primaryTags": 3,
+      "matchedHashes": 3,
+      "forbiddenRowsOrImageRequests": 0
+    },
+    "catalogue-b": {
+      "status": "PASS",
+      "aliases": [
+        "P01 Direct",
+        "P01 Encode",
+        "P01 No Poster"
+      ],
+      "pages": 3,
+      "decodedPosters": 2,
+      "missingPosters": 1,
+      "primaryTags": 2,
+      "matchedHashes": 2,
+      "forbiddenRowsOrImageRequests": 0
+    },
+    "memory-reload": {
+      "status": "PASS"
+    },
+    "remember-restore": {
+      "status": "PASS"
+    },
+    "revoked-restore": {
+      "status": "PASS"
+    },
+    "offline-logout": {
+      "status": "PASS"
+    },
+    "empty-library": {
+      "status": "PASS"
+    },
+    "watched": {
+      "status": "PASS"
+    },
+    "media-DirectPlay": {
+      "status": "PASS",
+      "observations": "DirectPlay"
+    },
+    "app-resume-DirectPlay": {
+      "status": "PASS",
+      "positionSeconds": 87.049006
+    },
+    "media-Transcode": {
+      "status": "PASS",
+      "observations": "Transcode"
+    },
+    "app-resume-Transcode": {
+      "status": "PASS",
+      "positionSeconds": 87.066573
+    },
+    "audio-selection": {
+      "status": "PASS",
+      "beforeHz": 439,
+      "afterHz": 879,
+      "fromSeconds": 87.360445,
+      "toSeconds": 87.704741
+    },
+    "subtitle-selection": {
+      "status": "PASS",
+      "seconds": 87.725932,
+      "cue": "P01 cue 17"
+    },
+    "post-media-storage": {
+      "status": "PASS",
+      "calls": {
+        "local.getItem.auth": 1,
+        "local.removeItem.auth": 1
+      },
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    "online-logout": {
+      "status": "PASS",
+      "logout": 204,
+      "oldSession": 401
+    },
+    "denied-playback": {
+      "status": "PASS",
+      "decodedFrames": 0,
+      "httpFailures": [],
+      "playbackInfoStatus": 200,
+      "refused": "No permitted source methods",
+      "visiblePlaybackError": true
+    },
+    "privacy-audit": {
+      "status": "PASS"
+    }
+  },
+  "observations": {
+    "DirectPlay": {
+      "encoderLogToSegmentMs": null,
+      "firstFrame": {
+        "ms": 111,
+        "mediaTime": 0
+      },
+      "serverMethod": "DirectPlay",
+      "encoder": null,
+      "advanceSeconds": 30.014,
+      "decodedFrames": 714,
+      "reports": [
+        {
+          "kind": "start",
+          "seconds": 0,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 5.22,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 10.266,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 15.314,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 20.36,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 25.407,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 85,
+          "paused": true,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 85,
+          "paused": true,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 85.188,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "stop",
+          "seconds": 87.049,
+          "status": 204
+        }
+      ],
+      "segments": 0,
+      "firstSegmentResponseMs": null,
+      "playbackInfoMs": 67,
+      "sessionCleared": true,
+      "stopSeconds": 87.049006,
+      "stock": {
+        "savedSeconds": 87.049006,
+        "observedSeconds": 87.049006
+      },
+      "deltaSeconds": 0,
+      "appResumeSeconds": 87.049006
+    },
+    "Transcode": {
+      "encoderLogToSegmentMs": 41,
+      "firstFrame": {
+        "ms": 261,
+        "mediaTime": 0.083333
+      },
+      "serverMethod": "Transcode",
+      "encoder": {
+        "videoCodec": "h264",
+        "isVideoDirect": false,
+        "audioCodec": "aac"
+      },
+      "advanceSeconds": 30.01,
+      "decodedFrames": 715,
+      "reports": [
+        {
+          "kind": "start",
+          "seconds": 0,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 4.957,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 10.003,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 15.051,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 20.097,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 25.144,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 85,
+          "paused": true,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 85,
+          "paused": true,
+          "status": 204
+        },
+        {
+          "kind": "progress",
+          "seconds": 85.175,
+          "paused": false,
+          "status": 204
+        },
+        {
+          "kind": "stop",
+          "seconds": 87.044,
+          "status": 204
+        }
+      ],
+      "segments": 78,
+      "firstSegmentResponseMs": 264,
+      "playbackInfoMs": 54,
+      "sessionCleared": true,
+      "encodingRelease": 204,
+      "stopSeconds": 87.043516,
+      "stock": {
+        "savedSeconds": 87.043516,
+        "observedSeconds": 87.064375
+      },
+      "deltaSeconds": 0.021,
+      "appResumeSeconds": 87.066573,
+      "defaultAudioHz": 439,
+      "selectedAudioHz": 879
+    }
+  },
+  "audits": [
+    {
+      "label": "default",
+      "calls": {
+        "local.getItem.auth": 1,
+        "local.removeItem.auth": 1
+      },
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    {
+      "label": "default-reload",
+      "calls": {
+        "local.getItem.auth": 1
+      },
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    {
+      "label": "remember",
+      "calls": {
+        "local.getItem.auth": 1,
+        "local.setItem.auth": 1
+      },
+      "local": 1,
+      "authFields": [
+        "deviceId",
+        "serverId",
+        "token"
+      ],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    {
+      "label": "revoked",
+      "calls": {
+        "local.getItem.auth": 1,
+        "local.removeItem.auth": 1
+      },
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    {
+      "label": "offline-logout",
+      "calls": {
+        "local.getItem.auth": 3,
+        "local.setItem.auth": 1,
+        "local.removeItem.auth": 1
+      },
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    {
+      "label": "after-media",
+      "calls": {
+        "local.getItem.auth": 1,
+        "local.removeItem.auth": 1
+      },
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    {
+      "label": "online-logout",
+      "calls": {
+        "local.getItem.auth": 3,
+        "local.removeItem.auth": 1
+      },
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    }
+  ],
+  "externalAttempts": 0,
+  "entrySha256": "9ca63f8a3ec7e9af0bf3126d4e1eb7d0ead7cbb158a7442bb9fb7777983a3bff",
+  "diagnostics": {},
+  "nonReadRoutes": [
+    "DELETE /UserPlayedItems/{id}",
+    "DELETE /Videos/ActiveEncodings",
+    "POST /Items/{id}/PlaybackInfo",
+    "POST /Sessions/Logout",
+    "POST /Sessions/Playing",
+    "POST /Sessions/Playing/Progress",
+    "POST /Sessions/Playing/Stopped",
+    "POST /UserPlayedItems/{id}",
+    "POST /Users/AuthenticateByName"
+  ],
+  "storageCalls": {
+    "local.getItem.auth": 20,
+    "local.removeItem.auth": 11,
+    "local.setItem.auth": 2
+  }
+}

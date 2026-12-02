@@ -1,6 +1,6 @@
 # P01 experiment: does a real movie round trip work?
 
-**Proposed; not executed.** Protocol: [validation plan, P01 gates 1-5](../../VALIDATION_PLAN.md). Results belong in the [validation report](../../VALIDATION_REPORT.md). This is a movie connectivity experiment, not a client release.
+**Original pre-run protocol, retained for comparison.** See the [execution results](RESULTS.md), [reproduction recipe](REPRODUCE.md) and [validation tracker](../../VALIDATION_REPORT.md). The [validation plan, P01 gates 1-5](../../VALIDATION_PLAN.md) governs. This is a movie connectivity experiment, not a client release.
 
 **Assumption:** the official SDK behind an application-owned adapter and a browser media element can take a restricted user from login to the right movie, then put the actual playback position back into Jellyfin. No additional production service, renderer or non-auth persistence should be needed.
 
@@ -33,7 +33,7 @@ Planned automated commands (not present at intake): `npm ci`, `npm run typecheck
 
 ## Run card
 
-All gates below are **NOT TESTED**. The [original criteria](../../VALIDATION_PLAN.md) govern. Record an unmet threshold as such; changing the protocol requires explicit approval.
+At intake all gates below were **NOT TESTED**; the linked results record the subsequent run. The [original criteria](../../VALIDATION_PLAN.md) govern. Record an unmet threshold as such; changing the protocol requires explicit approval.
 
 | Gate | Experiment and evidence required |
 |---|---|

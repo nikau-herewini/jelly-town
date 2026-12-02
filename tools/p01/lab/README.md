@@ -3,7 +3,7 @@
 Provision and run a disposable, unmodified Jellyfin 12.4 installation for the
 P01 connectivity experiment, loopback-only, with a verified transcoder. This is
 server/encoder qualification only. Accounts, libraries, and fixtures are
-provisioned separately (not by these scripts).
+provisioned separately (not by these shell scripts). For the complete client, fixture and measurement sequence, use the [P01 reproduction recipe](../../../docs/validation/P01-jellyfin/REPRODUCE.md).
 
 All runtime state lives in a private lab directory you create with `mktemp`.
 No root, no global installation, no existing Jellyfin server.
@@ -22,7 +22,8 @@ chmod 700 "$P01_LAB"
 ./provision.sh   # verify repo signatures, verify package indexes, download
                  # pinned packages, verify payload hashes, extract (no root),
                  # write loopback-only/no-discovery config
-./start.sh       # start the server on 127.0.0.1:18796, write server.pid
+./start.sh &     # start the server on 127.0.0.1:18796, write server.pid
+                 # wait until the new server is listening before running check.sh
 ./check.sh       # PASS/FAIL isolation report (listeners, reachability)
 ./stop.sh        # safe stop (verifies pid/cmdline/socket ownership first)
 ```

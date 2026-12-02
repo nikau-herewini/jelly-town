@@ -2,28 +2,28 @@
 
 ## Executive summary
 
-**Intake only. No prototype has run.** The inspected revision is `b9e3ea53b6f1c37af5f3c2c5d63644f732fc624d` (the Phase 2 baseline). It contains 19 tracked files: project instructions, licence and product/technical specifications. There is no application, lockfile, test harness, visual baseline or benchmark to run. The evidence below concerns the test environment, not the product.
+**P01 supports the movie round trip on one named pairing:** a locally built static client using SDK `1.0.2`, Chromium `156.0.8078.108` and an unmodified Jellyfin `12.4.0` server. Restricted library membership matched the stock client for both readers. Both direct MP4 and an actual software video transcode decoded for 30 s and resumed in the stock player within the 5 s gate. No additional production service or non-auth application storage was needed on this path.
 
-- **Validated architectural assumptions:** none yet. **Failed assumptions:** none demonstrated.
-- **Current gate:** approval of the [P01 experiment](validation/P01-jellyfin/EXPERIMENT.md), then qualification of a disposable server, transcoder, accounts and fixtures. No Jellyfin installation or account was accessed during intake.
-- **Phase 4:** not ready. Neither integration with Jellyfin nor compliance of an installed application with Decision 00 has been demonstrated.
+- [P01 results and limits](validation/P01-jellyfin/RESULTS.md) · [measured run](validation/P01-jellyfin/run.json) · [reproduce](validation/P01-jellyfin/REPRODUCE.md). Real-server, injected failure and unit evidence are identified separately.
+- Initial HLS delivery failed despite successful server encoding; an audio selection also silently played the wrong track. The fixes and reruns are part of the evidence, not grounds to claim general codec or client compatibility.
+- **Checkpoint:** P01 awaits human review. P06 is next only after review; P02 also needs a confirmed set of representative cinema families. No deployment, world, interaction or performance experiment has run. **Phase 4 is not ready.**
 
 ## Progress tracker
 
 | Prototype | Implementation | Validation | Human review | Overall status |
 |---|---|---|---|---|
-| P01 — Jellyfin Connectivity | Pending | Pending | Pending | Pending |
+| P01 — Jellyfin Connectivity | Bounded experiment complete | Named pairing measured | Pending | Awaiting review |
 | P06 — Drop-in Deployment | Pending | Pending | Pending | Pending |
 | P02 — Building Laboratory | Pending | Pending | Pending | Pending |
 | P03 — Street Laboratory | Pending | Pending | Pending | Pending |
 | P05 — Media Interaction | Pending | Pending | Pending | Pending |
 | P04 — World Benchmark | Pending | Pending | Pending | Pending |
 
-The tracker describes workflow, not test results. All prototype criteria are **NOT TESTED**. For each run record criterion ID, applicability, commit and versions, inputs, command/steps, expected vs observed, retries, evidence and follow-up. Use PASS, FAIL, PARTIAL, BLOCKED or NOT TESTED. Identify out-of-milestone checks with a reason; a partial, inapplicable or missing test is not a pass. Keep fixture, real-server, human review and physical-hardware results separate.
+The tracker describes workflow, not test results. All P06/P02/P03/P05/P04 criteria remain **NOT TESTED**. For each run record criterion ID, applicability, commit and versions, inputs, command/steps, expected vs observed, retries, evidence and follow-up. Use PASS, FAIL, PARTIAL, BLOCKED or NOT TESTED. Identify out-of-milestone checks with a reason; a partial, inapplicable or missing test is not a pass. Keep fixture, real-server, human review and physical-hardware results separate.
 
-## Environment inventory: observed, not qualified
+## Historical environment inventory (before P01)
 
-Read-only preflight on 2026-11-30 UTC. No project dependencies installed, media decoded or frame times measured.
+Read-only preflight on 2026-11-30 UTC at `b9e3ea5`: 19 tracked files, no application, lockfile or test harness. These observations describe intake, not the later qualified lab.
 
 | Area | Observation | Consequence |
 |---|---|---|
@@ -45,7 +45,7 @@ The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open
 
 | Open risk from the [validation plan](VALIDATION_PLAN.md) | Evidence still needed |
 |---|---|
-| Critical: permission-safe media round trip | P01: compare actual account-scoped IDs, frames, reports and resumed position with the stock client. P05: preserve that session through presentation changes. |
+| Critical: permission-safe media round trip | P01 supports this for the tested pairing, codecs, fixtures and graceful stop. P05 still needs to preserve the session through presentation changes. |
 | Critical: replacement, prefixed URLs and official administration | P06: actual root/prefix/proxy deployment, dashboard including lazy navigation, independent sessions, licences, upgrade and rollback. A connectivity UI cannot pass A01. |
 | High: repetitive or incoherent architecture | P02: shared pure generator and optional Three.js renderer; fixed batch of at least 100 cases, structural checks and human silhouette/eye-level review. P03: street composition. |
 | High: inaccessible streets or excessive relocation | P03: canonical versioned descriptors, graph plus swept-clearance checks, permutations and measured relocation with no saved placement history. |
@@ -54,10 +54,10 @@ The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open
 
 ## Prototype results and evidence
 
-**P01:** [predeclared experiment, gates and evidence to collect](validation/P01-jellyfin/EXPERIMENT.md). Implementation, real-server tests, automated tests and runtime privacy audit have not started. No supported SDK/server/browser pairing established. **P06, P02, P03, P05, P04:** no implementation, runs or review verdicts. Their full measurable criteria remain in the validation plan, unchanged. Review each prototype before advancing to the next.
+**P01:** [predeclared gates](validation/P01-jellyfin/EXPERIMENT.md) and [criterion-by-criterion results](validation/P01-jellyfin/RESULTS.md). Primary evidence for M01 and the real-media portion of M07; contributions, not blanket passes, for A02-A04, A07, M04 (art input only) and M10. No result for A01, P05 fullscreen/return or P04 performance. **P06, P02, P03, P05, P04:** no implementation, runs or review verdicts. Their original measurable criteria remain unchanged.
 
 Keep redacted run records under `docs/validation/<prototype>/`. Include fixture aliases and provenance, exact versions, commands, measured values and failures. Keep large generated media, credentials, raw traces, server data and token-bearing URLs out of version control. Record unavailable observations explicitly.
 
 ## Architecture changes and Phase 4 recommendations
 
-No revision proposed or accepted; no decision upgraded to validated. There is no prototype code to retain, refactor or discard. The first candidate for reuse is the SDK adapter and its session/player contracts **if** P01 supports them; the diagnostic UI and server setup are experiments. Defer production foundations, install guidance and compatibility claims until the corresponding evidence and reviews exist.
+No change to Decision 00 is needed for this experiment. Keep the media contracts, session-owned adapter/player, guarded fetches and wired regressions as **reuse candidates**, not release code. The page-size-one UI, private lab and measurement hooks are not production dependencies. See [specific refactoring and residual risks](validation/P01-jellyfin/RESULTS.md#reuse-and-debt). Defer installation guidance, broader compatibility and production integration until the corresponding experiments and reviews pass.
