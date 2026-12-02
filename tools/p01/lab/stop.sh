@@ -26,7 +26,8 @@ fi
 
 CMD=$(tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null || true)
 case "$CMD" in
-  *"$LAB_ROOT"*jellyfin*) : ;;
+  *"$LAB_ROOT"*jellyfin*)
+    [ "$(readlink "/proc/$PID/exe" 2>/dev/null)" = "$LAB_SERVER_BIN" ] || fail 'lab executable mismatch' ;;
   *) echo "refusing: pid $PID is not the lab jellyfin (cmdline mismatch); pidfile left in place" >&2; exit 1 ;;
 esac
 
@@ -41,15 +42,14 @@ fi
 if [ "$owns" = 1 ]; then
   echo "verified: pid $PID owns the loopback listener"
 else
-  echo "warning: pid $PID cmdline matches but does not own the loopback listener"
+  fail "pid $PID does not own the loopback listener; nothing stopped"
 fi
 
 kill "$PID" 2>/dev/null || true
 i=0
 while kill -0 "$PID" 2>/dev/null && [ "$i" -lt 30 ]; do sleep 1; i=$((i+1)); done
 if kill -0 "$PID" 2>/dev/null; then
-  kill -9 "$PID" 2>/dev/null || true
-  echo "stopped pid $PID (forced)"
+  fail "pid $PID still present; check its identity and state before further action"
 else
   echo "stopped pid $PID"
 fi

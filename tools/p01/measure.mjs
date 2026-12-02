@@ -1,5 +1,5 @@
 // No mock fallback, arbitrary target, exported login state, raw trace or request payload output.
-import { writeFileSync, readFileSync } from 'node:fs';
+import { writeFileSync, readFileSync, watch } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -18,6 +18,7 @@ const ev={revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).tr
   fixtureFiles:readPrivate(dir,'fixtures.json'),cases:{},observations:{},audits:[],externalAttempts:0};
 const hash=x=>createHash('sha256').update(x).digest('hex');
 ev.entrySha256=hash(readFileSync(join(dir,'sysroot/usr/share/jellyfin/web/p01.html')));
+if(ev.entrySha256!==hash(readFileSync('dist/client/p01.html')))throw Error('Installed entry differs from local build');
 const cases=ev.cases;let phase='setup';
 const check=(ok,message)=>{if(!ok){const e=Error(message);e.safe=true;throw e;}};
 async function test(key,body){phase=key;try{const result=await body();cases[key]={status:'PASS',...result};}catch(e){cases[key]={status:'FAIL',reason:e.safe?e.message:e.name==='TimeoutError'?'Timed out waiting for the required browser state':`Runner or integration error (${e.name})`};}console.log(key,cases[key].status,cases[key].reason??'');return cases[key].status==='PASS';}
@@ -51,7 +52,14 @@ function validBlurHash(h){const chars='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcde
 async function signout(h){const ix=h.log.requests.length;await tid(h.pg,'logout').click();await tid(h.pg,'login-submit').waitFor();await wait(()=>h.log.requests.slice(ix).some(r=>r.route==='/Sessions/Logout'),'Missing logout attempt');}
 async function observeFrame(pg){await pg.evaluate(()=>{const v=document.querySelector('video');window.p01Click=0;window.p01Frame=null;document.addEventListener('click',()=>{window.p01Click=performance.now();},{capture:true,once:true});v.requestVideoFrameCallback((t,m)=>{window.p01Frame={ms:t-window.p01Click,mediaTime:m.mediaTime};});});}
 async function playback(h,title,method){const pg=h.pg,log=h.log,id=await openItem(h,title);const iReport=log.reports.length,iSegment=log.segments.length;const stats=ev.observations[method]={};
-  await observeFrame(pg);const t=performance.now();await tid(pg,'play').click();await pg.waitForFunction(()=>window.p01Frame!==null && document.querySelector('video').currentTime>0.1,null,{timeout:20_000});
+  await observeFrame(pg);const t=performance.now();
+  let logAt,segmentAt;const watchers=method==='Transcode'?[
+    watch(join(dir,'log'),(_event,name)=>{if(name?.startsWith('FFmpeg.Transcode-'))logAt??=performance.now();}),
+    watch(join(dir,'cache/transcodes'),(_event,name)=>{if(name?.endsWith('.ts'))segmentAt??=performance.now();}),
+  ]:[];
+  try {await tid(pg,'play').click();await pg.waitForFunction(()=>window.p01Frame!==null && document.querySelector('video').currentTime>0.1,null,{timeout:20_000});}
+  finally {for(const w of watchers)w.close();}
+  stats.encoderLogToSegmentMs=Number.isFinite(segmentAt-logAt)?Math.round(segmentAt-logAt):null;
   stats.firstFrame=await pg.evaluate(()=>window.p01Frame);stats.firstFrame.ms=Math.round(stats.firstFrame.ms);
   const vid=pg.locator('video');const sample=()=>vid.evaluate(v=>({time:v.currentTime,frames:v.getVideoPlaybackQuality().totalVideoFrames,rate:v.playbackRate,paused:v.paused}));const first=await sample();
   const serverSession=(await api('/Sessions',{token:admin})).find(s=>s.UserName===names.b && s.NowPlayingItem?.Id===id && s.Client!=='Jellyfin Web');
@@ -82,7 +90,7 @@ try {
   await test('offline-logout',async()=>{await h.c.setOffline(true);await signout(h);await h.pg.getByText(/remote sign-out was not confirmed/i).waitFor();await storage(h,'offline-logout');await h.c.setOffline(false);});await h.c.close();
   h=await app();await login(h,'empty');await test('empty-library',async()=>{await tid(h.pg,'empty').waitFor();check(await h.pg.locator('[data-testid^="movie-row-"]').count()===0,'Unexpected movie');});await h.c.close();
   h=await app();await login(h,'b');
-  await test('watched',async()=>{await openItem(h,titles[2]);await tid(h.pg,'watch-toggle').click();await h.pg.getByRole('button',{name:'Mark as unwatched'}).waitFor();check((await oracles.b.details(titles[2])).Played===true,'Stock did not confirm watched');await tid(h.pg,'watch-toggle').click();await h.pg.getByRole('button',{name:'Mark as watched'}).waitFor();check((await oracles.b.details(titles[2])).Played===false,'Stock did not confirm unwatched');});
+  await test('watched',async()=>{check((await oracles.b.details(titles[2])).Played===false,'Stock did not start unwatched');await openItem(h,titles[2]);await tid(h.pg,'watch-toggle').click();await h.pg.getByRole('button',{name:'Mark as unwatched'}).waitFor();check((await oracles.b.details(titles[2])).Played===true,'Stock did not confirm watched');await tid(h.pg,'watch-toggle').click();await h.pg.getByRole('button',{name:'Mark as watched'}).waitFor();check((await oracles.b.details(titles[2])).Played===false,'Stock did not confirm unwatched');});
   for(const [title,method] of [[titles[0],'DirectPlay'],[titles[1],'Transcode']]){
     await test('media-'+method,()=>playback(h,title,method));await h.pg.reload();await login(h,'b');
     if(ev.observations[method]?.stopSeconds)await resumeAndTracks({h,title,method,openItem,dir,check,wait,knownStop:ev.observations[method].stopSeconds,test,stats:ev.observations[method]});

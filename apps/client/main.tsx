@@ -163,7 +163,7 @@ function App() {
     return { session: s, player: p };
   }
 
-  function startSession(session: Session) {
+  function startSession(session: Session, fetchPage = true) {
     const old = teardownSession();
     if (old.player) void old.player.stop().catch(() => {});
     sessionRef.current = session;
@@ -177,7 +177,7 @@ function App() {
       setPlayback((b) => ({ ...b, snapshot: p.snapshot() }));
     });
     setPhase('browse');
-    void loadPage(0);
+    if (fetchPage) void loadPage(0);
   }
 
   async function loadPage(pageIndex: number) {
@@ -210,8 +210,8 @@ function App() {
         return;
       }
       if (kind === 'denied') {
-        setLoading(false);
-        setPageMovies([]);
+        // Keep verified auth on 403, not previously permitted rows, images or player work.
+        startSession(session, false);
         setBrowseError({ kind: 'denied' });
         return;
       }

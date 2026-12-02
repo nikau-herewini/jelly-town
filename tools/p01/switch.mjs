@@ -10,10 +10,13 @@
 
 import { setTimeout as sleep } from 'node:timers/promises';
 
-export async function switchTest({ app, login, signout, truth, state, wait, check }) {
+export async function switchTest({ app, login, signout, truth, wait, check }) {
   const h = await app();
-  const pg = h.pg;
+  try { return await exercise(h, {login, signout, truth, wait, check}); } finally { await h.c.close(); }
+}
 
+async function exercise(h, {login, signout, truth, wait, check}) {
+  const {pg} = h;
   const aOnlyTitles = [...truth.a.keys()].filter((t) => !truth.b.has(t));
   check(aOnlyTitles.length === 1, 'expected exactly one A-exclusive title');
   const restrictedTitle = aOnlyTitles[0];
@@ -68,14 +71,18 @@ export async function switchTest({ app, login, signout, truth, state, wait, chec
     return held.some((x) => x.kind === 'poster');
   }, 'A-exclusive poster hold was not reached', 15000);
 
-  // Trigger and hold one A catalogue page by paging back.
-  holdPage = true;
+  // Return to the penultimate page. Hold a second real request for A's last
+  // page so the page payload, like the poster, is discriminating against B.
   await pg.getByTestId('pager-prev').click();
+  await pg.getByTestId(`movie-row-${truth.a.get('P01 No Poster')}`).waitFor();
+  holdPage = true;
+  await pg.getByTestId('pager-next').click();
   await wait(() => held.some((x) => x.kind === 'page'), 'A catalogue page hold was not reached', 8000);
 
   check(held.length === 2, 'both A holds were not reached before the switch');
   check(held.every((x) => x.status === 200), 'held upstream responses were not HTTP 200');
 
+  check((await held.find(x=>x.kind==='page').response.json()).Items?.[0]?.Id===restrictedId,'Held page did not contain A-exclusive payload');
   // Observe post-switch DOM additions (rows/details only; the video host is
   // always mounted once a session exists, so it is checked separately below).
   await pg.evaluate((rid) => {
@@ -170,12 +177,10 @@ export async function switchTest({ app, login, signout, truth, state, wait, chec
   check(lateDetails === 0, 'late details after settle');
   check(finalMut.aRows === 0, 'late A row mutation after settle');
 
-  await h.c.close();
-
   return {
     heldReached: held.length,
     logoutHttpStatus: logoutStatus,
-    releasedDelivered: delivered,
+    releasedFulfilled: delivered,
     releasedAborted: aborted,
     bRowsAfterSwitch: rows.length,
     forbiddenRowsAfterSwitch: forbiddenRows.length,

@@ -474,11 +474,21 @@ test.describe('browse fixture states', () => {
     await login(page, 'alice');
     await expect(page.getByTestId('movie-list')).toContainText('Alpha');
 
+    await page.getByTestId('movie-select-a1').click();
+    await expect(page.getByTestId('details')).toBeVisible();
     state.itemsStatus = 403;
     await page.getByTestId('pager-next').click();
     await expect(page.getByTestId('browse-error')).toContainText('Access denied for this library or operation.');
     await expect(page.getByTestId('account-name')).toContainText('Alice');
     await expect(page.getByTestId('login-username')).toHaveCount(0);
+    await expect(page.getByTestId('details')).toHaveCount(0);
+    await expect(page.getByTestId('poster')).toHaveCount(0);
+    await page.getByTestId('search').fill('Alpha');
+    await expect(page.getByTestId('search-empty')).toBeVisible();
+    await page.getByTestId('search').fill('');
+    state.itemsStatus = 200; state.catalogues = {alice:[beta()]};
+    await page.getByTestId('browse-retry').click();
+    await expect(page.getByTestId('movie-list')).toContainText('Beta');
   });
 
   test('keeps the session and offers retry when a page request cannot be reached', async ({ page }) => {
