@@ -48,7 +48,7 @@ function playbackErrorMessage(kind: ErrorKind | null): string {
     case 'denied':
       return 'Playback was denied for this item.';
     case 'unsupported':
-      return 'Playback is not supported in this browser.';
+      return 'No compatible, permitted playback method is available for this movie.';
     case 'network':
       return 'Cannot reach the server to start playback.';
     case 'unsafe':
