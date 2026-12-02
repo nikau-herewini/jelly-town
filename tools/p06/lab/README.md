@@ -7,7 +7,7 @@ web=tools/p06/lab/web.mjs
 node "$web" init
 node "$web" backup
 # Serve $P01_LAB/p06-web/pristine/web to record the stock baseline.
-npm run build:client -- --mode p06
+npm run build:p06
 node "$web" audit
 node "$web" assemble official
 # Serve the printed webdir; test /web/index.html and /web/official/index.html.
@@ -18,7 +18,7 @@ node "$web" assemble official
 Only if the real admin browser gate fails with the intact `official/` tree, record what failed and try the fallback:
 
 ```sh
-npm run build:client -- --mode p06-fallback
+npm run build:p06:fallback
 node "$web" audit
 node "$web" assemble fallback
 # Serve the printed webdir; test /web/index.html and /web/stock.html.
@@ -37,7 +37,7 @@ node "$web" reapply official # or reapply fallback, with that exact build
 # Restart on the printed webdir and repeat the candidate smoke checks.
 ```
 
-Restore uses the verified backup. Reinstall takes a new package extraction at the **same** web and server pin on its first run. It is not a version upgrade. No second matching package pair is proved here. Reapply requires the exact prior payload digest and uses the reinstalled stock bytes, not the original pristine copy.
+Restore uses the verified backup. Reinstall takes a new package extraction at the **same** web and server pin on its first run. It is not a version upgrade. The [separate forward-migration trial](../UPGRADE.md) uses a second matching package pair and its own seed. Reapply requires the exact prior payload digest and uses the reinstalled stock bytes, not the original pristine copy.
 
 The first candidate of each layout is under `official/web` or `fallback/web`; `reapply` follows the same rule with a `reapply-` prefix. Changed payloads go into siblings named `<stage>-<full payload SHA-256>/web`. Keep the printed path, not an assumed current directory. Existing completed stages are checked against their receipt and expected tree before reuse. Existing incomplete or changed stages fail closed; there is no overwrite, repair or delete command. Do not run packaging commands concurrently or edit their inputs during a run.
 

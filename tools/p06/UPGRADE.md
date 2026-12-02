@@ -31,7 +31,7 @@ npm run test:p06:upgrade-seed:stable
 
 The stable mode creates a separate seed under `$P01_LAB/p06-upgrade-stable` and leaves the default seed untouched. It requires both the 12.2 stock library and the standalone candidate smoke to pass. After the server stops, the command copies `config/` and `data/` to `backup12.2/` within the seed and verifies the relative names and file bytes with `stateInventory` from `tools/p06/offline-backup.mjs`.
 
-The private stable `handoff.json` adds `purpose: "one-shot-forward-upgrade"` and `offlineBackup: {sha256, files}`. The digest covers the `config/` and `data/` trees together, and the count includes only regular files. It does not include account credentials, fixture bytes, or log files outside those trees.
+The private stable `handoff.json` adds `purpose: "one-shot-forward-upgrade"` and `offlineBackup: {sha256, files}`. The digest covers the `config/` and `data/` trees together, and the count includes only regular files. It excludes the separate `accounts.json`, fixture media and logs. The backed-up database still contains private authentication and server state. Never publish it.
 
 Only the stable seed's original `config/` and `data/` are intended for a single forward migration. Before starting the matched 12.4 server and stock web package, the consumer must verify the offline backup against the live directories and claim the private handoff exclusively. Use separate paths for logs and cache. Never start 12.2 on the consumed state or use the backup as a runtime. Do not touch the default relocation seed.
 
