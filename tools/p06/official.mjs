@@ -232,15 +232,27 @@ export function probeOfficialAdmin({ context, jtPage, baseUrl, officialPath, adm
         }));
       } finally { page.off('response', record); }
       check(lazyScripts.size > 0, 'No successful same-prefix lazy JavaScript load was observed');
+      // Record deep-link refresh separately; a working dashboard reload does not prove
+      // that the official router keeps a lazy subpage on reload.
+      let deepRefresh='not retained';
+      await page.reload({waitUntil:'domcontentloaded',timeout});
+      try {
+        await page.getByText(expected.libraryNames[0],{exact:true}).filter({visible:true}).first().waitFor({timeout:3000});
+        if(hashPath(page.url())===libraries && (await Promise.all(expected.libraryNames.map(n=>page.getByText(n,{exact:true}).filter({visible:true}).first().isVisible()))).every(Boolean))deepRefresh='library content retained';
+      } catch { /* Continue to independently test the main dashboard. */ }
+      navigation.assertClean();
       await safe('Official dashboard refresh', async () => {
-        await page.locator('a[href="#/dashboard"]:visible').first().click({ timeout });
+        if(hashPath(page.url())!==dashboard){
+          const dashboardLink=page.locator('a[href="#/dashboard"]:visible').first();
+          if(await dashboardLink.isVisible())await dashboardLink.click({timeout});else await stockDashboardLink(page);
+        }
         await page.waitForURL(url => hashPath(url) === dashboard, { timeout });
         await inspectDashboard(page, setup, expected, token, () => page.reload({ waitUntil: 'domcontentloaded', timeout }));
       });
       navigation.assertClean();
       const evidence = {
         shortcutOpenedStock: true, independentAdminSignIn: true, serverIdentityMatched: true,
-        libraryCount: expected.libraryNames.length, lazyScriptResponses: lazyScripts.size, refreshWorked: true,
+        libraryCount: expected.libraryNames.length, lazyScriptResponses: lazyScripts.size, refreshWorked: true, deepRefresh,
         officialWorkerResponses: navigation.countWorkerResponses(), officialStorage: { beforeOpening: before, beforeSignIn: preAuth, afterAdminRefresh: await officialStorage(page) },
       };
       return {
