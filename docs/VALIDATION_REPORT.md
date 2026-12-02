@@ -6,14 +6,14 @@
 
 - [P01 results and limits](validation/P01-jellyfin/RESULTS.md) · [measured run](validation/P01-jellyfin/run.json) · [reproduce](validation/P01-jellyfin/REPRODUCE.md). Real-server, injected failure and unit evidence are identified separately.
 - Initial HLS delivery failed despite successful server encoding; an audio selection also silently played the wrong track. The fixes and reruns are part of the evidence, not grounds to claim general codec or client compatibility.
-- **Checkpoint:** P01 awaits human review. P06 is next only after review; P02 also needs a confirmed set of representative cinema families. No deployment, world, interaction or performance experiment has run. **Phase 4 is not ready.**
+- **Checkpoint:** P01 was accepted at review (PR #2). P06 tests deployment and administration next. P02 still needs a confirmed set of representative cinema families. **Phase 4 is not ready.**
 
 ## Progress tracker
 
 | Prototype | Implementation | Validation | Human review | Overall status |
 |---|---|---|---|---|
-| P01 — Jellyfin Connectivity | Bounded experiment complete | Named pairing measured | Pending | Awaiting review |
-| P06 — Drop-in Deployment | Pending | Pending | Pending | Pending |
+| P01 — Jellyfin Connectivity | Bounded experiment complete | Named pairing measured | Accepted | Complete |
+| P06 — Drop-in Deployment | Experiment in progress | Pending | Pending | In progress |
 | P02 — Building Laboratory | Pending | Pending | Pending | Pending |
 | P03 — Street Laboratory | Pending | Pending | Pending | Pending |
 | P05 — Media Interaction | Pending | Pending | Pending | Pending |
