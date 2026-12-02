@@ -179,7 +179,7 @@ async function officialGates(id, base, web) {
 async function cycle(which, mode, stock, candidate, restored) {
   const base = mode === 'root' ? backend : proxy + '/family';
   const id = which + '-' + mode;
-  const warm = await profile(browser, base, candidate);
+  const warm = await profile(browser, base, candidate, true);
   let pg;
   try {
     await installed(base, mode, stock, async () => {
@@ -212,20 +212,28 @@ async function cycle(which, mode, stock, candidate, restored) {
       await officialGates(id, base, candidate);
       await test(id + '-after', stateCheck);
     });
+    await installed(base, mode, restored, async () => {
+      await test(id + '-rollback', async () => {
+        const h = await profile(browser, base, restored);
+        try {
+          const pg = await h.c.newPage();
+          const state = await stateCheck(),
+            clean = await stockLogin(pg, base, lab.state);
+          check(
+            record.cases[id + '-preused']?.status === 'PASS',
+            'No qualified warm profile for rollback',
+          );
+          warm.setLabel('restored');
+          const preused = await stockLogin(warm.c.pages()[0], base, lab.state, 'b', true);
+          return { ...state, ...clean, preused };
+        } finally {
+          await h.c.close();
+        }
+      });
+    });
   } finally {
     await warm.c.close();
   }
-  await installed(base, mode, restored, async () => {
-    await test(id + '-rollback', async () => {
-      const h = await profile(browser, base, restored);
-      try {
-        const pg = await h.c.newPage();
-        return { ...(await stateCheck()), ...(await stockLogin(pg, base, lab.state)) };
-      } finally {
-        await h.c.close();
-      }
-    });
-  });
 }
 try {
   const original = stage('init');

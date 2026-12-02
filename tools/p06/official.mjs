@@ -117,7 +117,8 @@ export function officialStorage(page) {
 async function login(page, setup, credentials, isAdministrator) {
   const name = page.locator(manualName);
   const manual = page.locator('.btnManual:visible');
-  await name.or(manual).first().waitFor({ timeout });
+  // Wait for the populated stock picker, not the pre-hydration Manual button.
+  await name.or(page.locator('#divUsers [data-userid]:visible').first()).first().waitFor({ timeout });
   if (!await name.isVisible()) await manual.click({ timeout });
   await name.fill(credentials.username, { timeout });
   const password = page.locator('#txtManualPassword:visible');

@@ -1,5 +1,5 @@
 import { chromium } from '@playwright/test';
-import { mkdtempSync, readFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -22,7 +22,7 @@ export async function launch() {
       '--disable-quic',
       '--disable-background-networking',
       '--proxy-server=http://127.0.0.1:18995',
-      '--proxy-bypass-list=127.0.0.1',
+      '--proxy-bypass-list=<-loopback>;127.0.0.1:18798;127.0.0.1:18799',
     ],
   });
   return {
@@ -36,7 +36,7 @@ export async function launch() {
     },
   };
 }
-export async function profile(browser, base, web) {
+export async function profile(browser, base, web, normalHttpCache = false) {
   const host = new URL(base),
     prefix = host.pathname.replace(/\/$/, ''),
     c = await browser.newContext({
@@ -84,10 +84,13 @@ export async function profile(browser, base, web) {
   const okUrl = (u) =>
     u.origin === host.origin &&
     (!prefix || u.pathname === prefix || u.pathname.startsWith(prefix + '/'));
-  await c.route('**/*', (r) => {
-    const u = new URL(r.request().url());
-    return okUrl(u) ? r.continue() : r.abort('blockedbyclient');
-  });
+  // Playwright interception disables the HTTP cache. Leave it off in the stock-used
+  // profile; Chromium's closed proxy still blocks non-lab destinations.
+  if (!normalHttpCache)
+    await c.route('**/*', (r) => {
+      const u = new URL(r.request().url());
+      return okUrl(u) ? r.continue() : r.abort('blockedbyclient');
+    });
   await c.routeWebSocket('**/*', (ws) => {
     const u = new URL(ws.url());
     u.protocol = u.protocol === 'wss:' ? 'https:' : 'http:';
@@ -154,7 +157,11 @@ export async function profile(browser, base, web) {
           kind === 'script' ? /javascript|ecmascript/.test(mime) : mime.includes('text/' + kind);
         const bytes = await r.body();
         const byteMatch = digest(bytes) === digest(readFileSync(join(web, rel)));
-        b.assets[rel] = { validMime, byteMatch };
+        const prev = b.assets[rel];
+        b.assets[rel] = {
+          validMime: validMime && prev?.validMime !== false,
+          byteMatch: byteMatch && prev?.byteMatch !== false,
+        };
       }
       if (/^\/videos\/.*\.(?:m3u8|ts|m4s)$/i.test(p) && r.request().headers().authorization) {
         if (p.endsWith('.m3u8')) b.playlist++;
@@ -185,6 +192,7 @@ export async function profile(browser, base, web) {
     c,
     base,
     web,
+    normalHttpCache,
     rows,
     setLabel: (v) => {
       label = v;
@@ -227,7 +235,7 @@ export async function wait(fn, msg, ms = 8000) {
   } while (Date.now() < end);
   check(false, msg);
 }
-export async function stockLogin(pg, base, state, role = 'b') {
+export async function stockLogin(pg, base, state, role = 'b', mayRestoreStock = false) {
   let step = 'stock entry';
   try {
     const doc = await pg.goto(base + '/web/index.html', { waitUntil: 'domcontentloaded' });
@@ -235,30 +243,42 @@ export async function stockLogin(pg, base, state, role = 'b') {
     step = 'stock login form';
     const name = pg.locator('#txtManualName:visible');
     const manual = pg.locator('.btnManual:visible');
-    await name.or(manual).first().waitFor({ timeout: 12000 });
-    if (!(await name.isVisible())) await manual.click();
-    await name.fill(names[role]);
-    const pw = pg.locator('#txtManualPassword:visible');
-    await pw.fill(state.passwords[role]);
-    step = 'stock authentication';
-    const [response] = await Promise.all([
-      pg.waitForResponse(
-        (r) =>
-          r.url().split('?')[0].toLowerCase() === (base + '/Users/AuthenticateByName').toLowerCase() &&
-          r.request().method() === 'POST',
-        { timeout: 12000 },
-      ),
-      pw.press('Enter'),
-    ]);
-    check(
-      response.ok() && (await response.json()).User?.Name === names[role],
-      'Restored stock login failed',
-    );
+    // The static Manual button can be visible before getPublicUsers settles.
+    // Clicking it then races stock's async switch back to the account picker.
+    const loadedPicker = pg.locator('#divUsers [data-userid]:visible').first();
+    const library = pg.locator('a[title="P01 Shared Library"]:visible').first();
+    const ready = name.or(loadedPicker);
+    await (mayRestoreStock ? ready.or(library) : ready).first().waitFor({ timeout: 12000 });
+    const restoredStockSession = mayRestoreStock && (await library.isVisible());
+    if (!restoredStockSession) {
+      if (!(await name.isVisible())) await manual.click();
+      await name.fill(names[role]);
+      const pw = pg.locator('#txtManualPassword:visible');
+      await pw.fill(state.passwords[role]);
+      step = 'stock authentication';
+      const [response] = await Promise.all([
+        pg.waitForResponse(
+          (r) =>
+            r.url().split('?')[0].toLowerCase() === (base + '/Users/AuthenticateByName').toLowerCase() &&
+            r.request().method() === 'POST',
+          { timeout: 12000 },
+        ),
+        pw.press('Enter'),
+      ]);
+      check(
+        response.ok() && (await response.json()).User?.Name === names[role],
+        'Restored stock login failed',
+      );
+    }
     step = 'stock library navigation';
-    await pg.locator('a[title="P01 Shared Library"]:visible').first().click({ timeout: 12000 });
+    await library.click({ timeout: 12000 });
     step = 'stock movie card';
     await pg.locator('#moviesPage a[title="P01 Encode"]:visible').first().waitFor({ timeout: 12000 });
-    return { actualStockLibrary: true, successfulStockSignIn: true };
+    return {
+      actualStockLibrary: true,
+      successfulStockSignIn: !restoredStockSession,
+      restoredStockSession,
+    };
   } catch (e) {
     if (e.safe) throw e;
     check(false, 'Failed at ' + step + ' (' + e.name + ')');
@@ -271,8 +291,9 @@ export async function residue(pg) {
   return s;
 }
 export async function appGates(h, pg, state) {
+  if (h.normalHttpCache) await pg.goto('about:blank'); // Keep the same origin stores, SW and HTTP cache.
   h.setLabel('app');
-  await pg.goto(h.base + '/web/');
+  await pg.goto(h.base + (h.normalHttpCache ? '/web/index.html' : '/web/'));
   await tid(pg, 'login-submit').waitFor();
   check(
     (await pg.locator('html').getAttribute('data-jelly-town-entry')) === 'p06',
@@ -280,6 +301,13 @@ export async function appGates(h, pg, state) {
   );
   const baseline = await residue(pg);
   check(baseline.authFields.length === 0, 'JT restored or retained an unexpected record');
+  check(!(await tid(pg, 'login-remember').isChecked()), 'Remember was enabled by default');
+  await login(pg, state, 'b');
+  await tid(pg, 'movie-list').getByText(titles[0], { exact: true }).waitFor();
+  const memory = await residue(pg);
+  check(memory.local === baseline.local && !memory.authFields.length, 'Default sign-in persisted');
+  await pg.reload();
+  await tid(pg, 'login-submit').waitFor();
   await login(pg, state, 'b', true);
   await tid(pg, 'movie-list').getByText(titles[0], { exact: true }).waitFor();
   await pg
@@ -334,6 +362,7 @@ export async function appGates(h, pg, state) {
   await logout(pg);
   await h.drain();
   const end = await residue(pg);
+  check(!end.authFields.length, 'Remembered credential survived logout');
   for (const k of ['local', 'session', 'cookies', 'idb', 'cache', 'sw', 'opfs'])
     check(end[k] !== null && baseline[k] === end[k], 'Unexpected persistent store residue');
   const b = h.summary('app');
@@ -363,6 +392,9 @@ export async function appGates(h, pg, state) {
     b.publicInfo >= 2 &&
       b.verifiedUser >= 2 &&
       b.assets['index.html'] &&
+      readdirSync(join(h.web, 'p06-assets'))
+        .filter((p) => /\.(?:css|js)$/.test(p))
+        .every((p) => b.assets['p06-assets/' + p]) &&
       Object.keys(b.assets).some((p) => /\/hls-.*\.js/.test(p)) &&
       Object.keys(b.assets).some((p) => p.endsWith('.css')) &&
       Object.values(b.assets).every((x) => x.validMime && x.byteMatch) &&
@@ -373,6 +405,8 @@ export async function appGates(h, pg, state) {
     baseline,
     end,
     detailsHash,
+    defaultForgottenOnReload: true,
+    normalHttpCache: h.normalHttpCache,
     rememberedAuthOnly: true,
     logout: 204,
     frames: last[1] - first[1],

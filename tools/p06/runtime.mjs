@@ -106,7 +106,7 @@ export function prepare(upgrade = false) {
   const state = readPrivate(seed, 'accounts.json');
   if (existsSync(join(dir, 'server.pid')) || listeners(18796).length)
     throw Error('Stop the P01 lab before copying its database');
-  for (const port of [18798, 18799])
+  for (const port of [18798, 18799, 18995])
     if (listeners(port).length) throw Error('P06 loopback port already in use');
   const root = join(dir, 'p06-runtime');
   mkdirSync(root, { mode: 0o700, recursive: true });
@@ -145,6 +145,9 @@ export function prepare(upgrade = false) {
     HOME: join(work, 'home'),
     TMPDIR: join(work, 'tmp'),
     DOTNET_BUNDLE_EXTRACT_BASE_DIR: join(work, 'tmp/.net'),
+    http_proxy: 'http://127.0.0.1:18995',
+    https_proxy: 'http://127.0.0.1:18995',
+    no_proxy: '127.0.0.1',
     LD_LIBRARY_PATH:
       join(dir, 'sysroot/usr/lib/jellyfin-ffmpeg/lib') +
       ':' +
