@@ -7,15 +7,15 @@
 - [P01 results and limits](validation/P01-jellyfin/RESULTS.md) · [measured run](validation/P01-jellyfin/run.json) · [reproduce](validation/P01-jellyfin/REPRODUCE.md). Real-server, injected failure and unit evidence are identified separately.
 - Initial HLS delivery failed despite successful server encoding; an audio selection also silently played the wrong track. The fixes and reruns are part of the evidence, not grounds to claim general codec or client compatibility.
 - [P06 results and limits](validation/P06-deployment/RESULTS.md) · [installed matrix](validation/P06-deployment/run.json) · [reproduce](validation/P06-deployment/REPRODUCE.md). The intact nested official client worked at `/web/` and `/family/web/` with independent authentication. A Jelly Town logout is not an official dashboard logout. Web rollback and same-pin reinstall/reapply passed. A real 12.2.0 to 12.4.0 upgrade preserved the tested state at unchanged data paths; moving the data directory made three stock library IDs disappear, including in a same-version control. No production bundle is cleared for redistribution.
-- **Checkpoint:** P01 was accepted at review (PR #2). P06 is paused for review. Confirm representative cinema families before P02. **Phase 4 is not ready.**
+- **Checkpoint:** P01 was accepted at review (PR #2). P06 was accepted at review (PR #3). P02 tests the five confirmed cinema families, 20 cases each. **Phase 4 is not ready.**
 
 ## Progress tracker
 
 | Prototype | Implementation | Validation | Human review | Overall status |
 |---|---|---|---|---|
 | P01 — Jellyfin Connectivity | Bounded experiment complete | Named pairing measured | Accepted | Complete |
-| P06 — Drop-in Deployment | Bounded experiment complete | Named installations measured; see limits | Pending | Awaiting review |
-| P02 — Building Laboratory | Pending | Pending | Pending | Pending |
+| P06 — Drop-in Deployment | Bounded experiment complete | Named installations measured; see limits | Accepted | Complete |
+| P02 — Building Laboratory | Bounded experiment in progress | Pending | Pending | In progress |
 | P03 — Street Laboratory | Pending | Pending | Pending | Pending |
 | P05 — Media Interaction | Pending | Pending | Pending | Pending |
 | P04 — World Benchmark | Pending | Pending | Pending | Pending |
@@ -42,7 +42,7 @@ To reproduce the inventory: `git ls-files`, `git rev-parse HEAD`, `uname -srm`, 
 
 Vite bundles the strict TypeScript client, React DOM interface and plain CSS. The Jellyfin SDK stays behind the media adapter. The optional world consumes descriptions, not server DTOs: canonical authorised inputs, versioned rules and named samples determine plots and architecture. Progress and favourites do not. A lightweight plan covers the library; vanilla Three.js/WebGL 2 materialises only active detail. Kinematic movement uses descriptor bounds. Losing the world must not stop the native player. Workshop will reuse the generator and renderer without shipping its fixtures in the client.
 
-The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open in the older [product decision record](DECISIONS.md). No product conflict identified. Acceptance of T01-T20 is not compatibility evidence. Investigating watched status and supported tracks in P01 does not promote advanced playback controls into v0.1. The five suggested cinema families still need confirmation **before P02**, not before P01.
+The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open in the older [product decision record](DECISIONS.md). No product conflict identified. Acceptance of T01-T20 is not compatibility evidence. Investigating watched status and supported tracks in P01 does not promote advanced playback controls into v0.1. P02's confirmed families are Art Deco, Futuristic, Gothic, Storybook cottage and Industrial; the [experiment](validation/P02-buildings/EXPERIMENT.md) fixes their inputs before testing.
 
 | Open risk from the [validation plan](VALIDATION_PLAN.md) | Evidence still needed |
 |---|---|
