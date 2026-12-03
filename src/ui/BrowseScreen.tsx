@@ -7,6 +7,9 @@ import { VideoHost } from './VideoHost';
 type Props = {
   player: Player | null;
   accountName: string;
+  officialHref?: string;
+  onOfficialDashboard: () => void;
+  directoryOnly?: boolean;
   pageMovies: Movie[];
   total: number;
   page: number;
@@ -42,24 +45,46 @@ export function BrowseScreen(props: Props) {
         <div className="account" data-testid="account-name">
           Signed in as {props.accountName}
         </div>
+        {props.officialHref && (
+          <a
+            className="official-dashboard"
+            href={props.officialHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="official-dashboard"
+            onClick={(event) => {
+              event.preventDefault();
+              props.onOfficialDashboard();
+            }}
+            onAuxClick={(event) => {
+              if (event.button !== 1) return;
+              event.preventDefault();
+              props.onOfficialDashboard();
+            }}
+          >
+            Official dashboard
+          </a>
+        )}
         <button className="ghost" onClick={props.onLogout} data-testid="logout">
           Sign out
         </button>
       </header>
 
-      <div className="search-bar">
-        <label htmlFor="search">Search movies</label>
-        <input
-          id="search"
-          type="search"
-          autoComplete="off"
-          aria-label="Search movies"
-          data-testid="search"
-          placeholder="Search titles and genres"
-          value={props.search}
-          onChange={(e) => props.onSearch(e.target.value)}
-        />
-      </div>
+      {!props.directoryOnly && (
+        <div className="search-bar">
+          <label htmlFor="search">Search movies</label>
+          <input
+            id="search"
+            type="search"
+            autoComplete="off"
+            aria-label="Search movies"
+            data-testid="search"
+            placeholder="Search titles and genres"
+            value={props.search}
+            onChange={(e) => props.onSearch(e.target.value)}
+          />
+        </div>
+      )}
 
       {props.notice && (
         <div className="notice" role="status" data-testid="notice">

@@ -1,6 +1,6 @@
 # P01 results: Jellyfin connectivity
 
-**Verdict: the tested round trip works.** A restricted reader went from login to a decoded movie in the diagnostic client, stopped after a seek, then resumed at the reported position in the unmodified stock client. Both direct MP4 and HLS video encoding passed. This is a Phase 3 experiment on one pairing, not a release or a cross-browser support statement. Human review is pending.
+**Verdict: the tested round trip works.** A restricted reader went from login to a decoded movie in the diagnostic client, stopped after a seek, then resumed at the reported position in the unmodified stock client. Both direct MP4 and HLS video encoding passed. This is a Phase 3 experiment on one pairing, not a release or a cross-browser support statement. Human review accepted the bounded result (PR #2).
 
 [Predeclared gates](EXPERIMENT.md) · [run measurements and report timelines](run.json) · [reproduce](REPRODUCE.md)
 
@@ -72,4 +72,4 @@ The diagnostic client's only non-read routes were standard authenticate/logout, 
 
 After the run, B's restricted policy was verified restored; the qualified lab server was stopped and the TCP listener verified closed. Private credentials, server state, logs and original screenshots are not evidence in the repository.
 
-**Checkpoint:** review P01 before any P06 work. No Decision 00 exception, compatibility expansion or Phase 4 work is proposed.
+**Checkpoint:** P01 review completed before P06 work began. No Decision 00 exception, compatibility expansion or Phase 4 work is proposed.

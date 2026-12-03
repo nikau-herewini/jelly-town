@@ -10,7 +10,7 @@ Jelly Town is an independent project and is not officially affiliated with or en
 
 Product design is defined. The initial development milestone is **v0.1 — The First Street**, a polished movie-focused vertical slice. The features below describe the intended product, not verified functionality in a released build.
 
-The first [technical validation experiment](docs/validation/P01-jellyfin/RESULTS.md) tested a restricted movie round trip against a disposable Jellyfin installation. Its diagnostic page is not a drop-in release. See the [Phase 3 tracker](docs/VALIDATION_REPORT.md) for what has and has not been tested.
+The first [technical validation experiment](docs/validation/P01-jellyfin/RESULTS.md) tested a restricted movie round trip against a disposable Jellyfin installation. Its diagnostic page is not a drop-in release. [P06](docs/validation/P06-deployment/RESULTS.md) tested replacing and restoring the web entry and opening the real official dashboard at two URL mounts. No release archive is offered. See the [Phase 3 tracker](docs/VALIDATION_REPORT.md) for what has and has not been tested.
 
 ## Product vision
 
@@ -49,7 +49,7 @@ See [the roadmap](docs/ROADMAP.md) for details. Milestones are not delivery comm
 
 ## Installation and development
 
-The planned distribution methods are static release archives, Docker packaging with the existing Jellyfin backend, and source builds. Installation should preserve server configuration, accounts and media data, and allow restoration of the official web client. Access to the official administration interface is planned, subject to packaging and compatibility validation.
+The planned distribution methods are static release archives, Docker packaging with the existing Jellyfin backend, and source builds. Installation should preserve server configuration, accounts and media data, and allow restoration of the official web client. The validation candidate retains the matching official administration client. Compatibility beyond the tested pairing and permission to redistribute a combined archive are not established.
 
 Verified build commands, installation instructions, supported server versions and browser requirements will be documented once the implementation is established. Do not replace a working Jellyfin web directory without retaining a restorable copy.
 

@@ -185,6 +185,11 @@ button.ghost {
   color: var(--muted);
 }
 
+.toolbar .official-dashboard {
+  color: var(--gold);
+  padding: 0.5rem 0.8rem;
+}
+
 .search-bar {
   margin: 0.5rem 0;
 }

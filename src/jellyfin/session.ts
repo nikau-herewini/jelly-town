@@ -18,6 +18,7 @@ import { getImageApi } from '@jellyfin/sdk/lib/utils/api/image-api';
 import { getLibraryApi } from '@jellyfin/sdk/lib/utils/api/library-api';
 import { getMediaInfoApi } from '@jellyfin/sdk/lib/utils/api/media-info-api';
 import { getSessionApi } from '@jellyfin/sdk/lib/utils/api/session-api';
+import { getUserApi } from '@jellyfin/sdk/lib/utils/api/user-api';
 import { getUserDataApi } from '@jellyfin/sdk/lib/utils/api/user-data-api';
 
 import type { Choice, Movie, Plan, ReportKind, Session } from '../media/contracts';
@@ -72,6 +73,7 @@ export class JellyfinSession implements Session {
     userId: string,
     name: string,
     deviceId: string,
+    readonly isAdministrator: boolean,
   ) {
     this.ctx = ctx;
     this.api = api;
@@ -117,6 +119,15 @@ export class JellyfinSession implements Session {
     this.permitted.clear();
     this.playbacks.clear();
     this.sourceForItem.clear();
+  }
+
+  async verifyAdministrator(signal: AbortSignal): Promise<boolean> {
+    const epoch = this.activeEpoch();
+    const { data } = await this.call(epoch, () => getUserApi(this.api).getCurrentUser({ signal }));
+    if (data?.Id !== this.userId || (data.ServerId && data.ServerId !== this.ctx.installation.serverId)) {
+      throw mediaError('invalid', 'current user identity changed');
+    }
+    return data.Policy?.IsAdministrator === true;
   }
 
   async page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number }> {
@@ -203,6 +214,7 @@ export class JellyfinSession implements Session {
     const epoch = this.activeEpoch();
     this.assertPermitted(id);
     const startTimeTicks = normalizeTicks(choice.startTicks);
+    const prefixed = this.ctx.installation.apiPathPrefix !== '';
 
     // Request a full VOD timeline (start at 0). Resume is applied by the player
     // seeking inside that timeline, never by assuming the server shifted the stream.
@@ -215,12 +227,13 @@ export class JellyfinSession implements Session {
           audioStreamIndex: choice.audioIndex,
           subtitleStreamIndex: choice.subtitleIndex ?? -1,
           maxStreamingBitrate: MAX_STREAMING_BITRATE,
+          enableDirectPlay: prefixed ? false : undefined,
           playbackInfoDto: {
             MediaSourceId: this.sourceForItem.get(id),
             AudioStreamIndex: choice.audioIndex,
             SubtitleStreamIndex: choice.subtitleIndex ?? -1,
             DeviceProfile: makeDeviceProfile(),
-            EnableDirectPlay: true,
+            EnableDirectPlay: !prefixed,
             EnableDirectStream: false,
             EnableTranscoding: true,
             AllowVideoStreamCopy: false,
@@ -402,7 +415,7 @@ export class JellyfinSession implements Session {
   private buildStreamUrl(itemId: string, sourceId: string, source: MediaSourceInfo, playMethod: PlayMethod): string {
     if (playMethod === 'DirectPlay') {
       // The native element follows redirects. CSP constrains origin, not a subpath.
-      // Do not issue a native credentialed URL for a prefixed installation in P01.
+      // Do not issue a native credentialed URL for a prefixed installation.
       if (this.ctx.installation.apiPathPrefix) throw mediaError('unsupported');
       const raw = this.api.getUri(`/Videos/${itemId}/stream`, {
         static: 'true',
@@ -416,7 +429,7 @@ export class JellyfinSession implements Session {
     if (typeof transcodingUrl !== 'string' || transcodingUrl.length === 0) {
       throw mediaError('unsupported', 'missing stream endpoint');
     }
-    return this.cleanUrl(this.api.getUri(transcodingUrl)).toString();
+    return this.serverMediaUrl(transcodingUrl);
   }
 
   private buildSubtitleUrl(source: MediaSourceInfo, subtitleIndex?: number): string | undefined {
@@ -430,7 +443,17 @@ export class JellyfinSession implements Session {
     );
     const deliveryUrl = stream?.DeliveryUrl;
     if (typeof deliveryUrl !== 'string' || deliveryUrl.length === 0) return undefined;
-    return this.cleanUrl(this.api.getUri(deliveryUrl)).toString();
+    return this.serverMediaUrl(deliveryUrl);
+  }
+
+  private serverMediaUrl(path: string): string {
+    const { origin, apiPathPrefix } = this.ctx.installation;
+    // Axios appends local SDK paths to its base, even with a leading slash.
+    // A server path that already contains the proxy prefix must not be prefixed twice.
+    const raw = apiPathPrefix && path.startsWith(`${apiPathPrefix}/`)
+      ? origin + path
+      : this.api.getUri(path);
+    return this.cleanUrl(raw).toString();
   }
 
   /** Stop the active HLS encoder for this device and play session (VOD teardown). */
