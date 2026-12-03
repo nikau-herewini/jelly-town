@@ -30,6 +30,8 @@ The last command runs the following, in order:
 
 The suite replaces ignored measurement files in `dist/p02-run/`. It does **not** promote them into the reviewed gallery. Save runs of interest separately before running again. The [measured Node](node.json) and [browser](browser.json) records are included beside the report. On another report commit the `revision` and hence `nodeEvidenceSha256` will change even if the descriptor bytes do not. Compare the per-ID digests, not whole-file equality across commits. The ordered descriptor-map SHA-256 for the measured cases is `28fc69c35326dd8b45cd45c3d0b0bd98b779a2ad002f36834f4b370e90f89033`.
 
+**Clean replay: PASS.** At `cf637446e97cbe2ae4ab5211a87759efa2091d3a`, a fresh checkout and `npm ci` reproduced all 100 descriptor digests, all 201 JPEGs, the 10 sheets and both complete resource-count cycles exactly on the same software renderer. Typecheck, 129 unit tests and 24 browser fixture tests passed; the P06 payload digest matched. An initial offline-only dependency install could not run because an npm tarball was not cached; the regular locked install fetched it. The capture itself required only the local static listener.
+
 ## Capture settings and interpretation
 
 - 1440 x 1000 browser viewport, DPR 1, 900 x 640 preserved sRGB drawing buffer, JPEG quality 0.84, `en-US`, UTC, reduced motion, software rendering. No animation loop, clock input or navigation simulation. The silhouette is mass/roof geometry only, neutral lighting, no posters, material colours, sign text or facade ornament.
