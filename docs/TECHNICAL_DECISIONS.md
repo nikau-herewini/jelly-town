@@ -83,7 +83,7 @@ T01-T20 were confirmed on 2026-11-30. See the [architecture](ARCHITECTURE.md) fo
 
 **Technical references.** Vite [HTML build entries](https://vite.dev/guide/build.html#multi-page-app), [public directory behaviour](https://vite.dev/config/shared-options.html#publicdir) and [output directory](https://vite.dev/config/build-options.html#build-outdir); [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces/).
 
-**Required validation (not performed).** At implementation time, check imports in CI and inspect the built client artifact for Workshop modules, fixtures and other unintended files. P02 should compare descriptors from the same representative inputs and rules used by the town and Workshop, including generation without a browser or GPU. P05 should observe zero renderer chunk requests during non-3D browse-to-play. In P06 the client output is the sole Jelly Town payload; the separately retained official client is covered by T19. Verify both on an unmodified Jellyfin server under the candidate base paths. Do not infer those results from the folder layout.
+**Validation.** [P02](validation/P02-buildings/RESULTS.md) measured 100 matching headless, movie-projection and Workshop descriptors. The separate build produced a Workshop with no media client, and the P06 candidate tree remained byte-identical. Keep the import and emitted-bundle checks in subsequent builds; a future production town still needs integration evidence. P05 should observe zero renderer chunk requests during non-3D browse-to-play. In P06 the client output is the sole Jelly Town payload; the separately retained official client is covered by T19. Verify both on an unmodified Jellyfin server under the candidate base paths. Do not infer those results from the folder layout.
 
 ## T03 - Jellyfin API integration and authentication
 
@@ -113,7 +113,7 @@ Use memory by default. Explicit opt-in may retain one installation-scoped login 
 
 **Alternatives, rationale and trade-offs:** one mesh per part aids debugging but increases draw calls. One global batch complicates culling, picking and eviction. Regional batching adds ownership bookkeeping but permits bounded updates. WebGPU-first or dual backends expand the device/shader test matrix before a demonstrated need. Explicitly release unique GPU resources and release shared resources only at last use. No app-managed persistent caches.
 
-**References/validation:** [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html), [disposal](https://threejs.org/manual/pages/how-to-dispose-of-objects.html). P02 compare previews and street; P04 measure regional batch cost and resource release; P05 force context loss during playback. No measured GPU budget yet.
+**References/validation:** [WebGLRenderer](https://threejs.org/docs/pages/WebGLRenderer.html), [InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html), [disposal](https://threejs.org/manual/pages/how-to-dispose-of-objects.html). P02 compare previews and street; P04 measure regional batch cost and resource release; P05 force context loss during playback. [P02](validation/P02-buildings/RESULTS.md#renderer-and-boundaries) observed equal warmed peak/idle resources in two 201-view cycles in one SwiftShader context. This is not a measured hardware GPU budget.
 
 ## T06 - Coordinates and world representation
 
@@ -145,7 +145,7 @@ Use memory by default. Explicit opt-in may retain one installation-scoped login 
 
 **Alternatives/rationale/trade-offs:** complete prefabs are art-directable but repeat at scale. A custom grammar/DSL adds tooling, debugging and versioning cost. Typed family code is independently testable; share part contracts to prevent duplication. Start with representative cinema families; add the rest incrementally. Do not require AI or save outputs.
 
-**References/validation:** [building contract and rubric](design/BUILDING_DESIGN.md). P02: at least 100 representative cases. Check valid finite geometry, indices, compatible attachments, footprint, entrances and poster proportions. Review silhouettes with artwork hidden, then identity and readability with artwork visible. Track failure/fallback rates, not only attractive examples.
+**References/validation:** [building contract and rubric](design/BUILDING_DESIGN.md). P02: at least 100 representative cases. Check valid finite geometry, indices, compatible attachments, footprint, entrances and poster proportions. Review silhouettes with artwork hidden, then identity and readability with artwork visible. Track failure/fallback rates, not only attractive examples. [P02 structural and visual evidence](validation/P02-buildings/RESULTS.md) supports plot-fitting and determinism for the fixed inputs. Fifteen recipes do not themselves prove meaningful variety; the gallery was accepted overall, without individual plate ratings.
 
 ## T10 - Materials, textures and asset management
 
@@ -153,7 +153,7 @@ Use memory by default. Explicit opt-in may retain one installation-scoped login 
 
 **Alternatives/trade-offs:** thumbnail analysis provides richer colours but costs bandwidth and decode work and needs cross-engine determinism checks. Per-building baked materials scale poorly. Fixed palettes lack artwork influence. BlurHash coverage and averages are not assured; review actual coverage and quality before accepting a release. No external services, per-title baked files or persistent caches.
 
-**References/validation:** [Jellyfin schema](https://api.jellyfin.org/), [BlurHash DC encoding](https://github.com/woltapp/blurhash/blob/master/Algorithm.md), [Three.js colour management](https://threejs.org/manual/pages/color-management.html). P01 measures valid matching hash availability; P02 checks colour, contrast, legibility, fallbacks and repeatability; P04 measures decoded texture residency. If inadequate, validate a bounded deterministic sampler rather than silently changing the rule.
+**References/validation:** [Jellyfin schema](https://api.jellyfin.org/), [BlurHash DC encoding](https://github.com/woltapp/blurhash/blob/master/Algorithm.md), [Three.js colour management](https://threejs.org/manual/pages/color-management.html). P01 measures valid matching hash availability; P02 checks colour, contrast, legibility, fallbacks and repeatability; P04 measures decoded texture residency. [P02](validation/P02-buildings/RESULTS.md#identity-colour-and-fit) measured 80 current-tag and 20 explicit family palettes with 95 fitted posters and 5 placeholders. This does not establish colour quality for real libraries. If inadequate, validate a bounded deterministic sampler rather than silently changing the rule.
 
 ## T11 - World streaming, level of detail and resource management
 
@@ -201,7 +201,7 @@ Use memory by default. Explicit opt-in may retain one installation-scoped login 
 
 **Alternatives/trade-offs:** Storybook can host UI fixtures but still needs a 3D harness. A DCC preview tests assets, not the composed browser output. Direct reuse costs a small tool UI but prevents preview drift and makes failures reproducible for isolated contributors.
 
-**References/validation:** [building review rubric](design/BUILDING_DESIGN.md), [Storybook comparison](https://storybook.js.org/docs/writing-tests/visual-testing). P02 uses at least 100 inputs, records invalid/fallback counts and keeps representative successes and failures. P06/CI exclude the entire Workshop graph and fixtures from release output.
+**References/validation:** [building review rubric](design/BUILDING_DESIGN.md), [Storybook comparison](https://storybook.js.org/docs/writing-tests/visual-testing). P02 uses at least 100 inputs, records invalid/fallback counts and keeps representative successes and failures. P06/CI exclude the entire Workshop graph and fixtures from release output. The [P02 Workshop and rerun procedure](validation/P02-buildings/REPRODUCE.md) exercise one reusable renderer without a Jellyfin instance. Baselines are development evidence only.
 
 ## T17 - Demo Town architecture
 
@@ -233,4 +233,4 @@ Use memory by default. Explicit opt-in may retain one installation-scoped login 
 
 **Alternatives/trade-offs:** one serial tree is adequate for one task, not parallel edits; a dedicated agent orchestration service adds maintenance without improving contracts. Small changes need more explicit interfaces but are easier to review, revert and test. Preserve failed/blocked evidence; no blanket baseline refresh.
 
-**References/validation:** [Git worktrees](https://git-scm.com/docs/git-worktree), [project agent instructions](../AGENTS.md). Review task scope and test wiring, demonstrate isolated family edits with P02 and verify changed boundaries through T18 gates.
+**References/validation:** [Git worktrees](https://git-scm.com/docs/git-worktree), [project agent instructions](../AGENTS.md). Review task scope and test wiring and verify changed boundaries through T18 gates. The [P02 temporary-copy rehearsal](validation/P02-buildings/isolation.json) changed one Art Deco finish in 20 buildings with zero other differences across the 100 descriptors. It does not substitute for the human art review.

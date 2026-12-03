@@ -7,6 +7,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:client": "vite build",
+    "build:workshop": "vite build --config vite.workshop.config.ts",
+    "test:p02:node": "node tools/p02/posters.mjs && node tools/p02/batch.ts && node tools/p02/family-isolation.ts",
+    "test:p02:browser": "node tools/p02/capture.mjs",
+    "test:p02": "npm run test:p02:node && npm run build:workshop && npm run test:p02:browser && node tools/p02/export-atlas.ts",
     "test": "vitest run --config vitest.config.ts",
     "test:browser": "playwright test --config tests/browser.config.ts",
     "test:p01:real": "node tools/p01/measure.mjs",
@@ -23,13 +27,15 @@
     "axios": "1.21.1",
     "hls.js": "1.7.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@types/node": "24.19.4",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
     "typescript": "7.0.2",
     "vite": "8.4.0",
     "vitest": "5.1.2"

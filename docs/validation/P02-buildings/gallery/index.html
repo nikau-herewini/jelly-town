@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Picture houses | P02 review atlas</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f3e9;
+        --ink: #233b32;
+        --mute: #52665b;
+        --rule: #c7cec1;
+        --cream: #fffaf0;
+        --terra: #9b492e;
+        --pale: #e9ede1;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button,
+      select,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        touch-action: manipulation;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #497c78;
+        outline-offset: 3px;
+      }
+      button {
+        background: var(--cream);
+        border: 1px solid var(--rule);
+        border-radius: 5px;
+        padding: 9px 13px;
+        font-weight: 620;
+        font-size: 14px;
+        min-height: 40px;
+      }
+      button:hover:not(:disabled) {
+        border-color: var(--ink);
+      }
+      button[aria-pressed='true'],
+      button.strong {
+        background: var(--ink);
+        color: var(--cream);
+        border-color: var(--ink);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .mast {
+        background: var(--ink);
+        color: var(--cream);
+        border-bottom: 4px solid #d6a55d;
+      }
+      .mast .wrap {
+        height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .mark {
+        font-weight: 740;
+        letter-spacing: -0.035em;
+        font-size: 18px;
+      }
+      .serial,
+      .over,
+      .tag,
+      .folio,
+      .foot,
+      #status {
+        font:
+          600 11px/1.5 ui-monospace,
+          Menlo,
+          monospace;
+        letter-spacing: 0.095em;
+      }
+      .serial {
+        color: #e4e4d4;
+      }
+      .hero {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 28px 0 20px;
+      }
+      .over,
+      .folio,
+      .foot {
+        color: var(--mute);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 500;
+        letter-spacing: -0.045em;
+      }
+      h1 {
+        font-size: clamp(43px, 7vw, 76px);
+        line-height: 0.97;
+        margin: 6px 0 0;
+      }
+      h1 i {
+        color: var(--terra);
+      }
+      .hero p {
+        max-width: 380px;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--mute);
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 14px 0;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+      .toolbar label {
+        font-size: 12px;
+        font-weight: 700;
+        margin-right: 7px;
+      }
+      .toolbar select {
+        font-size: 16px;
+        padding: 8px 26px 8px 8px;
+        border: 1px solid var(--rule);
+        background: var(--cream);
+        border-radius: 5px;
+      }
+      .switch {
+        display: flex;
+        gap: 4px;
+      }
+      .switch button {
+        font-size: 13px;
+      }
+      .chapter {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 10px;
+        margin: 23px 0 12px;
+      }
+      .chapter h2 {
+        font-size: clamp(26px, 4vw, 41px);
+        line-height: 1.05;
+        margin: 3px 0;
+      }
+      .chapter p {
+        font-size: 14px;
+        color: var(--mute);
+        margin: 5px 0;
+      }
+      .tag {
+        color: var(--terra);
+        letter-spacing: 0.03em;
+        text-align: right;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+        gap: 12px;
+      }
+      .tile {
+        background: var(--cream);
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        padding: 0;
+        overflow: hidden;
+        min-height: 0;
+        text-align: left;
+        position: relative;
+      }
+      .tile img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 45/32;
+        background: #dfded5;
+        object-fit: contain;
+      }
+      .tile .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        min-height: 36px;
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      .badge {
+        font:
+          600 10px ui-monospace,
+          monospace;
+        color: var(--mute);
+        text-align: right;
+      }
+      .tile.picked {
+        outline: 2px solid var(--ink);
+        outline-offset: 1px;
+      }
+      .tile.rework {
+        outline: 2px solid var(--terra);
+      }
+      .tools {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .note {
+        background: var(--pale);
+        border: 1px solid var(--rule);
+        padding: 16px;
+        margin: 20px 0;
+        border-radius: 5px;
+      }
+      .note label {
+        display: block;
+        font-weight: 650;
+        font-size: 14px;
+        margin-bottom: 5px;
+      }
+      .note small {
+        color: var(--mute);
+      }
+      textarea {
+        width: 100%;
+        min-height: 55px;
+        background: var(--cream);
+        border: 1px solid #a8b5a7;
+        padding: 8px;
+        border-radius: 3px;
+        resize: vertical;
+        font-size: 15px;
+      }
+      .review {
+        border-top: 2px solid var(--ink);
+        padding: 14px 0 28px;
+        margin-top: 24px;
+      }
+      .review summary {
+        font-weight: 700;
+      }
+      .review p {
+        line-height: 1.5;
+        color: var(--mute);
+        font-size: 14px;
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0 0 24px;
+      }
+      .lineup {
+        width: 100%;
+        display: block;
+        background: #dedacb;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        align-items: center;
+        gap: 20px;
+        line-height: 1.5;
+      }
+      .line h3 {
+        font-size: 28px;
+        margin: 4px 0;
+      }
+      .line p {
+        color: var(--mute);
+      }
+      dialog {
+        padding: 0;
+        width: min(94vw, 880px);
+        max-height: 92dvh;
+        border: 1px solid var(--rule);
+        border-radius: 7px;
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 0 22px 90px #18231d45;
+      }
+      dialog::backdrop {
+        background: #15241dd6;
+      }
+      .dhead {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+      }
+      .zoom {
+        width: 100%;
+        height: auto;
+        max-height: 57dvh;
+        object-fit: contain;
+        display: block;
+        background: #e8e5db;
+      }
+      .dfoot {
+        padding: 12px;
+      }
+      .dfoot h3 {
+        font-size: 23px;
+        margin: 0 0 6px;
+      }
+      .dfoot p {
+        font-size: 13px;
+        line-height: 1.45;
+        margin: 0 0 9px;
+        color: var(--mute);
+      }
+      .dfoot input {
+        width: 100%;
+        margin: 7px 0;
+        padding: 7px;
+        border: 1px solid var(--rule);
+        background: var(--cream);
+      }
+      #fault {
+        color: #772c20;
+        background: #ffe5ca;
+        padding: 9px;
+      }
+      #status {
+        color: var(--mute);
+        min-height: 1.6em;
+        margin: 4px 0;
+      }
+      #load {
+        padding: 12px;
+      }
+      .required {
+        color: var(--terra);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 680px) {
+        .wrap {
+          padding: 0 13px;
+        }
+        .hero {
+          display: block;
+          padding: 19px 0;
+        }
+        .hero p {
+          margin: 9px 0 0;
+        }
+        .toolbar {
+          gap: 9px;
+          align-items: start;
+        }
+        .switch button {
+          padding: 7px 9px;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 7px;
+        }
+        .chapter {
+          margin: 16px 0 10px;
+        }
+        .tag {
+          display: none;
+        }
+        .line {
+          display: block;
+        }
+        .foot {
+          display: block;
+        }
+        .serial {
+          font-size: 9px;
+        }
+        .dfoot .tools {
+          gap: 4px;
+        }
+        .dfoot button {
+          padding: 7px 9px;
+        }
+        dialog {
+          width: 96vw;
+        }
+        .zoom {
+          max-height: 48dvh;
+        }
+        .tile .bar {
+          padding: 4px 6px;
+        }
+        .toolbar label {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap">
+        <span class="mark">Jelly Workshop</span><span class="serial">FIELD SERIES &nbsp;/&nbsp; 02</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="over">ARCHITECTURE &nbsp; / &nbsp; REVIEW ATLAS</div>
+          <h1>Picture houses<i>.</i></h1>
+        </div>
+        <p>
+          100 cinemas, five architectural families. These are captures of the actual generator, not concept
+          art. Start with the shapes; then visit the street.
+        </p>
+      </section>
+      <div id="load" role="status">Opening review plates…</div>
+      <div id="fault" role="alert" hidden></div>
+      <div class="toolbar">
+        <div>
+          <label for="fam">Family</label
+          ><select id="fam" aria-label="Family"></select>
+        </div>
+        <div class="switch">
+          <button data-view="silhouette">1 · Shapes</button><button data-view="street">2 · Street</button
+          ><button data-view="lineup">Lineup</button>
+        </div>
+      </div>
+      <section class="chapter">
+        <div>
+          <div class="over" id="serial"></div>
+          <h2 id="title"></h2>
+          <p id="hint"></p>
+        </div>
+        <span class="tag" id="counter"></span>
+      </section>
+      <div id="grid" class="grid"></div>
+      <div class="line" id="line" hidden>
+        <img class="lineup" src="lineup.jpg" alt="Five primary cinemas together on a fixed pavement" />
+        <div>
+          <div class="over">SCALE CHECK</div>
+          <h3>One pavement, five neighbours.</h3>
+          <p>
+            Compare their heights, doors and rooflines. This is a fixed five-plot composition, not a
+            procedurally planned street.
+          </p>
+          <label for="town">Do they read as cinemas in one town?</label
+          ><textarea
+            id="town"
+            maxlength="180"
+            placeholder="Name anything that looks out of place."
+          ></textarea>
+        </div>
+      </div>
+      <section id="notes" class="note">
+        <label for="reason" id="reason-label">What distinguishes your three shapes?</label
+        ><textarea
+          id="reason"
+          maxlength="180"
+          placeholder="For example: side tower vs. twin spires vs. a lower cross-wing…"
+        ></textarea
+        ><small id="recap"></small>
+      </section>
+      <details class="review" id="review">
+        <summary>Prepare review notes</summary>
+        <p>
+          Nothing is marked passed by default. Picks and verdicts stay in this tab only. Copy a partial or
+          completed review before closing. For street review, inspect plate 01, flagged outliers and plates
+          13–20 in each family. A text note can identify anything else that needs work.
+        </p>
+        <textarea id="result" aria-label="Review notes to copy" readonly rows="7"></textarea>
+        <div class="tools"><button id="copy">Copy notes</button></div>
+        <div id="status" aria-live="polite"></div>
+      </details>
+      <div class="foot"><span>P02 · HUMAN REVIEW</span><span id="revision"></span></div>
+    </main>
+    <dialog id="modal">
+      <div class="dhead">
+        <span class="folio" id="ref"></span><button id="close" aria-label="Close plate">Close ×</button>
+      </div>
+      <img class="zoom" id="large" alt="Selected cinema study" />
+      <div class="dfoot">
+        <h3 id="name"></h3>
+        <p id="rubric"></p>
+        <div class="tools">
+          <button id="pick" class="strong"></button><button id="redo">Needs work</button
+          ><button id="back" aria-label="Previous plate">←</button
+          ><button id="next" aria-label="Next plate">→</button>
+        </div>
+        <input
+          id="issue"
+          aria-label="Issue with this plate"
+          placeholder="Optional: what needs work?"
+          maxlength="100"
+        />
+      </div>
+    </dialog>
+    <script src="plates.js"></script>
+    <script>
+      'use strict';
+      const DATA = window.P02_ATLAS;
+      const $ = (id) => document.getElementById(id);
+      window.onerror = () => {
+        $('load').hidden = true;
+        $('fault').hidden = false;
+        $('fault').textContent =
+          'The atlas could not finish loading. Open the contact sheets or try reloading.';
+      };
+      const families = {
+        'art-deco': 'Art Deco',
+        futuristic: 'Futuristic',
+        gothic: 'Gothic',
+        'storybook-cottage': 'Storybook cottage',
+        industrial: 'Industrial',
+      };
+      const groups = Object.keys(families),
+        picks = {},
+        comments = {},
+        verdicts = {},
+        issues = {};
+      let family = groups[0],
+        mode = 'silhouette',
+        current = null;
+      for (const f of groups) {
+        $('fam').add(new Option(families[f], f));
+        picks[f] = new Set();
+      }
+      const ids = (f) => DATA.cases.filter((c) => c.family === f),
+        num = (c) => c.id.slice(-2);
+      const required = (c) => num(c) === '01' || Number(num(c)) >= 13 || c.flag;
+      function txt(id, t) {
+        $(id).textContent = t;
+      }
+      function render() {
+        for (const b of document.querySelectorAll('[data-view]'))
+          b.setAttribute('aria-pressed', String(b.dataset.view === mode));
+        const group = ids(family),
+          shape = mode === 'silhouette',
+          line = mode === 'lineup';
+        $('grid').hidden = line;
+        $('line').hidden = !line;
+        $('notes').hidden = !shape;
+        $('fam').disabled = line;
+        txt('serial', line ? 'REFERENCE PLATE' : `FAMILY 0${groups.indexOf(family) + 1} / 05`);
+        txt('title', line ? 'The lineup' : families[family]);
+        txt(
+          'hint',
+          line
+            ? 'Five primary cases on their shared scale.'
+            : shape
+              ? 'Pick three nominal studies (01–16) with genuinely different masses or rooflines.'
+              : 'Open a plate at full size. Check entrance, poster fit, title and colour.',
+        );
+        txt(
+          'counter',
+          line
+            ? '5 FIXED PLOTS'
+            : shape
+              ? `${picks[family].size} / 3 SELECTED`
+              : `${group.filter((c) => verdicts[c.id]).length} / 20 REVIEWED`,
+        );
+        $('grid').replaceChildren();
+        if (!line)
+          for (const c of group) {
+            const t = document.createElement('button'),
+              img = new Image(),
+              bar = document.createElement('span'),
+              label = document.createElement('b'),
+              badge = document.createElement('span');
+            const marked = shape ? picks[family].has(c.id) : verdicts[c.id];
+            t.className =
+              'tile' + (marked ? ' picked' : '') + (!shape && marked === 'rework' ? ' rework' : '');
+            img.src = mode + '/' + c.id + '.jpg';
+            img.loading = 'lazy';
+            img.alt = (shape ? 'Poster-hidden silhouette' : 'Street view') + ' of ' + c.id;
+            img.onerror = () => {
+              img.alt = 'Unavailable: ' + c.id;
+            };
+            bar.className = 'bar';
+            label.textContent = 'Plate ' + num(c);
+            badge.className = 'badge';
+            badge.textContent = shape
+              ? marked
+                ? 'Picked'
+                : 'View ↗'
+              : marked === 'pass'
+                ? 'Passed'
+                : marked === 'rework'
+                  ? 'Rework'
+                  : required(c)
+                    ? 'Review •'
+                    : 'View ↗';
+            if (!shape && required(c) && !marked) badge.classList.add('required');
+            bar.append(label, badge);
+            t.append(img, bar);
+            t.onclick = () => open(c);
+            $('grid').append(t);
+          }
+        $('reason').value = comments[family] || '';
+        txt(
+          'recap',
+          picks[family].size
+            ? 'Picked: ' + [...picks[family]].map((id) => id.slice(-2)).join(', ')
+            : 'No silhouettes picked yet. If three do not stand apart, say so above.',
+        );
+        sync();
+      }
+      function open(c) {
+        current = c;
+        const shape = mode === 'silhouette';
+        $('large').src = mode + '/' + c.id + '.jpg';
+        $('large').alt = (shape ? 'Unlabelled massing study ' : 'Street-level plate ') + c.id;
+        txt('ref', families[family] + '  /  ' + c.id);
+        txt('name', shape ? 'Massing study ' + num(c) : c.title);
+        txt(
+          'rubric',
+          shape
+            ? Number(num(c)) > 16
+              ? 'Fallback control. Compare this plate, but use 01–16 for the three nominal picks.'
+              : 'Ignore small details. Compare where the building rises, steps back, or breaks its roofline.'
+            : (c.note ? c.note + ' · ' : '') +
+                'Can you find the entrance and the whole poster or placeholder? Full film title is shown above.',
+        );
+        txt(
+          'pick',
+          shape
+            ? picks[family].has(c.id)
+              ? 'Remove pick'
+              : 'Pick this shape'
+            : verdicts[c.id] === 'pass'
+              ? 'Passed ✓'
+              : 'Pass plate',
+        );
+        $('pick').disabled =
+          shape && (Number(num(c)) > 16 || (picks[family].size === 3 && !picks[family].has(c.id)));
+        $('redo').hidden = shape;
+        $('redo').setAttribute('aria-pressed', String(verdicts[c.id] === 'rework'));
+        $('issue').hidden = shape;
+        $('issue').value = issues[c.id] || '';
+        if (!$('modal').open) $('modal').showModal();
+      }
+      function sync() {
+        let lines = ['P02 review · ' + DATA.revision.slice(0, 8)];
+        for (const f of groups) {
+          const a = ids(f),
+            p = [...picks[f]].map((x) => x.slice(-2));
+          const pass = a.filter((c) => verdicts[c.id] === 'pass').map(num);
+          const redo = a
+            .filter((c) => verdicts[c.id] === 'rework')
+            .map((c) => num(c) + (issues[c.id] ? ' (' + issues[c.id] + ')' : ''));
+          if (!p.length && !pass.length && !redo.length && !comments[f]) continue;
+          lines.push(
+            families[f] +
+              ': ' +
+              [
+                p.length ? 'shapes ' + p.join('/') : '',
+                comments[f] || '',
+                pass.length ? 'street pass ' + pass.join(',') : '',
+                redo.length ? 'rework ' + redo.join(', ') : '',
+              ]
+                .filter(Boolean)
+                .join('; '),
+          );
+        }
+        if ($('town').value) lines.push('Lineup: ' + $('town').value);
+        if (lines.length === 1) lines.push('No visual verdicts recorded.');
+        $('result').value = lines.join('\n');
+      }
+      $('pick').onclick = () => {
+        if (!current) return;
+        const c = current;
+        if (mode === 'silhouette') {
+          const p = picks[family];
+          if (p.has(c.id)) p.delete(c.id);
+          else if (p.size < 3) p.add(c.id);
+        } else verdicts[c.id] = 'pass';
+        render();
+        open(c);
+      };
+      $('redo').onclick = () => {
+        verdicts[current.id] = 'rework';
+        render();
+        open(current);
+        $('issue').focus();
+      };
+      $('issue').oninput = () => {
+        issues[current.id] = $('issue').value;
+        if (issues[current.id]) verdicts[current.id] = 'rework';
+        sync();
+      };
+      $('back').onclick = () => {
+        const a = ids(family);
+        open(a[(a.indexOf(current) + 19) % 20]);
+      };
+      $('next').onclick = () => {
+        const a = ids(family);
+        open(a[(a.indexOf(current) + 1) % 20]);
+      };
+      $('close').onclick = () => $('modal').close();
+      $('modal').addEventListener('close', render);
+      $('town').oninput = sync;
+      $('reason').oninput = () => {
+        comments[family] = $('reason').value;
+        sync();
+      };
+      $('fam').onchange = () => {
+        family = $('fam').value;
+        render();
+      };
+      for (const b of document.querySelectorAll('[data-view]'))
+        b.onclick = () => {
+          mode = b.dataset.view;
+          render();
+        };
+      $('copy').onclick = async () => {
+        sync();
+        try {
+          await navigator.clipboard.writeText($('result').value);
+          txt('status', 'Copied.');
+        } catch {
+          $('result').focus();
+          $('result').select();
+          txt('status', 'Select Copy to copy these notes.');
+        }
+      };
+      txt('revision', 'CAPTURE ' + DATA.revision.slice(0, 8));
+      $('load').hidden = true;
+      render();
+    </script>
+  </body>
+</html>

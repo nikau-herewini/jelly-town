@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <title>Cinema studies | Jelly Workshop</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap mast-row">
+        <div class="imprint">
+          <svg width="29" height="29" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M3 28V14l6-3V7l7-4 7 4v4l6 3v14H3Z" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M9 28V16l7-4 7 4v12m-10 0v-7l3-2 3 2v7M16 4v8"
+              stroke="currentColor"
+              stroke-width="2"
+            /></svg
+          ><strong>Jelly Workshop</strong>
+        </div>
+        <span class="serial">FIELD SERIES &nbsp;/&nbsp; 02</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="lede">
+        <div>
+          <div class="eyebrow"><span class="dash"></span> ARCHITECTURE LAB</div>
+          <h1>Cinema studies<span>.</span></h1>
+          <p>Five families, one town. Compare the forms before looking at the films.</p>
+        </div>
+        <div class="count"><b>100</b><small>FIXED STUDIES</small></div>
+      </div>
+      <div class="desk">
+        <section aria-label="Building preview" class="plate">
+          <div class="rail">
+            <span class="eyebrow">VIEW</span>
+            <div class="tabs" aria-label="Camera">
+              <button data-mode="street" aria-pressed="true">Street level</button
+              ><button data-mode="silhouette" aria-pressed="false">Silhouette</button
+              ><button data-mode="lineup" aria-pressed="false">Lineup</button>
+            </div>
+          </div>
+          <div class="frame">
+            <canvas id="preview" width="900" height="640" aria-label="Cinema building preview"
+              >A WebGL 2 browser is needed for this preview.</canvas
+            >
+            <div id="failure" role="alert" hidden></div>
+          </div>
+          <div class="caption">
+            <span id="camera-note">01 / Eye level · 1.65 m</span><span id="case-ref">ART-DECO-01</span>
+          </div>
+        </section>
+        <aside>
+          <div class="eyebrow">STUDY INDEX</div>
+          <label for="family">Architecture family</label
+          ><select id="family"></select
+          ><label for="case">Film study</label
+          ><select id="case"></select>
+          <div class="arrows">
+            <button id="prev" aria-label="Previous study">← Previous</button
+            ><button id="next" aria-label="Next study">Next →</button>
+          </div>
+          <hr />
+          <div class="eyebrow" id="number">PLATE 01 / 20</div>
+          <h2 id="case-title" aria-live="polite">Loading study…</h2>
+          <dl>
+            <dt>Frontage</dt>
+            <dd id="frontage">—</dd>
+            <dt>Artwork input</dt>
+            <dd id="art-source">—</dd>
+            <dt>Colour print</dt>
+            <dd id="colour">—</dd>
+          </dl>
+          <div class="chips" id="swatches" aria-label="Building palette"></div>
+          <details>
+            <summary>Inspect descriptor</summary>
+            <div id="inspector"></div>
+            <pre id="digest-info"></pre>
+          </details>
+        </aside>
+      </div>
+      <footer>
+        <span>JELLY TOWN &nbsp; / &nbsp; INTERNAL WORKSHOP</span
+        ><span>Original fixture art · Static, in-memory preview</span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
