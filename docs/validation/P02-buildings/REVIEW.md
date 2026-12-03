@@ -1,6 +1,6 @@
 # Picture houses: visual review
 
-**Human verdict: NOT TESTED.** The question is not whether two images differ pixel by pixel. It is whether the roof and arrangement of volumes make distinct buildings, and whether each looks like a cinema when approached from the pavement.
+**Human checkpoint: accepted.** The reviewer said, "P02 looks good to me. Continue with next experiment." No individual silhouette picks or fixture-level verdicts were supplied. The detailed rubric below remains available; the general approval does not fill in any plate. The question is not whether two images differ pixel by pixel. It is whether the roof and arrangement of volumes make distinct buildings, and whether each looks like a cinema when approached from the pavement.
 
 Start with the poster-hidden column. Every sheet contains plates 01–20 in the fixed input order, including repeats. To zoom and record individual picks without WebGL or a server, open `gallery/index.html` from a local copy. On GitHub, use the sheets and individual JPEGs below.
 

@@ -12,7 +12,7 @@
   "capture": {"status": "PASS", "singleViews": 200, "fixedLineups": 1, "sheets": 10, "cycles": 2, "contextsPerDocument": 1, "lostContexts": 0, "perViewRetries": 0, "silhouetteDuplicatePairs": [["art-deco-10", "art-deco-19"], ["futuristic-02", "futuristic-12"]], "fittedPosters": 95, "labelledPlaceholders": 5, "familyPaletteFallbacks": 20, "checkedHttpBodies": 143, "distinctHttpResources": 24, "externalRequests": 0, "storageCalls": 0},
   "nonLabRegressions": {"status": "PASS", "strictTypecheck": true, "unit": 129, "browserFixtures": 24, "p06StaticFiles": 7, "p06TreeSha256": "3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae"},
   "cleanReplay": {"status": "PASS", "commit": "cf637446e97cbe2ae4ab5211a87759efa2091d3a", "descriptorMatches": 100, "exactJpegMatches": 201, "exactContactSheetMatches": 10, "identicalResourceCycles": 2, "nodeRecordSha256": "18c5621123a93a3bd6646d01c613748909a0c1fe07ac7a7b3bd92a3eb412b38b", "browserRecordSha256": "5f55020fc89878ba657a1d54ce9a82ff6fb7f2caba7cfde9a94ce69e69af332f"},
-  "humanVisualReview": {"status": "NOT TESTED", "verdicts": [], "rubric": "REVIEW.md"},
+  "humanVisualReview": {"status": "PARTIAL", "checkpoint": "accepted for progression", "comment": "P02 looks good to me. Continue with next experiment.", "verdicts": [], "limitation": "No per-family picks or per-fixture verdicts supplied", "rubric": "REVIEW.md"},
   "physicalHardware": {"status": "NOT TESTED", "reason": "Software-only rendering; no P04 hardware or scale inference"},
   "records": {
     "node.json": "8acc24c33473a1f99114013abb45dc365f0893938689e01748564110185c0b4e",

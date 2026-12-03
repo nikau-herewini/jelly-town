@@ -145,7 +145,7 @@ Use memory by default. Explicit opt-in may retain one installation-scoped login 
 
 **Alternatives/rationale/trade-offs:** complete prefabs are art-directable but repeat at scale. A custom grammar/DSL adds tooling, debugging and versioning cost. Typed family code is independently testable; share part contracts to prevent duplication. Start with representative cinema families; add the rest incrementally. Do not require AI or save outputs.
 
-**References/validation:** [building contract and rubric](design/BUILDING_DESIGN.md). P02: at least 100 representative cases. Check valid finite geometry, indices, compatible attachments, footprint, entrances and poster proportions. Review silhouettes with artwork hidden, then identity and readability with artwork visible. Track failure/fallback rates, not only attractive examples. [P02 structural and visual evidence](validation/P02-buildings/RESULTS.md) supports plot-fitting and determinism for the fixed inputs. Fifteen recipes do not themselves prove meaningful variety; visual acceptance is still open.
+**References/validation:** [building contract and rubric](design/BUILDING_DESIGN.md). P02: at least 100 representative cases. Check valid finite geometry, indices, compatible attachments, footprint, entrances and poster proportions. Review silhouettes with artwork hidden, then identity and readability with artwork visible. Track failure/fallback rates, not only attractive examples. [P02 structural and visual evidence](validation/P02-buildings/RESULTS.md) supports plot-fitting and determinism for the fixed inputs. Fifteen recipes do not themselves prove meaningful variety; the gallery was accepted overall, without individual plate ratings.
 
 ## T10 - Materials, textures and asset management
 

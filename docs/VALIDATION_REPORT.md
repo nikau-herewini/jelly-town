@@ -8,7 +8,7 @@
 - Initial HLS delivery failed despite successful server encoding; an audio selection also silently played the wrong track. The fixes and reruns are part of the evidence, not grounds to claim general codec or client compatibility.
 - [P06 results and limits](validation/P06-deployment/RESULTS.md) · [installed matrix](validation/P06-deployment/run.json) · [reproduce](validation/P06-deployment/REPRODUCE.md). The intact nested official client worked at `/web/` and `/family/web/` with independent authentication. A Jelly Town logout is not an official dashboard logout. Web rollback and same-pin reinstall/reapply passed. A real 12.2.0 to 12.4.0 upgrade preserved the tested state at unchanged data paths; moving the data directory made three stock library IDs disappear, including in a same-version control. No production bundle is cleared for redistribution.
 - [P02 results](validation/P02-buildings/RESULTS.md) · [visual review atlas](validation/P02-buildings/REVIEW.md) · [measurements](validation/P02-buildings/run.json). The 100 fixed buildings passed structural and descriptor checks. Fifteen recipes produced 98 mass/roof geometries; two exact silhouette pairs repeat. Identical counts on two SwiftShader gallery cycles establish bounded preview reuse on that runner, not GPU performance or meaningful visual variety.
-- **Checkpoint:** P01 was accepted at review (PR #2). P06 was accepted at review (PR #3). P02 is **PARTIAL** until a human reviews the actual gallery. P03 has not started. **Phase 4 is not ready.**
+- **Checkpoint:** P01 was accepted at review (PR #2). P06 was accepted at review (PR #3). P02 was accepted for progression after visual review (PR #4); detailed plate verdicts were not recorded. P03 is next. **Phase 4 is not ready.**
 
 ## Progress tracker
 
@@ -16,7 +16,7 @@
 |---|---|---|---|---|
 | P01 — Jellyfin Connectivity | Bounded experiment complete | Named pairing measured | Accepted | Complete |
 | P06 — Drop-in Deployment | Bounded experiment complete | Named installations measured; see limits | Accepted | Complete |
-| P02 — Building Laboratory | Bounded experiment complete | 100 synthetic cases measured | Awaiting silhouette and street verdicts | PARTIAL |
+| P02 — Building Laboratory | Bounded experiment complete | 100 synthetic cases measured | Accepted overall; no plate-by-plate verdicts | Complete (see limits) |
 | P03 — Street Laboratory | Pending | Pending | Pending | Pending |
 | P05 — Media Interaction | Pending | Pending | Pending | Pending |
 | P04 — World Benchmark | Pending | Pending | Pending | Pending |
@@ -49,7 +49,7 @@ The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open
 |---|---|
 | Critical: permission-safe media round trip | P01 supports this for the tested pairing, codecs, fixtures and graceful stop. P05 still needs to preserve the session through presentation changes. |
 | Critical: replacement, prefixed URLs and official administration | P06 exercised real root/prefix/proxy deployment, lazy official administration and independent sessions. See P06's version-transition evidence and limits. Exact-source and licence clearance remain release gates. |
-| High: repetitive or incoherent architecture | P02: 100 fixed descriptors and both image sets measured. Within-recipe variety and common cinema identity still need the human silhouette/eye-level verdict. P03: street composition. |
+| High: repetitive or incoherent architecture | P02: 100 fixed descriptors and both image sets measured. The reviewer accepted the gallery overall; per-plate picks and ratings remain unrecorded. P03: street composition. |
 | High: inaccessible streets or excessive relocation | P03: canonical versioned descriptors, graph plus swept-clearance checks, permutations and measured relocation with no saved placement history. |
 | High: unbounded render/decode cost | P04: compare total catalogue to active detail, warmed return cycles, frame percentiles and cold startup on named hardware. 20,000 is a scale claim gate, not a requirement to start P01. |
 | High: loss of the non-3D media path | P01/P05: direct directory-to-player flow; P05 tests keyboard access, kinematic movement/capture, renderer failure and player continuity. |
@@ -68,4 +68,4 @@ Keep redacted run records under `docs/validation/<prototype>/`. Include fixture 
 
 ## Architecture changes and Phase 4 recommendations
 
-No change to Decision 00 is needed for this experiment. Keep the media contracts, session-owned adapter/player, guarded fetches and wired regressions as **reuse candidates**, not release code. The page-size-one UI, private lab and measurement hooks are not production dependencies. See [specific refactoring and residual risks](validation/P01-jellyfin/RESULTS.md#reuse-and-debt). Defer installation guidance, broader compatibility and production integration until the corresponding experiments and reviews pass. For P02, retain the shared descriptor, named samples and independent geometry checks. Keep the capture UI and its per-part rendering outside the installed client. Record the human visual verdict before starting P03.
+No change to Decision 00 is needed for this experiment. Keep the media contracts, session-owned adapter/player, guarded fetches and wired regressions as **reuse candidates**, not release code. The page-size-one UI, private lab and measurement hooks are not production dependencies. See [specific refactoring and residual risks](validation/P01-jellyfin/RESULTS.md#reuse-and-debt). Defer installation guidance, broader compatibility and production integration until the corresponding experiments and reviews pass. For P02, retain the shared descriptor, named samples and independent geometry checks. Keep the capture UI and its per-part rendering outside the installed client. The P02 checkpoint permits the P03 street experiment.
