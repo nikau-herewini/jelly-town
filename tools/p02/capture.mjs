@@ -156,7 +156,13 @@ function inspectGeometry(geometry) {
   for (const error of geometry.errors) errors.push(`${step}: geometry: ${error}`);
 }
 
-const screenshot = page => page.locator('#preview').screenshot({ type: 'jpeg', quality: 84, animations: 'disabled', timeout: 10000 });
+// The CSS box can start on a fractional page pixel (element screenshots then gain a row).
+// Capture the actual preserved WebGL drawing buffer. Do not crop/rescale a DOM screenshot.
+const screenshot = async page => Buffer.from(await page.locator('#preview').evaluate(canvas => {
+  const jpeg=canvas.toDataURL('image/jpeg',0.84);
+  if (!jpeg.startsWith('data:image/jpeg;base64,')) throw Error('Could not read the live drawing buffer');
+  return jpeg.split(',')[1];
+}), 'base64');
 
 async function checkTitle(page, title) {
   const heading = page.locator('#case-title');
