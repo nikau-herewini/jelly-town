@@ -7,7 +7,8 @@
 - [P01 results and limits](validation/P01-jellyfin/RESULTS.md) · [measured run](validation/P01-jellyfin/run.json) · [reproduce](validation/P01-jellyfin/REPRODUCE.md). Real-server, injected failure and unit evidence are identified separately.
 - Initial HLS delivery failed despite successful server encoding; an audio selection also silently played the wrong track. The fixes and reruns are part of the evidence, not grounds to claim general codec or client compatibility.
 - [P06 results and limits](validation/P06-deployment/RESULTS.md) · [installed matrix](validation/P06-deployment/run.json) · [reproduce](validation/P06-deployment/REPRODUCE.md). The intact nested official client worked at `/web/` and `/family/web/` with independent authentication. A Jelly Town logout is not an official dashboard logout. Web rollback and same-pin reinstall/reapply passed. A real 12.2.0 to 12.4.0 upgrade preserved the tested state at unchanged data paths; moving the data directory made three stock library IDs disappear, including in a same-version control. No production bundle is cleared for redistribution.
-- **Checkpoint:** P01 was accepted at review (PR #2). P06 was accepted at review (PR #3). P02 tests the five confirmed cinema families, 20 cases each. **Phase 4 is not ready.**
+- [P02 results](validation/P02-buildings/RESULTS.md) · [visual review atlas](validation/P02-buildings/REVIEW.md) · [measurements](validation/P02-buildings/run.json). The 100 fixed buildings passed structural and descriptor checks. Fifteen recipes produced 98 mass/roof geometries; two exact silhouette pairs repeat. Identical counts on two SwiftShader gallery cycles establish bounded preview reuse on that runner, not GPU performance or meaningful visual variety.
+- **Checkpoint:** P01 was accepted at review (PR #2). P06 was accepted at review (PR #3). P02 is **PARTIAL** until a human reviews the actual gallery. P03 has not started. **Phase 4 is not ready.**
 
 ## Progress tracker
 
@@ -15,12 +16,12 @@
 |---|---|---|---|---|
 | P01 — Jellyfin Connectivity | Bounded experiment complete | Named pairing measured | Accepted | Complete |
 | P06 — Drop-in Deployment | Bounded experiment complete | Named installations measured; see limits | Accepted | Complete |
-| P02 — Building Laboratory | Bounded experiment in progress | Pending | Pending | In progress |
+| P02 — Building Laboratory | Bounded experiment complete | 100 synthetic cases measured | Awaiting silhouette and street verdicts | PARTIAL |
 | P03 — Street Laboratory | Pending | Pending | Pending | Pending |
 | P05 — Media Interaction | Pending | Pending | Pending | Pending |
 | P04 — World Benchmark | Pending | Pending | Pending | Pending |
 
-The tracker describes workflow, not test results. P02/P03/P05/P04 remain **NOT TESTED**. For each run record criterion ID, applicability, commit and versions, inputs, command/steps, expected vs observed, retries, evidence and follow-up. Use PASS, FAIL, PARTIAL, BLOCKED or NOT TESTED. Identify out-of-milestone checks with a reason; a partial, inapplicable or missing test is not a pass. Keep fixture, real-server, human review and physical-hardware results separate.
+The tracker describes workflow; see the criterion results for evidence. P03/P05/P04 remain **NOT TESTED**. For each run record criterion ID, applicability, commit and versions, inputs, command/steps, expected vs observed, retries, evidence and follow-up. Use PASS, FAIL, PARTIAL, BLOCKED or NOT TESTED. Identify out-of-milestone checks with a reason; a partial, inapplicable or missing test is not a pass. Keep fixture, real-server, human review and physical-hardware results separate.
 
 ## Historical environment inventory (before P01)
 
@@ -48,7 +49,7 @@ The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open
 |---|---|
 | Critical: permission-safe media round trip | P01 supports this for the tested pairing, codecs, fixtures and graceful stop. P05 still needs to preserve the session through presentation changes. |
 | Critical: replacement, prefixed URLs and official administration | P06 exercised real root/prefix/proxy deployment, lazy official administration and independent sessions. See P06's version-transition evidence and limits. Exact-source and licence clearance remain release gates. |
-| High: repetitive or incoherent architecture | P02: shared pure generator and optional Three.js renderer; fixed batch of at least 100 cases, structural checks and human silhouette/eye-level review. P03: street composition. |
+| High: repetitive or incoherent architecture | P02: 100 fixed descriptors and both image sets measured. Within-recipe variety and common cinema identity still need the human silhouette/eye-level verdict. P03: street composition. |
 | High: inaccessible streets or excessive relocation | P03: canonical versioned descriptors, graph plus swept-clearance checks, permutations and measured relocation with no saved placement history. |
 | High: unbounded render/decode cost | P04: compare total catalogue to active detail, warmed return cycles, frame percentiles and cold startup on named hardware. 20,000 is a scale claim gate, not a requirement to start P01. |
 | High: loss of the non-3D media path | P01/P05: direct directory-to-player flow; P05 tests keyboard access, kinematic movement/capture, renderer failure and player continuity. |
@@ -57,10 +58,14 @@ The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open
 
 **P01:** [predeclared gates](validation/P01-jellyfin/EXPERIMENT.md) and [criterion-by-criterion results](validation/P01-jellyfin/RESULTS.md). Primary evidence for M01 and the real-media portion of M07; contributions, not blanket passes, for A02-A04, A07, M04 (art input only) and M10. No result for A01, P05 fullscreen/return or P04 performance.
 
-**P06:** [predeclared protocol](validation/P06-deployment/EXPERIMENT.md) and [criterion results](validation/P06-deployment/RESULTS.md). Primary installed evidence for A01/A05 and part of distribution gate E; contributions to A02, A06 and A07. The dashboard is the matching unmodified client, not a Jelly Town admin API. **P02, P03, P05, P04:** no runs or review verdicts. Their original measurable criteria remain unchanged.
+**P06:** [predeclared protocol](validation/P06-deployment/EXPERIMENT.md) and [criterion results](validation/P06-deployment/RESULTS.md). Primary installed evidence for A01/A05 and part of distribution gate E; contributions to A02, A06 and A07. The dashboard is the matching unmodified client, not a Jelly Town admin API.
+
+**P02:** [predeclared cases](validation/P02-buildings/EXPERIMENT.md), [criterion results](validation/P02-buildings/RESULTS.md), [earlier failures](validation/P02-buildings/HISTORY.md) and [review sheets](validation/P02-buildings/REVIEW.md). The isolated building portion of M09 passed for the named inputs/runtimes. M03/M04 and the P02 contribution to M11 remain partial. Original art, absent metadata and real renderer resources were checked without accessing Jellyfin. No walkable street or performance measurement.
+
+**P03, P05, P04:** no runs or review verdicts. Their original measurable criteria remain unchanged.
 
 Keep redacted run records under `docs/validation/<prototype>/`. Include fixture aliases and provenance, exact versions, commands, measured values and failures. Keep large generated media, credentials, raw traces, server data and token-bearing URLs out of version control. Record unavailable observations explicitly.
 
 ## Architecture changes and Phase 4 recommendations
 
-No change to Decision 00 is needed for this experiment. Keep the media contracts, session-owned adapter/player, guarded fetches and wired regressions as **reuse candidates**, not release code. The page-size-one UI, private lab and measurement hooks are not production dependencies. See [specific refactoring and residual risks](validation/P01-jellyfin/RESULTS.md#reuse-and-debt). Defer installation guidance, broader compatibility and production integration until the corresponding experiments and reviews pass.
+No change to Decision 00 is needed for this experiment. Keep the media contracts, session-owned adapter/player, guarded fetches and wired regressions as **reuse candidates**, not release code. The page-size-one UI, private lab and measurement hooks are not production dependencies. See [specific refactoring and residual risks](validation/P01-jellyfin/RESULTS.md#reuse-and-debt). Defer installation guidance, broader compatibility and production integration until the corresponding experiments and reviews pass. For P02, retain the shared descriptor, named samples and independent geometry checks. Keep the capture UI and its per-part rendering outside the installed client. Record the human visual verdict before starting P03.

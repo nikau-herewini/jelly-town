@@ -10,7 +10,7 @@
     "build:workshop": "vite build --config vite.workshop.config.ts",
     "test:p02:node": "node tools/p02/posters.mjs && node tools/p02/batch.ts && node tools/p02/family-isolation.ts",
     "test:p02:browser": "node tools/p02/capture.mjs",
-    "test:p02": "npm run test:p02:node && npm run build:workshop && npm run test:p02:browser",
+    "test:p02": "npm run test:p02:node && npm run build:workshop && npm run test:p02:browser && node tools/p02/export-atlas.ts",
     "test": "vitest run --config vitest.config.ts",
     "test:browser": "playwright test --config tests/browser.config.ts",
     "test:p01:real": "node tools/p01/measure.mjs",

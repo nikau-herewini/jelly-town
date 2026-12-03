@@ -1,0 +1,22 @@
+{
+  "experiment": "P02",
+  "overall": "PARTIAL",
+  "protocolCommit": "b3ec4003ff81e8e68c5050cbcd630636a01ea499",
+  "measuredCommit": "93c7cd15e9824a2032bb5a9366ed2f906c75a04f",
+  "rendererAndFamilyCommit": "b82a14eca0f785d684eabfe14abb85c14b57e8c6",
+  "inputs": {"source": "original synthetic fixtures only", "serverIdentity": "p02-studio", "families": 5, "studiesPerFamily": 20, "posterIllustrations": 20, "jellyfinAccess": false},
+  "versions": {"node": "24.22.3", "npm": "11.19.1", "typescript": "7.0.2", "vite": "8.4.0", "vitest": "5.1.2", "playwright": "1.65.1", "chromium": "156.0.8078.108", "three": "0.187.0", "os": "Debian 12 amd64", "renderer": "WebGL 2.0 / ANGLE Vulkan SwiftShader (Subzero)"},
+  "rules": {"schema": "cinema-cm-1", "building": "picture-houses-1", "palette": "print-ink-2"},
+  "geometry": {"status": "PASS", "studies": 100, "recipes": 15, "distinctMassRoofTuples": 98, "nominalMediumDistinctOf50": 49, "parts": 9837, "supportedNonGroundContacts": 9569, "structuralErrors": 0, "unexpectedFallbacks": 0, "primitives": 9, "primitiveTriangles": 300},
+  "determinism": {"status": "PASS", "nodeVsProjectionDifferences": 0, "orderDifferences": 0, "statusDifferences": 0, "browserMatches": 100, "browserMatchesAfterReload": 100, "descriptorMapSha256": "28fc69c35326dd8b45cd45c3d0b0bd98b779a2ad002f36834f4b370e90f89033"},
+  "capture": {"status": "PASS", "singleViews": 200, "fixedLineups": 1, "sheets": 10, "cycles": 2, "contextsPerDocument": 1, "lostContexts": 0, "perViewRetries": 0, "silhouetteDuplicatePairs": [["art-deco-10", "art-deco-19"], ["futuristic-02", "futuristic-12"]], "fittedPosters": 95, "labelledPlaceholders": 5, "familyPaletteFallbacks": 20, "checkedHttpBodies": 143, "distinctHttpResources": 24, "externalRequests": 0, "storageCalls": 0},
+  "nonLabRegressions": {"status": "PASS", "strictTypecheck": true, "unit": 129, "browserFixtures": 24, "p06StaticFiles": 7, "p06TreeSha256": "3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae"},
+  "humanVisualReview": {"status": "NOT TESTED", "verdicts": [], "rubric": "REVIEW.md"},
+  "physicalHardware": {"status": "NOT TESTED", "reason": "Software-only rendering; no P04 hardware or scale inference"},
+  "records": {
+    "node.json": "8acc24c33473a1f99114013abb45dc365f0893938689e01748564110185c0b4e",
+    "browser.json": "658023c04bda4e063ab5d84ed63857e416b167d6f654340ac9a5710cacfeec5a",
+    "isolation.json": "28024de6c6e1235e293bf5813af95cafdf8d5b83bfbb1dd623fb6ab2db58d4b9"
+  },
+  "priorFailures": "HISTORY.md"
+}
