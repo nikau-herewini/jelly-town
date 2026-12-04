@@ -14,7 +14,7 @@ export const startX = -780;
 export const startZ = -370;
 
 export async function pose(page) {
-  const p = (await stats(page)).pose;
+  const p = await page.evaluate(() => window.__p05Fixture.data.pose);
   if (!p) throw new Error('Native GL did not upload a view matrix');
   return { x: p.x * 100, y: p.y * 100, z: p.z * 100, yaw: Math.atan2(p.fx, -p.fz) * 180 / Math.PI,
     pitch: Math.asin(Math.max(-1, Math.min(1, p.fy))) * 180 / Math.PI };
@@ -34,11 +34,26 @@ export async function readyStreet(page) {
   return pose(page);
 }
 
-async function holdUntil(page, key, condition, timeout = 18_000) {
+// The 100 ms physics cap can slow a traversal under shared software GL load.
+// Stop at the measured endpoint, not an assumed wall-clock walk speed.
+async function holdUntil(page, key, condition, leg, timeout = 65_000) {
+  const began = performance.now();
+  let failure;
   await page.keyboard.down(key);
   try { await page.waitForFunction(condition.test, condition.arg, { timeout }); }
+  catch (error) { failure = error; }
   finally { await page.keyboard.up(key); }
-  return pose(page);
+  const last = await pose(page).catch(() => null);
+  if (failure) {
+    const end = last?.[leg.axis] ?? null;
+    const gap = end === null ? null : leg.target - end;
+    const remaining = gap === null ? null : leg.axis === 'yaw' ? Math.abs(shortest(gap)) : Math.abs(gap);
+    failure.fixtureLeg = { ...leg, key, end, remaining, unit: leg.axis === 'yaw' ? 'degrees' : 'cm',
+      elapsedMs: Math.round(performance.now() - began), limitMs: timeout };
+    throw failure;
+  }
+  if (!last) throw new Error('Native GL lost the measured endpoint');
+  return last;
 }
 
 export async function turn(page, angle) {
@@ -53,7 +68,7 @@ export async function turn(page, angle) {
     const current = Math.atan2(fx, -fz) * 180 / Math.PI;
     const turned = ((current - yaw) % 360 + 540) % 360 - 180;
     return Math.sign(delta) * turned >= Math.min(Math.abs(delta) - 1, 177);
-  } });
+  } }, { axis: 'yaw', from: before.yaw, target: angle });
 }
 
 export async function approach(page, movie) {
@@ -76,7 +91,7 @@ export async function traverse(page, x, key = 'w') {
   const initial = await pose(page);
   if (Math.abs(initial.x - x) <= 14) return initial;
   return holdUntil(page, key, { arg: [x, Math.sign(x - initial.x)], test: ([x, direction]) =>
-    direction * (window.__p05Fixture.data.pose.x * 100 - x) >= -12 });
+    direction * (window.__p05Fixture.data.pose.x * 100 - x) >= -12 }, { axis: 'x', from: initial.x, target: x });
 }
 
 export async function facePavement(page) {
@@ -89,9 +104,17 @@ export async function facePavement(page) {
   return pose(page);
 }
 
+export async function walkToZ(page, z, key) {
+  const initial = await pose(page);
+  const direction = Math.sign(z - initial.z);
+  if (!direction) return initial;
+  return holdUntil(page, key, { arg: [z, direction], test: ([z, direction]) =>
+    direction * (window.__p05Fixture.data.pose.z * 100 - z) >= 0 }, { axis: 'z', from: initial.z, target: z });
+}
+
 export async function reachPavement(page) {
   await facePavement(page);
-  return holdUntil(page, 'a', { arg: pavement + 6, test: z => window.__p05Fixture.data.pose.z * 100 <= z });
+  return walkToZ(page, pavement + 6, 'a');
 }
 
 // Normal and reduced visual evidence use the same physical route and target.

@@ -42,14 +42,20 @@ async function walkAxis(p, axis, goal) {
       const c = document.querySelector('[data-testid="street"]');
       const s = JSON.parse(c.dataset.worldPose);
       return (s[axis] - goal) * direction >= -10;
-    }, [axis, goal, direction], { timeout: 22_000 });
+    }, [axis, goal, direction], { timeout: 45_000 });
+  } catch {
+    const left = await pose(p).then(s => Math.round(Math.abs(goal - s[axis])), () => null);
+    check(false, `spatial ${axis} leg did not complete (${left ?? 'unknown'} cm remaining)`);
   } finally { await p.keyboard.up('w'); }
 }
 
 export async function explore(h) {
   const { p } = h;
+  // Stock has its own tab. Give the spatial task the foreground before sending keys.
+  await p.bringToFront();
   await tid(p, 'explore').click();
   await tid(p, 'street').waitFor();
+  await wait(() => p.evaluate(() => document.hasFocus() && document.activeElement?.getAttribute('data-testid') === 'street'), 'spatial surface never received input focus');
   await wait(async () => { const s = await counters(p); return s.created > 0 && s.contextHealthy && s.draws > 0 && s.callbacks > 0; }, 'real opted-in street did not draw');
 }
 
@@ -75,7 +81,7 @@ export async function spatialDetails(h, ids, id, beforeOpen) {
   check(!await tid(p, 'details').isVisible() && !h.infoRequests.length, 'the preview activated without a deliberate input');
   if (beforeOpen) await beforeOpen(previewReady);
   await p.keyboard.press('e');
-  await tid(p, 'details').waitFor();
+  await wait(() => tid(p, 'details').isVisible(), 'spatial details did not open after E');
   check((await tid(p, 'details').innerText()).includes(title), 'explicit street action did not open the matching details');
   await wait(() => p.evaluate(() => !document.pointerLockElement), 'spatial entry did not release pointer lock');
   return { via: 'spatial-preview', action: 'E', matched: true };

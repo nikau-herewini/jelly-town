@@ -5,12 +5,12 @@ import { check, round } from './live-guard.mjs';
 import { watchAndReturnToStreet } from './live-street.mjs';
 
 const successful = r => r.status >= 200 && r.status < 300;
-const compactUuid = /^[0-9a-f]{32}$/i;
-const dashedUuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const compactUuid = s => s?.length === 32 && /^[0-9a-f]{32}$/i.test(s);
+const dashedUuid = s => s?.length === 36 && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(s);
 export function itemPathMatch(pathItem, reportedItem) {
   if (pathItem === reportedItem) return 'exact';
-  const alternateFormats = (compactUuid.test(pathItem) && dashedUuid.test(reportedItem)) ||
-    (dashedUuid.test(pathItem) && compactUuid.test(reportedItem));
+  const alternateFormats = (compactUuid(pathItem) && dashedUuid(reportedItem)) ||
+    (dashedUuid(pathItem) && compactUuid(reportedItem));
   return alternateFormats && pathItem.replaceAll('-', '').toLowerCase() === reportedItem.replaceAll('-', '').toLowerCase()
     ? 'uuidFormatOnly' : 'mismatch';
 }
@@ -47,8 +47,10 @@ export async function verifyPlayback(h, before, id, method, requirements = {}) {
       itemMismatch: group.filter(r => itemPathMatch(r.item, id) === 'mismatch').length,
       sourceExact: group.filter(r => r.source === start.source).length,
       sourceAbsent: group.filter(r => r.source === undefined).length,
+      sourceMismatch: group.filter(r => r.source !== undefined && r.source !== start.source).length,
       sessionExact: group.filter(r => r.session === setup.play).length,
       sessionAbsent: group.filter(r => r.session === undefined).length,
+      sessionMismatch: group.filter(r => r.session !== undefined && r.session !== setup.play).length,
       headerAuth: group.filter(r => r.auth).length,
       urlKey: group.filter(r => r.nativeKey).length,
     };
@@ -108,6 +110,17 @@ export async function healthyContinuity(h, ids, id, output) {
     const inside = await video(p);
     check(kept(inside) && inside.time >= initial.time - 0.2 && inside.frames >= initial.frames, 'healthy fullscreen entry reset the player');
     output.inFullscreen = await advance(p, 1);
+    // This is the pointer-based presentation trial, not the keyboard-only entry test.
+    // Exercise the native video control and observe its actual volume, not audible SPL.
+    const videoControl = p.locator('video');
+    const originalVolume = await videoControl.evaluate(v => v.volume);
+    await videoControl.focus();
+    await p.keyboard.press('ArrowDown');
+    await wait(async () => (await videoControl.evaluate(v => v.volume)) < originalVolume, 'native video volume did not decrease');
+    const quieter = await videoControl.evaluate(v => v.volume);
+    await p.keyboard.press('ArrowUp');
+    await wait(async () => Math.abs((await videoControl.evaluate(v => v.volume)) - originalVolume) < 0.001, 'native video volume did not return');
+    output.nativeVolume = { original: originalVolume, decreased: round(quieter), restored: true, audioOutputMeasured: false };
     const beforeExit = await video(p);
     check(kept(beforeExit) && beforeExit.fullscreen, 'healthy player left fullscreen or lost its source');
     await tid(p, 'fullscreen').click();

@@ -1,0 +1,187 @@
+{
+  "scope": "Successive synthetic built-browser development trials; not the final measured run. Only redacted failure checkpoints and relevant observations are included.",
+  "records": [
+    {
+      "run": 1,
+      "head": "9719f1e23d552590fe955ff2f790d678160cf0b5",
+      "dirty": true,
+      "build": "8010665c9b86f06b06cdd3cbc2b41b14f6dffc00954ed3ef0f1705ab2b2a6443",
+      "status": "FAIL",
+      "failures": [
+        {
+          "case": "I2-native-lock-unlock-blur",
+          "checkpoint": "native-pointer-lock",
+          "kind": "Error"
+        },
+        {
+          "case": "I5-reduce",
+          "checkpoint": "fixed-copper-ticket-preview-image",
+          "kind": "Error"
+        },
+        {
+          "case": "I5-integrity",
+          "checkpoint": "all-six-distinct-views-present",
+          "kind": "Error"
+        }
+      ],
+      "passiveCrossings": 2,
+      "detailsTransitions": 0,
+      "observations": [
+        {
+          "case": "I2-native-lock-unlock-blur",
+          "webglDraws": 631,
+          "lastMeasuredPoseMeters": {
+            "x": -7.80000003047836,
+            "y": 1.6500000558964878,
+            "z": -3.700000172724984,
+            "fx": 0.8966046571731567,
+            "fz": -0.4373033046722412,
+            "fy": 0.06975647062063217
+          },
+          "lockTransitions": [],
+          "blurs": []
+        },
+        {
+          "case": "I5-reduce",
+          "webglDraws": 15175,
+          "lastMeasuredPoseMeters": {
+            "x": -3.3989111874025575,
+            "y": 1.6500000009913087,
+            "z": -5.136918315580043,
+            "fx": -0.07746952027082443,
+            "fz": -0.994551420211792,
+            "fy": 0.06975647062063217
+          },
+          "lockTransitions": [],
+          "blurs": []
+        },
+        {
+          "case": "I5-integrity"
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "head": "9719f1e23d552590fe955ff2f790d678160cf0b5",
+      "dirty": true,
+      "build": "8010665c9b86f06b06cdd3cbc2b41b14f6dffc00954ed3ef0f1705ab2b2a6443",
+      "status": "FAIL",
+      "failures": [
+        {
+          "case": "I2-native-lock-unlock-blur",
+          "checkpoint": "native-window-blur-held-key-and-return",
+          "kind": "Error"
+        }
+      ],
+      "passiveCrossings": 2,
+      "detailsTransitions": 0,
+      "observations": [
+        {
+          "case": "I2-native-lock-unlock-blur",
+          "webglDraws": 4273,
+          "lastMeasuredPoseMeters": {
+            "x": -5.499015549168074,
+            "y": 1.6500001047022828,
+            "z": -4.822265275680137,
+            "fx": 0.8966046571731567,
+            "fz": -0.4373033046722412,
+            "fy": 0.06975647062063217
+          },
+          "lockTransitions": [
+            {
+              "locked": true,
+              "trusted": true
+            },
+            {
+              "locked": false,
+              "trusted": true
+            }
+          ],
+          "blurs": []
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "head": "9719f1e23d552590fe955ff2f790d678160cf0b5",
+      "dirty": true,
+      "build": "8010665c9b86f06b06cdd3cbc2b41b14f6dffc00954ed3ef0f1705ab2b2a6443",
+      "status": "FAIL",
+      "failures": [
+        {
+          "case": "I1-deliberate-doors",
+          "checkpoint": "retreat-clears-and-stale-action-does-not-open",
+          "kind": "Error"
+        }
+      ],
+      "passiveCrossings": 20,
+      "detailsTransitions": 0,
+      "observations": [
+        {
+          "case": "I1-deliberate-doors",
+          "webglDraws": 24519,
+          "lastMeasuredPoseMeters": {
+            "x": 16.05840344581535,
+            "y": 1.649999941554987,
+            "z": -2.4015725726873516,
+            "fx": -0.021053019911050797,
+            "fz": -0.9934667944908142,
+            "fy": -0.11216268688440323
+          },
+          "lockTransitions": [
+            {
+              "locked": true,
+              "trusted": true
+            },
+            {
+              "locked": false,
+              "trusted": true
+            }
+          ],
+          "blurs": []
+        }
+      ]
+    },
+    {
+      "run": 4,
+      "head": "bf21bade6d3a2fdbf5f3a95243124d30826966d5",
+      "dirty": true,
+      "build": "8010665c9b86f06b06cdd3cbc2b41b14f6dffc00954ed3ef0f1705ab2b2a6443",
+      "status": "FAIL",
+      "failures": [
+        {
+          "case": "I1-deliberate-doors",
+          "checkpoint": "deliberate-dwell-and-focus-matinee-03",
+          "kind": "TimeoutError"
+        }
+      ],
+      "passiveCrossings": 20,
+      "detailsTransitions": 0,
+      "observations": [
+        {
+          "case": "I1-deliberate-doors",
+          "webglDraws": 18351,
+          "lastMeasuredPoseMeters": {
+            "x": 12.27704731467426,
+            "y": 1.649999781689523,
+            "z": -5.178634177523025,
+            "fx": 0.9933324456214905,
+            "fz": 0.000485433847643435,
+            "fy": -0.11528389900922775
+          },
+          "lockTransitions": [
+            {
+              "locked": true,
+              "trusted": true
+            },
+            {
+              "locked": false,
+              "trusted": true
+            }
+          ],
+          "blurs": []
+        }
+      ]
+    }
+  ]
+}

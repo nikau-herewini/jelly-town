@@ -1,22 +1,26 @@
 // Execute with: umask 077; ulimit -c 0; npm run build:p05; node tools/p05/fixture.mjs
-import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { arch, cpus, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect } from '@playwright/test';
+import { inputDigest } from './fingerprint.ts';
 import { barrier, entry, fixtureServer, movies, posterDesigns, serverId, sha256 } from './fixture-server.mjs';
 import { ax, fresh, id, launchFixture, rasterPosters, screenshot, stage, stats, storage, tabTo, viewport } from './fixture-browser.mjs';
 import { approach, copperPath, drag, errorAt, facePavement, pavement, pose, previewTiming, reachPavement, readyStreet, startX, startZ, thresholds,
-  trackPreview, travel, traverse, turn } from './fixture-paths.mjs';
+  trackPreview, travel, traverse, turn, walkToZ } from './fixture-paths.mjs';
 
 process.umask(0o077);
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const out = join(root, 'dist/p05-fixture');
-const reportFile = join(out, 'evidence.json');
+const args = process.argv.slice(2);
+const diagnostic = args.length === 1 ? /^--case=(I[1-5]-[a-zA-Z0-9-]+)$/.exec(args[0])?.[1] : undefined;
+if (args.length && !diagnostic) throw new Error('Usage: fixture.mjs [--case=ID]');
+const reportFile = join(out, diagnostic ? `diagnostic-${diagnostic}.json` : 'evidence.json');
 const report = {
   schema: 1, run: 1, status: 'BLOCKED', suite: 'P05 synthetic built browser',
+  coverage: diagnostic ? { mode: 'DIAGNOSTIC ONLY', selectedCase: diagnostic } : { mode: 'FULL' },
   fixture: { server: serverId, rows: movies, year: 2026, genre: 'Crime', rule: 'lantern-lane-1', thresholds, pavement },
   viewport: { ...viewport, dpr: 1 }, cases: {}, images: {}, failures: [], priorFailures: [],
   scope: {
@@ -31,7 +35,6 @@ const report = {
 let server, browserHandle;
 let currentCase = 'inputs', checkpoint = 'setup';
 const checkAt = value => { checkpoint = value; };
-const movieTitles = movies.map(movie => movie.title);
 const selector = value => `[data-testid="${value}"]`;
 const show = (page, name) => expect(id(page, name)).toBeVisible();
 const hidden = (page, name) => expect(id(page, name)).toBeHidden();
@@ -43,12 +46,13 @@ const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 function failure(error) {
   const kind = ['TimeoutError', 'TypeError', 'SyntaxError', 'Error', 'AssertionError'].includes(error?.name) ? error.name : 'Error';
-  report.failures.push({ case: currentCase, checkpoint, kind });
+  report.failures.push({ case: currentCase, checkpoint, kind, ...(error?.fixtureLeg ? { leg: error.fixtureLeg } : {}) });
   if (process.env.P05_FIXTURE_DEBUG === '1') console.error(error);
   console.log(`FAIL ${currentCase}: ${checkpoint} (${kind})`);
 }
 
 async function section(name, options, run) {
+  if (diagnostic && name !== diagnostic) return;
   currentCase = name;
   checkAt('open-cold-context');
   const data = report.cases[name] = { status: 'FAIL' };
@@ -245,20 +249,17 @@ async function run() {
     report.run = previous.run + 1;
     report.priorFailures = previous.priorFailures ?? [];
     if (previous.failures.length) {
-      const historical = `evidence-run-${previous.run}.json`;
+      const historical = `${diagnostic ? `diagnostic-${diagnostic}` : 'evidence'}-run-${previous.run}.json`;
       await writeFile(join(out, historical), JSON.stringify(previous, null, 2) + '\n', { mode: 0o600 });
       report.priorFailures.push({ run: previous.run, report: historical, failures: previous.failures });
     }
   } catch (error) { if (error?.code !== 'ENOENT') throw error; }
-  checkAt('build-identity');
+  checkAt('source-matches-built-inputs');
   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
-  const sourceFiles = git('ls-files', '--cached', '--others', '--exclude-standard').split('\n').filter(Boolean);
-  const sourceDigest = createHash('sha256');
-  for (const file of [...new Set(sourceFiles)].sort()) {
-    const bytes = await readFile(join(root, file));
-    sourceDigest.update(JSON.stringify([file, sha256(bytes)]));
-  }
-  report.source = { head: git('rev-parse', 'HEAD'), dirty: !!git('status', '--porcelain'), treeSha256: sourceDigest.digest('hex') };
+  const builtSource = JSON.parse(await readFile(join(root, 'dist/p05-source.json'), 'utf8'));
+  report.source = { head: git('rev-parse', 'HEAD'), dirty: !!git('status', '--porcelain'),
+    sha256: inputDigest(root), builtSha256: builtSource.sha256 };
+  expect(report.source.sha256).toBe(report.source.builtSha256);
   const lock = JSON.parse(await readFile(join(root, 'package-lock.json'), 'utf8'));
   report.environment = { arch: arch(), node: process.versions.node, npm: execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim(),
     versions: Object.fromEntries(['@jellyfin/sdk', 'three', '@playwright/test'].map(name => [name, lock.packages[`node_modules/${name}`].version])),
@@ -338,7 +339,7 @@ async function run() {
       const timing = data.doors[m.id] = await previewTiming(page, m);
       expect(timing).toMatchObject({ focusStayedOnStreet: true, wrongTitles: 0, detailsTransitions: 0, previewAppearances: 1 });
       // A sample window, not proof of the exact 450 ms threshold. Kernel owns exact dwell.
-      expect(timing.latestDwellMs).toBeGreaterThanOrEqual(400);
+      expect(timing.latestDwellMs).toBeGreaterThanOrEqual(450);
       const oldButton = await id(page, 'open-preview').elementHandle();
       if (!i) {
         checkAt('look-away-clears-and-stale-action-does-not-open');
@@ -349,14 +350,13 @@ async function run() {
       } else {
         checkAt('retreat-clears-and-stale-action-does-not-open');
         const begin = await pose(page);
-        await page.keyboard.down('s');
-        try { await expect.poll(async () => travel(begin, await pose(page)), { timeout: 4_000 }).toBeGreaterThan(175); }
-        finally { await page.keyboard.up('s'); }
+        const [x, y, z] = thresholds[m.id];
+        const retreat = await walkToZ(page, z + 585, 's');
+        timing.retreatRangeCm = Math.hypot(retreat.x - x, retreat.y - y, retreat.z - z);
+        expect(timing.retreatRangeCm).toBeGreaterThan(550);
         await hidden(page, 'preview');
         await rejectStale(page, oldButton);
-        await page.keyboard.down('w');
-        try { await expect.poll(async () => travel(begin, await pose(page)), { timeout: 4_000 }).toBeLessThan(45); }
-        finally { await page.keyboard.up('w'); }
+        await walkToZ(page, begin.z + 6, 'w');
         await aimed(page, m);
       }
       checkAt(`explicit-details-back-${m.id}`);
@@ -510,6 +510,31 @@ async function run() {
     await expect(id(page, 'details')).toContainText(movies[1].title);
   });
 
+  await section('I3-context-loss-filtered-back', {}, async ({ page, data }) => {
+    checkAt('filter-excludes-copper-ticket');
+    await signIn(page);
+    await id(page, 'search').fill('Night at the Rialto');
+    await hidden(page, 'row-matinee-01');
+    await show(page, 'row-matinee-02');
+    checkAt('open-copper-details-from-street');
+    await world(page);
+    await copperPath(page);
+    await expect(id(page, 'preview')).toContainText(movies[0].title);
+    await page.keyboard.press('e');
+    await expect(id(page, 'details')).toContainText(movies[0].title);
+    checkAt('actual-gl-loss-preserves-details');
+    await page.evaluate(() => window.__p05Fixture.data.gl?.getExtension('WEBGL_lose_context')?.loseContext());
+    await expect.poll(async () => (await stats(page)).realLoss).toBe(1);
+    await show(page, 'alert');
+    await expect(id(page, 'details')).toContainText(movies[0].title);
+    checkAt('back-focus-is-visible-even-when-origin-row-is-filtered');
+    await page.keyboard.press('Escape');
+    await show(page, 'search');
+    data.back = { focus: await stage(page), originRowVisible: await id(page, 'row-matinee-01').isVisible() };
+    expect(data.back).toEqual({ focus: 'search', originRowVisible: false });
+    await expect(id(page, 'search')).toHaveValue('Night at the Rialto');
+  });
+
   await section('I3-stale-three-import-logout', {}, async ({ page, controls, data, requests }) => {
     checkAt('hold-actual-lazy-chunk-across-logout');
     await signIn(page);
@@ -598,7 +623,7 @@ async function run() {
       await sleep(370);
       const capture = async (view, extra) => {
         const name = `${motion}-${view}`;
-        report.images[name] = { ...await screenshot(page, out, name), view, motion, ...extra };
+        report.images[name] = { ...await screenshot(page, out, diagnostic ? `diagnostic-${name}` : name), view, motion, ...extra };
       };
       await capture('establishing', { poseCm: spawn });
       checkAt('fixed-copper-ticket-preview-image');
@@ -615,6 +640,16 @@ async function run() {
       await capture('details', { movie: movies[0].id, poseCm: await pose(page) });
       data.count = 3;
     });
+  }
+  currentCase = 'inputs';
+  checkAt('source-and-manifest-still-match-after-run');
+  expect(inputDigest(root)).toBe(report.source.sha256);
+  expect(sha256(await readFile(join(root, 'dist/p05-build.json')))).toBe(report.build.manifestSha256);
+  if (diagnostic) {
+    currentCase = diagnostic;
+    checkAt('diagnostic-case-exists');
+    expect(report.cases[diagnostic]).toBeDefined();
+    return;
   }
   currentCase = 'I5-integrity';
   checkAt('all-six-distinct-views-present');
@@ -635,6 +670,6 @@ finally {
   } catch (error) { failure(error); }
   if (report.status !== 'BLOCKED' && !report.failures.length) report.status = 'PASS';
   await writeFile(reportFile, JSON.stringify(report, null, 2) + '\n', { mode: 0o600 });
-  console.log(`${report.status} dist/p05-fixture/evidence.json`);
+  console.log(`${report.status}${diagnostic ? ' (diagnostic only)' : ''} dist/p05-fixture/${diagnostic ? `diagnostic-${diagnostic}.json` : 'evidence.json'}`);
   if (report.status !== 'PASS') process.exitCode = 1;
 }

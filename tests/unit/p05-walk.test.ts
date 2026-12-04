@@ -31,17 +31,25 @@ const bodies = entries.flatMap(({ parcel: p, building }) => building.parts.map(p
 const local = ([x, y, z]: WalkPoint, p: typeof west): WalkPoint => [
   (x - p.origin[0]) / p.facing, y - p.origin[1], (z - p.origin[2]) / p.facing,
 ];
+function solidDistance(feet: WalkPoint, body: typeof bodies[number]): number {
+  const [x, y, z] = local(feet, body.parcel);
+  if (y + height <= body.low[1] || y >= body.high[1]) return Infinity;
+  const nearestX = Math.min(body.high[0], Math.max(body.low[0], x));
+  const nearestZ = Math.min(body.high[2], Math.max(body.low[2], z));
+  return Math.hypot(nearestX - x, nearestZ - z);
+}
 function nearestSolid(feet: WalkPoint) {
   let distance = Infinity, id = '';
   for (const b of bodies) {
-    const [x, y, z] = local(feet, b.parcel);
-    if (y + height <= b.low[1] || y >= b.high[1]) continue;
-    const nearestX = Math.min(b.high[0], Math.max(b.low[0], x));
-    const nearestZ = Math.min(b.high[2], Math.max(b.low[2], z));
-    const d = Math.hypot(nearestX - x, nearestZ - z);
+    const d = solidDistance(feet, b);
     if (d < distance) { distance = d; id = `${b.parcel.id}/${b.part}`; }
   }
   return { distance, id };
+}
+
+// Opt in when recording the historical observations, without changing any test input.
+function reportHistorical(caseId: string, observed: Record<string, unknown>) {
+  if (process.env.P05_WALK_REPORT === '1') console.info(JSON.stringify({ caseId, ...observed }));
 }
 function rayBlockers(feet: WalkPoint, target: WalkPoint) {
   const eye: WalkPoint = [feet[0], feet[1] + 165, feet[2]];
@@ -101,7 +109,8 @@ function path(caseId: string) {
 // Fixed case IDs and routes for the P05 I1/I2 unit evidence. Browser focus,
 // details, playback and actual input lifecycle belong to the built UI ledger.
 describe.each(rates)('P05 walk at %s ms', rate => {
-  test('I1-pass: 20 alternate traversals each pass both adjacent entrances', () => {
+  // Runner deadline, not a speed or frame gate. Keep all 20 CPU paths and every clearance sample.
+  test('I1-pass: 20 alternate traversals each pass both adjacent entrances', { timeout: 60_000 }, () => {
     const initial = startWalk(scene);
     expect(initial.feet).toEqual(arrival);
     expect(eyePosition(initial)).toEqual([arrival[0], 165, arrival[2]]);
@@ -147,6 +156,16 @@ describe.each(rates)('P05 walk at %s ms', rate => {
     pos = advance(pos, rate, 449);
     expect(pos.preview).toBeNull();
     expect(stepWalk(scene, pos, {}, 1).preview?.itemId).toBe(item);
+  });
+
+  test('I1-corner-ray-original: the +270/+45 station is refused before gaze', () => {
+    const feet: WalkPoint = [west.door[0] + 270, 0, west.door[2] + 45];
+    expect(feet).toEqual([-58, 0, -871]);
+    const nearest = nearestSolid(feet);
+    expect(nearest.id).toBe(`${west.id}/fluted-jamb-1`);
+    expect(nearest.distance).toBeLessThan(radius);
+    expect(() => startWalk(scene, aim(feet, anchor(0)))).toThrow('Walk start requires clear, supported feet');
+    reportHistorical(`I1-corner-ray-original@${rate}`, { feet, minCm: nearest.distance, start: 'refused' });
   });
 
   test('I1-corner-ray: the real solid portal corner blocks an otherwise eligible ray', () => {
@@ -224,6 +243,55 @@ describe.each(rates)('P05 walk at %s ms', rate => {
     expect(distance(end.feet, corner)).toBeCloseTo(radius, 5);
     expect(end.feet[0]).toBeCloseTo(corner[0] - radius / Math.SQRT2, 5);
     expect(end.feet[2]).toBeCloseTo(corner[2] - radius / Math.SQRT2, 5);
+  });
+
+  test.each(['straight', 'diagonal'])('I2-corner-%s-original: the front jamb redirects the clear path', mode => {
+    const caseId = `I2-corner-${mode}-original@${rate}`;
+    const wall = bodies.find(b => b.parcel === west && b.part === 'theatre')!;
+    const jamb = bodies.find(b => b.parcel === west && b.part === 'fluted-jamb--1')!;
+    const jambId = `${west.id}/${jamb.part}`;
+    const corner: WalkPoint = [west.origin[0] + wall.low[0], 0, west.origin[2] + wall.high[2]];
+    const feet: WalkPoint = [corner[0] - 80, 0, corner[2] + 80];
+    expect(feet).toEqual([-740, 0, -836]);
+    const input = mode === 'straight' ? { forward: 1 } : { forward: 1, strafe: 1 };
+    const start = startWalk(scene, { feet, yaw: mode === 'straight' ? 45 : 0, pitch: 0 });
+    const verify = path(caseId);
+    let minCm = nearestSolid(feet).distance;
+    const sample = (next: WalkState, dt: number, previous: WalkState) => {
+      verify.sample(next, dt, previous);
+      minCm = Math.min(minCm, nearestSolid(next.feet).distance);
+    };
+    const short = advance(start, rate, 100, input, sample);
+    expect(distance(short.feet, feet)).toBeCloseTo(24, 5);
+    const end = advance(short, rate, 1600, input, sample);
+    const bareArc: WalkPoint = [corner[0] - radius / Math.SQRT2, 0, corner[2] + radius / Math.SQRT2];
+    expect(solidDistance(bareArc, jamb)).toBeLessThan(radius);
+    expect(end.feet[0]).toBeCloseTo(corner[0] - radius, 5);
+    expect(end.feet[2]).toBeLessThan(corner[2]);
+    expect(nearestSolid(end.feet).id).toBe(`${west.id}/theatre`);
+    expect(nearestSolid(end.feet).distance).toBeCloseTo(radius, 5);
+
+    // The 100 ms samples can straddle jamb contact. Replay the same prefix,
+    // clipping the last frame at the independently calculated first contact.
+    const onRay = (cm: number): WalkPoint => [feet[0] + cm / Math.SQRT2, 0, feet[2] - cm / Math.SQRT2];
+    let lo = 24, hi = distance(feet, bareArc);
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (solidDistance(onRay(mid), jamb) > radius) lo = mid;
+      else hi = mid;
+    }
+    const contact = advance(short, rate, hi / 240 * 1000 - 100, input, verify.sample);
+    const nearest = nearestSolid(contact.feet);
+    expect(nearest.id).toBe(jambId);
+    expect(nearest.distance).toBeCloseTo(radius, 5);
+    expect(distance(contact.feet, corner)).toBeGreaterThan(radius);
+    const slide = stepWalk(scene, contact, input, 6);
+    verify.sample(slide, 6, contact);
+    expect(nearestSolid(slide.feet).id).toBe(jambId);
+    expect(slide.feet[0]).toBeLessThan(contact.feet[0]); // Deflected west; input is east.
+    expect(slide.feet[2]).toBeLessThan(contact.feet[2]); // Still travels north.
+    verify.check();
+    reportHistorical(caseId, { minCm, contact: contact.feet, contactCm: nearest.distance, end: end.feet });
   });
 
   test('I2-slide: wall removes inward movement but preserves tangent travel', () => {

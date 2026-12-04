@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Jelly Town | P05 human review aid</title>
+  <link rel="icon" href="data:,">
+  <script>
+    function reportReviewError() {
+      const message = document.getElementById('review-error');
+      if (message) message.hidden = false;
+      else document.addEventListener('DOMContentLoaded', reportReviewError, { once: true });
+    }
+    window.addEventListener('error', function (event) {
+      if (event.target === window || ['SCRIPT', 'IMG', 'LINK'].includes(event.target?.tagName)) reportReviewError();
+    }, true);
+    window.addEventListener('unhandledrejection', reportReviewError);
+  </script>
+  <link rel="stylesheet" href="./review.css">
+</head>
+<body>
+  <div id="review-error" class="review-error" role="alert" hidden>A review asset could not load or the page encountered an error. Reload this page or ask for a fresh copy.</div>
+  <main id="review" class="review-shell">
+    <header class="review-header">
+      <p class="review-tag">Jelly Town / P05</p>
+      <h1>At the cinema door</h1>
+      <p>Human review aid for six captured views of the same street and film. Select any image to inspect it at the original size.</p>
+      <p class="review-limit">These images and the optional practice are not accessibility findings or evidence of Jellyfin playback.</p>
+    </header>
+    <nav class="review-nav" aria-label="Review sections">
+      <a href="#normal">Normal motion</a><a href="#reduce">Reduced motion</a><a href="#prompts">Review prompts</a><a href="#practice-guide">Optional practice</a>
+    </nav>
+    <!-- review-captures -->
+    <section id="prompts" class="review-block" aria-labelledby="prompts-title">
+      <h2 id="prompts-title">Review prompts</h2>
+      <p>For each item, note <strong>Pass</strong>, <strong>Rework</strong>, or <strong>Not assessed</strong>. Name the view and describe what you observed.</p>
+      <dl class="review-prompts">
+        <dt>Street lighting and orientation</dt><dd>What helps or makes it harder to see the pavement, facades, and route to the cinema door?</dd>
+        <dt>Title and poster readability</dt><dd>Which titles and poster details can you make out? What changes across the three views?</dd>
+        <dt>Contrast</dt><dd>Where can you distinguish text, controls, and foreground from their surroundings? Where is that difficult?</dd>
+        <dt>Visible focus</dt><dd>Can you identify the focused element in each capture that shows focus? Note when the image is inconclusive.</dd>
+        <dt>Pixel-inspired panel integration</dt><dd>How do the preview and details panels fit with the street? Do they cover anything you need to see?</dd>
+      </dl>
+    </section>
+    <section id="practice-guide" class="review-block" aria-labelledby="practice-title">
+      <h2 id="practice-title">Optional keyboard and screen-reader practice</h2>
+      <p>This opens the diagnostic's PictureHouse and native player with a memory-only sample directory. No sign-in, Jellyfin server, or saved state. Both rows play the same 10-second local leader with quiet audio cues.</p>
+      <ol>
+        <li>Use only the keyboard. From the directory, find the second film and open its details.</li>
+        <li>Play the film. Stop and return to details, then go back to the film row. Note focus, visible focus, and controls at each step.</li>
+        <li>If you try a screen reader, name the reader and browser and note what each step announces. Keep keyboard-only and screen-reader observations separate.</li>
+      </ol>
+      <button type="button" id="start-practice" hidden>Start optional practice</button>
+      <span id="practice-status" role="status"></span>
+      <noscript><p>The practice needs JavaScript. Open a capture link to view its original JPEG.</p></noscript>
+      <p>Use this rehearsal to get familiar with the flow. It does not replace the human check on the qualified build or establish conformance.</p>
+    </section>
+  </main>
+  <section id="practice-shell" aria-label="Synthetic practice" hidden>
+    <div class="practice-toolbar"><p>Practice only / local sample films</p><button type="button" id="end-practice">End practice</button></div>
+    <div id="practice-mount"></div>
+  </section>
+  <dialog id="capture-dialog" class="capture-dialog" aria-labelledby="capture-title">
+    <header class="capture-header">
+      <h2 id="capture-title"></h2>
+      <button type="button" id="capture-close" autofocus>Close</button>
+    </header>
+    <div class="capture-actions">
+      <button type="button" id="capture-prev">Previous</button>
+      <button type="button" id="capture-next">Next</button>
+      <button type="button" id="capture-size" aria-pressed="false">Original pixels</button>
+    </div>
+    <div id="capture-image" class="capture-image" tabindex="0" role="region" aria-label="Capture image, scroll when enlarged"></div>
+  </dialog>
+  <script type="module" src="./review.ts"></script>
+</body>
+</html>

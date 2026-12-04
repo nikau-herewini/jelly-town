@@ -157,7 +157,7 @@ export async function app(browser, lab, graphics, options = {}) {
       if (!kind) return;
       const q = new Map([...u.searchParams].map(([k, v]) => [k.toLowerCase(), v]));
       media.push({ kind, item, path: pth, source: q.get('mediasourceid'), session: q.get('playsessionid'),
-        auth: !!r.request().headers().authorization, nativeKey: !!(q.get('apikey') || q.get('api_key')), status: r.status() });
+        auth: !!r.request().headers().authorization, nativeKey: ['apikey', 'api_key', 'access_token'].some(k => q.has(k)), status: r.status() });
     });
     await p.goto(origin + '/web/p05.html');
     const h = { p, c, log, privacy, media, infoRequests, reportRequests, scripts, responses, lab, audit: async () => {

@@ -1,4 +1,4 @@
-// Entry point: no provisioning, installs, resets, raw logs or fixture fallback.
+// No raw logs or mock fallback. Re-read current lab evidence on every run.
 import { lstatSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
