@@ -8,7 +8,7 @@
 - Initial HLS delivery failed despite successful server encoding; an audio selection also silently played the wrong track. The fixes and reruns are part of the evidence, not grounds to claim general codec or client compatibility.
 - [P06 results and limits](validation/P06-deployment/RESULTS.md) · [installed matrix](validation/P06-deployment/run.json) · [reproduce](validation/P06-deployment/REPRODUCE.md). The intact nested official client worked at `/web/` and `/family/web/` with independent authentication. A Jelly Town logout is not an official dashboard logout. Web rollback and same-pin reinstall/reapply passed. A real 12.2.0 to 12.4.0 upgrade preserved the tested state at unchanged data paths; moving the data directory made three stock library IDs disappear, including in a same-version control. No production bundle is cleared for redistribution.
 - [P02 results](validation/P02-buildings/RESULTS.md) · [visual review atlas](validation/P02-buildings/REVIEW.md) · [measurements](validation/P02-buildings/run.json). The 100 fixed buildings passed structural and descriptor checks. Fifteen recipes produced 98 mass/roof geometries; two exact silhouette pairs repeat. Identical counts on two SwiftShader gallery cycles establish bounded preview reuse on that runner, not GPU performance or meaningful visual variety.
-- **Checkpoint:** P01 was accepted at review (PR #2). P06 was accepted at review (PR #3). P02 was accepted for progression after visual review (PR #4); detailed plate verdicts were not recorded. P03 is next. **Phase 4 is not ready.**
+- **Checkpoint:** P01 was accepted at review (PR #2). P06 was accepted at review (PR #3). P02 was accepted for progression after visual review (PR #4); detailed plate verdicts were not recorded. [P03](validation/P03-streets/EXPERIMENT.md) is in progress. **Phase 4 is not ready.**
 
 ## Progress tracker
 
@@ -17,7 +17,7 @@
 | P01 — Jellyfin Connectivity | Bounded experiment complete | Named pairing measured | Accepted | Complete |
 | P06 — Drop-in Deployment | Bounded experiment complete | Named installations measured; see limits | Accepted | Complete |
 | P02 — Building Laboratory | Bounded experiment complete | 100 synthetic cases measured | Accepted overall; no plate-by-plate verdicts | Complete (see limits) |
-| P03 — Street Laboratory | Pending | Pending | Pending | Pending |
+| P03 — Street Laboratory | Bounded experiment in progress | Pending | Pending | In progress |
 | P05 — Media Interaction | Pending | Pending | Pending | Pending |
 | P04 — World Benchmark | Pending | Pending | Pending | Pending |
 
