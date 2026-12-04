@@ -1,3 +1,4 @@
+import { selectFrontage } from '../frontage.ts';
 import type { Form, FormContext, Part } from '../types.ts';
 import { Assembly, bays, front, top, wingWidth } from './assembly.ts';
 
@@ -12,15 +13,14 @@ function masonryBay(a: Assembly, id: string, x: number, z: number, w: number, h:
 
 export function industrial(ctx: FormContext): Form {
   const a = new Assembly();
-  const choice = ctx.sample('composition', 3);
-  const x = [-110, 0, -130][choice];
+  const { choice, x, hand, door } = selectFrontage('industrial', ctx.sample);
   const yard = ctx.sample('works-yard-depth', 11);
   const pitch = ctx.sample('truss-profile', 7);
   const storey = ctx.sample('clerestory-rise', 5) * 22;
   const rhythm = 3 + ctx.sample('window-grid-bays', 5);
   const height = [630, 574, 618][choice] + storey;
   const depth = [1006, 1014, 1000][choice];
-  const hall = a.ground('production-hall', x, -250, [648, 684, 640][choice], height, depth);
+  const hall = a.ground('production-hall', x, door.at[2], [648, 684, 640][choice], height, depth);
   const mode = ['Barrel works and brick stack', 'Three sawtooth bays', 'Powerhouse and boiler room'][choice];
   const wing = (id: string, side: number, nominal: number, z: number, h: number, d: number, reserve: number) => {
     const edge = x + side * hall.size[0] / 2;
@@ -67,8 +67,6 @@ export function industrial(ctx: FormContext): Form {
     for (const yy of [438, 492, 546]) a.face(boiler, `boiler-side-duct-${yy}`, 'metal', [front(boiler) - 349, yy, 398, 18], 48, 'right');
   }
 
-  const hand = choice === 2 ? -1 : 1;
-  const door = x + hand * 7;
   const service = x + hand * 212;
   a.window(hall, 'ticket-office', [service, 112, 126, 132], { divisions: 3, trim: 'metal' });
   a.face(hall, 'ticket-apron', 'metal', [service, 36, 140, 56], 22);
@@ -84,5 +82,5 @@ export function industrial(ctx: FormContext): Form {
     for (const yy of [310, 407, height - 52]) a.face(hall, `rivet-plate-${side}-${yy}`, 'trim', [edge - side * 22, yy, 16, 20], 10);
   }
   if (choice === 0) a.window(hall, 'hall-corner-glass', [-296, 455, 68, 120], { face: 'right', trim: 'metal', divisions: 2 });
-  return a.identity(mode, hall, [door, 0, 174, 240], [x - hand * 202, 40, 150, 204], [x, 324, 470, 84], 'metal', 12);
+  return a.identity(mode, hall, door, [x - hand * 202, 40, 150, 204], [x, 324, 470, 84], 'metal', 12);
 }

@@ -148,6 +148,119 @@ function face(s: Surface): Floor | null {
   return { id: s.id, kind: s.kind, polygon, rect: extent(polygon), y, grade: Math.hypot(gx, gz) };
 }
 
+type Side = Bounded & { floor: Floor; a: V2; b: V2; length: number; ux: number; uz: number };
+function sides(floor: Floor): Side[] {
+  return floor.polygon.map((a, i, p) => {
+    const b = p[(i + 1) % p.length];
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const length = Math.hypot(dx, dz);
+    return { floor, a, b, length, ux: dx / length, uz: dz / length, rect: extent([a, b]) };
+  });
+}
+
+// The polygon interiors must be on opposite sides of the shared line. Both
+// rings are counterclockwise, so their edge directions must be opposed. Work
+// in projected centimetres along the road edge, not distances between IDs.
+function sharedSpan(road: Side, other: Side) {
+  const { a, b, ux, uz, length } = road;
+  if (ux * other.ux + uz * other.uz >= 0 ||
+      [other.a, other.b].some(p => Math.abs(turn(a, b, p)) / length > EPS)) return null;
+  const along = ([x, z]: V2) => (x - a[0]) * ux + (z - a[1]) * uz;
+  const lo = Math.max(0, along(other.b)), hi = Math.min(length, along(other.a));
+  return hi - lo > EPS ? { lo, hi, other } : null;
+}
+type Span = NonNullable<ReturnType<typeof sharedSpan>>;
+function spansOn(side: Side, bins: Bins<Side>) {
+  return bins.get(side.rect).flatMap(other => {
+    if (other.floor === side.floor) return [];
+    const span = sharedSpan(side, other);
+    return span ? [span] : [];
+  }).sort((a, b) => a.lo - b.lo);
+}
+function fullSpan(side: Side, spans: Span[]) {
+  let end = 0;
+  for (const { lo, hi } of spans) {
+    if (lo > end + EPS) return false;
+    end = Math.max(end, hi);
+  }
+  return end >= side.length - EPS;
+}
+function flush(side: Side, { lo, hi, other }: Span) {
+  // The difference between two planes is affine along the shared edge. The
+  // extrema are at the endpoints of the exact overlap, including split seams.
+  return [lo, hi].every(t => {
+    const p: V2 = [side.a[0] + t * side.ux, side.a[1] + t * side.uz];
+    return Math.abs(side.floor.y(p) - other.floor.y(p)) <= EPS;
+  });
+}
+
+function inspectRoadLane(roads: Floor[], pavements: Floor[], needGrade: boolean, fail: (id: string, reason: string) => void) {
+  const lane = { roadFaces: roads.length, roadLongitudinalSeams: 0, roadCrossSections: 0, roadFreeEnds: 0,
+    maxRoadGrade: 0, maxRoadLongitudinalGrade: 0 };
+  if (!roads.length) {
+    if (needGrade) fail('road lane', 'missing graded road for the connector');
+    return lane;
+  }
+  const pavementSides = new Bins<Side>();
+  const crossSides = new Bins<Side>();
+  const crossSections: Side[] = [];
+  for (const p of pavements) for (const side of sides(p)) pavementSides.add(side);
+  for (const road of roads) {
+    lane.maxRoadGrade = Math.max(lane.maxRoadGrade, road.grade);
+    const edges = sides(road);
+    const spans = edges.map(edge => spansOn(edge, pavementSides));
+    const covered = edges.map((edge, i) => fullSpan(edge, spans[i]));
+    // Identify the longitudinal pair by opposite banks, not edge length or
+    // planner axes. The other two edges are tested as transverse sections.
+    const pairs = [0, 1].filter(i => covered[i] && covered[i + 2]);
+    if (pairs.length !== 1) {
+      fail(`road ${road.id}`, pairs.length ? 'ambiguous longitudinal pavement edges' :
+        `missing continuous pavement on two opposite longitudinal edges (fully matched sides: ${covered.map((value, i) => value ? i + 1 : 0).filter(Boolean).join(', ') || 'none'})`);
+      continue;
+    }
+    for (const [i, edge] of edges.entries()) {
+      if (i % 2 !== pairs[0]) {
+        crossSections.push(edge);
+        crossSides.add(edge);
+        continue;
+      }
+      const grade = Math.abs(road.y(edge.b) - road.y(edge.a)) / edge.length;
+      lane.maxRoadLongitudinalGrade = Math.max(lane.maxRoadLongitudinalGrade, grade);
+      const uneven = spans[i].filter(span => !flush(edge, span));
+      if (!uneven.length) lane.roadLongitudinalSeams++;
+      for (const span of uneven) fail(`road ${road.id}`, `longitudinal seam height differs from pavement ${span.other.floor.id}`);
+    }
+  }
+  const graph = new Map(roads.map(road => [road, new Set<Floor>()]));
+  const counted = new Set<Side>();
+  for (const side of crossSections) {
+    const spans = spansOn(side, crossSides);
+    if (!spans.length) { lane.roadFreeEnds++; continue; }
+    if (spans.length !== 1 || !fullSpan(side, spans) || Math.abs(spans[0].other.length - side.length) > EPS) {
+      fail(`road ${side.floor.id}`, `partial or branching road cross-section against ${spans.map(s => s.other.floor.id).join(', ')}`);
+      continue;
+    }
+    const [span] = spans;
+    if (!flush(side, span)) {
+      fail(`road ${side.floor.id}`, `transverse seam height differs from road ${span.other.floor.id}`);
+      continue;
+    }
+    graph.get(side.floor)!.add(span.other.floor);
+    if (!counted.has(span.other)) lane.roadCrossSections++;
+    counted.add(side);
+  }
+  const seen = new Set<Floor>([roads[0]]), queue = [roads[0]];
+  for (let i = 0; i < queue.length; i++) for (const next of graph.get(queue[i])!) {
+    if (seen.has(next)) continue;
+    seen.add(next);
+    queue.push(next);
+  }
+  if (lane.roadFreeEnds !== 2) fail('road lane', `expected 2 free ends, found ${lane.roadFreeEnds}`);
+  if (seen.size !== roads.length) fail('road lane', `disconnected from ${roads[0].id}: ${roads.filter(r => !seen.has(r)).map(r => r.id).join(', ')}`);
+  if (needGrade && lane.maxRoadLongitudinalGrade <= GRADE_EPS) fail('road lane', 'connectors do not include a nonzero longitudinal road grade');
+  return lane;
+}
+
 // Exact slab intersection for the swept square against a 3D part AABB. Merge
 // independent X, Z and Y collision intervals on the segment parameter. Y uses
 // bottom-anchored 180 cm walker height. Tangency is rejected conservatively.
@@ -246,6 +359,7 @@ export function inspectStreet(plan: StreetPlan, rows: readonly StreetRow[]) {
     if (!old) allowed.set(key, row);
   }
   const floors = new Bins<Floor>();
+  const roadFaces: Floor[] = [], pavementFaces: Floor[] = [];
   const surfaceIds = new Set<string>();
   for (const s of plan.surfaces) {
     if (!s.id || surfaceIds.has(s.id)) fail(`surface ${s.id}`, 'duplicate or empty ID');
@@ -256,8 +370,18 @@ export function inspectStreet(plan: StreetPlan, rows: readonly StreetRow[]) {
     }
     const f = face(s);
     if (!f) fail(`surface ${s.id}`, 'expected convex, coplanar integer quad');
-    else { floors.add(f); result.surfaces++; }
+    else {
+      floors.add(f);
+      result.surfaces++;
+      result.maxSurfaceGrade = Math.max(result.maxSurfaceGrade, f.grade);
+      if (f.grade > PROFILE.maxGrade + GRADE_EPS) fail(`surface ${f.id}`, `unsafe surface grade ${f.grade}`);
+      if (f.kind === 'road') roadFaces.push(f);
+      if (f.kind === 'pavement') pavementFaces.push(f);
+    }
   }
+  const hasConnector = plan.edges.some(e => e.kind === 'connector') || new Set(plan.parcels.map(p => p.block)).size > 1;
+  const lane = inspectRoadLane(roadFaces, pavementFaces, hasConnector, fail);
+  if (allowed.size && !roadFaces.length && !hasConnector) fail('road lane', 'missing road for the nonempty street');
   const nodes = new Map<string, Point>();
   for (const n of plan.nodes) {
     if (!n.id || nodes.has(n.id) || !point(n.at)) fail(`node ${n.id}`, 'invalid or duplicate graph node');
@@ -363,10 +487,7 @@ export function inspectStreet(plan: StreetPlan, rows: readonly StreetRow[]) {
     const roads = touches.filter(({ f }) => f.kind === 'road');
     const markings = walkable.map(({ f }) => f).filter(f => f.kind === 'crossing');
     for (const [i, { f, piece }] of walkable.entries()) {
-      if (area(piece) > EPS) {
-        result.maxSurfaceGrade = Math.max(result.maxSurfaceGrade, f.grade);
-        if (f.grade > PROFILE.maxGrade + GRADE_EPS) fail(label, `unsafe surface grade on ${f.id}`);
-      }
+      if (area(piece) > EPS && f.grade > PROFILE.maxGrade + GRADE_EPS) fail(label, `unsafe surface grade on ${f.id}`);
       // Intersect the route's centre segment with this face, then check the
       // endpoint heights of that interval. Y is affine inside every face.
       let first = 0, last = 1;
@@ -489,5 +610,5 @@ export function inspectStreet(plan: StreetPlan, rows: readonly StreetRow[]) {
     else if (validStops.has(p)) reachedKeys.add(p.key);
   }
   result.reached = reachedKeys.size;
-  return result;
+  return { ...result, ...lane };
 }

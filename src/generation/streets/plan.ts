@@ -1,16 +1,15 @@
-import { composeBuilding } from '../buildings/compose.ts';
+import { DEFAULT_FAMILY, ENTRANCE_CLEARANCE, cinemaSample, cleanGenre, matchFamily, selectFrontage } from '../buildings/frontage.ts';
 import { fields, fnv1a } from '../buildings/samples.ts';
-import type { BuildingInput } from '../buildings/types.ts';
+import type { Family } from '../buildings/types.ts';
 import { indexParcel } from './regions.ts';
 import { PROFILE, type Parcel, type Point, type StreetEdge, type StreetPlan, type StreetRow, type Surface } from './types.ts';
 
 const RULE = 'lantern-lane-1';
 const GROUPS = ['Crime', 'Science Fiction', 'Horror', 'Romance', 'Action', 'Mixed'] as const;
 type Group = (typeof GROUPS)[number];
-const GENRES: Record<string, Group> = {
-  crime: 'Crime', classic: 'Crime', 'science fiction': 'Science Fiction',
-  horror: 'Horror', mystery: 'Horror', romance: 'Romance',
-  animation: 'Romance', action: 'Action',
+const FAMILY_GROUPS: Record<Family, Group> = {
+  'art-deco': 'Crime', futuristic: 'Science Fiction', gothic: 'Horror',
+  'storybook-cottage': 'Romance', industrial: 'Action',
 };
 const WIDTHS = [1200, 1440, 1800] as const;
 const COLUMNS = 4;
@@ -29,18 +28,17 @@ const END_MARGIN = 60;
 const TERRACES = [[0, 0], [120, 36], [240, 60], [150, 36], [0, 0], [-120, 24], [-200, 48], [-100, 24]] as const;
 const SIDES = [-1, 1] as const;
 type Side = (typeof SIDES)[number];
-type CanonicalRow = { key: string; input: BuildingInput; group: Group; collection: string | null };
+type CanonicalRow = { key: string; serverId: string; itemId: string; family: Family; group: Group; collection: string | null };
 
 const strcmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-const cleanGenre = (value: string) => value.normalize('NFC').trim().toLowerCase();
 
 function canonical(row: StreetRow): { value: CanonicalRow; signature: string } {
   const { serverId, itemId, genres, title, year, art } = row.input;
   if (!serverId || !itemId) throw new Error('Stable server and item identity required');
   const key = JSON.stringify([serverId, itemId]);
   const ranked = genres.map(cleanGenre);
-  const primary = ranked[0];
-  const group = primary && Object.hasOwn(GENRES, primary) ? GENRES[primary] : 'Mixed';
+  const matched = matchFamily(ranked[0]);
+  const group = matched ? FAMILY_GROUPS[matched] : 'Mixed';
   // Collection and media keys are opaque. Array positions encode the fixed
   // row schema, independent of the order of fields in a page response.
   const collection = row.collection ?? null;
@@ -48,9 +46,7 @@ function canonical(row: StreetRow): { value: CanonicalRow; signature: string } {
     collection, ranked, title?.normalize('NFC').trim(), year === undefined ? null : String(year),
     art ? [art.tag, String(art.width), String(art.height), art.hash, art.hashTag] : null,
   ]);
-  // The P02 entrance depends on the primary genre, period, plot and identity.
-  // Do not pass artwork or display fields through the street geometry pass.
-  return { value: { key, input: { serverId, itemId, genres: ranked, year }, group, collection }, signature };
+  return { value: { key, serverId, itemId, family: matched ?? DEFAULT_FAMILY, group, collection }, signature };
 }
 
 function compareRuns(a: CanonicalRow, b: CanonicalRow): number {
@@ -100,18 +96,19 @@ function makeParcel(row: CanonicalRow, block: number, slot: number, start: Secti
   const x = start.x + PITCH / 2 + Math.floor(slot / 2) * PITCH;
   const y = start.y;
   const z = start.z + side * OUTSIDE;
-  const chosen = fnv1a(fields(['street', RULE, row.input.serverId, row.input.itemId, 'plot-width'])) % WIDTHS.length;
+  const chosen = fnv1a(fields(['street', RULE, row.serverId, row.itemId, 'plot-width'])) % WIDTHS.length;
   const plot = { width: WIDTHS[chosen], depth: 1400, height: 1600 };
-  const { door: panel, clearance } = composeBuilding(row.input, plot);
+  const { door: panel } = selectFrontage(row.family, cinemaSample(row.family, row.serverId, row.itemId));
   const door: Point = [x + facing * panel.at[0], y + panel.at[1], z + facing * panel.at[2]];
   const stop: Point = [door[0], door[1], door[2] + facing * PROFILE.stopOffset];
   const back = z + side * plot.depth;
   const bounds: Parcel['bounds'] = [x - plot.width / 2, Math.min(z, back), x + plot.width / 2, Math.max(z, back)];
   const owner: Parcel['owner'] = [Math.floor(x / PROFILE.regionSize), Math.floor(z / PROFILE.regionSize)];
   const parcel: Parcel = { id, key: row.key, group: row.group, collection: row.collection, block, slot, origin: [x, y, z], facing, plot, bounds, owner, door, stop, terminal: `${id}/stop` };
-  const half = clearance.width / 2;
+  const { width } = ENTRANCE_CLEARANCE;
+  const half = width / 2;
   const apron = strip(`${id}/apron`, 'apron', { x: door[0] - half, y, z: 0 }, { x: door[0] + half, y, z: 0 }, Math.min(z, door[2]), Math.max(z, door[2]));
-  return { parcel, apron, width: clearance.width };
+  return { parcel, apron, width };
 }
 
 function blockStreet(plan: StreetPlan, block: number, blocks: number, slots: Generator<CanonicalRow | null>): void {

@@ -40,7 +40,11 @@ function street(): StreetPlan {
   ];
   const surfaces = [
     slab('west-landing', 'pavement', -1000, -900, -360, -160, 0),
+    slab('west-road', 'road', -1000, -900, -160, 160, 0),
+    slab('south-landing', 'pavement', -1000, -900, 160, 360, 0),
     slab('ramp', 'pavement', -900, -600, -360, -160, 0, 12),
+    slab('ramp-road', 'road', -900, -600, -160, 160, 0, 12),
+    slab('south-ramp', 'pavement', -900, -600, 160, 360, 0, 12),
     slab('north-pavement', 'pavement', -600, 900, -360, -160, 12),
     slab('south-pavement', 'pavement', -600, 900, 160, 360, 12),
     slab('road', 'road', -600, 900, -160, 160, 12),
@@ -69,7 +73,8 @@ describe('P03 swept street oracle', () => {
     const r = inspectStreet(plan, [...rows, structuredClone(rows[0])]);
     expect(r.errors).toEqual([]);
     expect(r).toMatchObject({ reached: 2, composed: 2, traversals: 14, checkedTraversals: 14, maxGrade: 0.04,
-      regionMemberships: 4, byKind: { connector: 2, crossing: 2, approach: 4 } });
+      regionMemberships: 4, byKind: { connector: 2, crossing: 2, approach: 4 },
+      roadFaces: 3, roadLongitudinalSeams: 6, roadCrossSections: 2, roadFreeEnds: 2, maxRoadLongitudinalGrade: 0.04 });
     expect(r.massProxies).toBeGreaterThan(2);
     expect(r.otherParts).toBeGreaterThan(r.massProxies);
   });
@@ -124,8 +129,8 @@ describe('P03 swept street oracle', () => {
   test('oracle-06: catches a joined and physically supported ramp over 5% in both directions', () => {
     const plan = street();
     plan.nodes.find(n => n.id === 'arrival')!.at[1] = -4;
-    for (const v of surface(plan, 'west-landing').corners) v[1] = -4;
-    for (const v of surface(plan, 'ramp').corners) if (v[0] === -900) v[1] = -4;
+    for (const id of ['west-landing', 'west-road', 'south-landing']) for (const v of surface(plan, id).corners) v[1] = -4;
+    for (const id of ['ramp', 'ramp-road', 'south-ramp']) for (const v of surface(plan, id).corners) if (v[0] === -900) v[1] = -4;
     const r = inspectStreet(plan, rows);
     expect(r.maxGrade).toBeCloseTo(16 / 300);
     expect(r.errors).toContain('connector arrival -> bend: unsafe surface grade on ramp');
@@ -200,6 +205,42 @@ describe('P03 swept street oracle', () => {
     plan.parcels[1].origin[2] = -400;
     plan.parcels[1].facing = 1;
     expect(failureText(plan)).toMatch(/parcel south.*reserved footprint overlaps north/);
+  });
+
+  test('matches split collinear lane seams with different road and pavement subdivisions', () => {
+    const plan = street();
+    plan.surfaces = plan.surfaces.filter(s => s.id !== 'ramp-road' && s.id !== 'south-ramp');
+    plan.surfaces.push(
+      slab('ramp-road-a', 'road', -900, -750, -160, 160, 0, 6),
+      slab('ramp-road-b', 'road', -750, -600, -160, 160, 6, 12),
+      slab('south-ramp-a', 'pavement', -900, -800, 160, 360, 0, 4),
+      slab('south-ramp-b', 'pavement', -800, -700, 160, 360, 4, 8),
+      slab('south-ramp-c', 'pavement', -700, -600, 160, 360, 8, 12),
+    );
+    expect(inspectStreet(plan, rows)).toMatchObject({ errors: [], roadFaces: 4, roadLongitudinalSeams: 8,
+      roadCrossSections: 3, roadFreeEnds: 2, maxRoadGrade: 0.04 });
+  });
+
+  test('oracle-12: finds a floating connector lane while the pedestrian graph still passes in both directions', () => {
+    const plan = street();
+    for (const p of surface(plan, 'ramp-road').corners) p[1] += 20;
+    const r = inspectStreet(plan, rows);
+    expect(r).toMatchObject({ reached: 2, traversals: 14, checkedTraversals: 14, roadCrossSections: 0, roadFreeEnds: 2 });
+    expect(r.errors).toContain('road ramp-road: longitudinal seam height differs from pavement ramp');
+    expect(r.errors).toContain('road ramp-road: longitudinal seam height differs from pavement south-ramp');
+    expect(r.errors).toContain('road ramp-road: transverse seam height differs from road west-road');
+    expect(r.errors).toContain('road ramp-road: transverse seam height differs from road road');
+  });
+
+  test('oracle-13: rejects an isolated steep face and an intermediate road gap without losing pedestrian reachability', () => {
+    const plan = street();
+    for (const p of surface(plan, 'ramp-road').corners) if (p[0] === -900) p[0] = -875;
+    plan.surfaces.push(slab('isolated-apron', 'apron', 2100, 2200, -380, -280, 12, 18));
+    const r = inspectStreet(plan, rows);
+    expect(r).toMatchObject({ reached: 2, roadFreeEnds: 4, maxSurfaceGrade: 0.06 });
+    expect(r.errors).toContain('road lane: expected 2 free ends, found 4');
+    expect(r.errors).toContain('road lane: disconnected from west-road: ramp-road, road');
+    expect(r.errors).toContain('surface isolated-apron: unsafe surface grade 0.06');
   });
 
   test.each(['empty', 'single', 'short', 'blocks', 'restricted'] as const)('certifies the complete synthetic %s plan', name => {

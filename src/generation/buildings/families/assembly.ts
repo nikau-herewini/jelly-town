@@ -1,3 +1,4 @@
+import type { DoorFrontage } from '../frontage.ts';
 import type { Form, Panel, Part, Role, Shape, Use, Vec3 } from '../types.ts';
 
 type Face = 'front' | 'left' | 'right';
@@ -68,11 +69,12 @@ export class Assembly {
     }
   }
 
-  identity(composition: string, host: Part, door: Rect, poster: Rect, sign: Rect, casing: Role, gauge: number): Form {
-    this.surround(host, 'portal', door, casing, gauge, 20, 'front', false);
+  identity(composition: string, host: Part, door: DoorFrontage, poster: Rect, sign: Rect, casing: Role, gauge: number): Form {
+    const [x, y] = door.at;
+    this.surround(host, 'portal', [x, y, door.width, door.height], casing, gauge, 20, 'front', false);
     this.surround(host, 'poster-frame', poster, casing, gauge, 12);
     this.surround(host, 'title-band', sign, casing, gauge, 14);
     const panel = ([x, y, width, height]: Rect): Panel => ({ host: host.id, at: [x, y, front(host)], width, height });
-    return { composition, parts: this.parts, door: panel(door), poster: panel(poster), sign: panel(sign) };
+    return { composition, parts: this.parts, door: { host: host.id, ...door }, poster: panel(poster), sign: panel(sign) };
   }
 }

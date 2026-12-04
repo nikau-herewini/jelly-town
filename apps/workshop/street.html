@@ -1,9 +1,127 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'"><link rel="icon" href="data:,"><title>Lantern Lane | Street survey</title></head>
-<body><header class="mast"><div class="wrap mast-row"><strong class="brand">Jelly Workshop</strong><span class="serial">FIELD SERIES &nbsp;/&nbsp; 03</span></div></header>
-<main class="wrap"><section class="lede"><div><div class="eyebrow"><span class="dash"></span> STREET LABORATORY</div><h1>Lantern Lane<span>.</span></h1><p>A street survey of the movie catalogue. Read the map, inspect a crossing, or find a film without walking.</p></div><div class="count"><b id="count">—</b><small>AUTHORISED FILMS</small></div></section>
-<div class="desk"><div class="survey"><section class="plate" aria-label="Eye-level street study"><div class="rail"><span class="eyebrow">CAMERA STATION</span><div class="tabs"><button data-station="arrival">Arrival</button><button data-station="crossing">Crossing</button><button data-station="connector">Bend</button><button data-station="far">Far end</button><button data-station="frontage">Frontage</button></div></div>
-<div class="frame"><canvas id="preview" width="900" height="640" aria-label="Eye-level view of the planned cinema street"></canvas><div id="cover" role="status">Preparing survey…</div></div><div class="caption"><span id="camera-note">Eye level · 1.65 m</span><span id="case-ref">P03 / STREET</span></div></section>
-<section class="map-panel"><div class="rail"><span class="eyebrow">SURVEY MAP &nbsp; / &nbsp; NORTH ↑</span><button id="extent" aria-pressed="false">Show whole street</button></div><svg id="street-map" xmlns="http://www.w3.org/2000/svg" width="900" height="360" role="img" aria-label="Reserved plots, cinema doors, crossing and mapped approach"></svg><div class="caption"><span>● Door &nbsp; ◯ Camera &nbsp; ━ Mapped walk</span><span id="map-note">—</span></div></section></div>
-<aside><div class="eyebrow">FIELD INDEX</div><label for="fixture">Catalogue</label><select id="fixture"></select><label for="catalogue">Film directory</label><select id="catalogue"></select><p id="directory-status" role="status"></p><hr><div id="number" class="eyebrow">SELECTED FILM</div><h2 id="case-title" aria-live="polite">Loading directory…</h2><dl><dt>Neighbourhood</dt><dd id="group">—</dd><dt>Collection</dt><dd id="collection">—</dd><dt>Physical plot</dt><dd id="lot">—</dd><dt>Mapped walk</dt><dd id="route">—</dd></dl><details><summary>Survey measurements</summary><pre id="measurements"></pre></details><div class="intent"><b>What to look for</b><p>Can you tell where the pavements join, where to cross, and which entrance belongs to the selected film?</p></div></aside></div>
-<footer><span>JELLY TOWN &nbsp; / &nbsp; STREET SURVEY</span><span>Original fixtures · In-memory plan · No live server</span></footer></main><script type="module" src="./street.ts"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <title>Lantern Lane | Street survey</title>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap mast-row">
+        <strong class="brand">Jelly Workshop</strong
+        ><span class="serial">FIELD SERIES &nbsp;/&nbsp; 03</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="lede">
+        <div>
+          <div class="eyebrow"><span class="dash"></span> STREET LABORATORY</div>
+          <h1>Lantern Lane<span>.</span></h1>
+          <p>
+            A street survey of the movie catalogue. Read the map, inspect a crossing, or find a film
+            without walking.
+          </p>
+        </div>
+        <div class="count"><b id="count">—</b><small>AUTHORISED FILMS</small></div>
+      </section>
+      <div class="desk">
+        <div class="survey">
+          <section class="plate" aria-label="Eye-level street study">
+            <div class="rail">
+              <span class="eyebrow">CAMERA STATION</span>
+              <div class="tabs">
+                <button data-station="arrival">Arrival</button
+                ><button data-station="crossing">Crossing</button
+                ><button data-station="connector">Bend</button><button data-station="far">Far end</button
+                ><button data-station="frontage">Frontage</button>
+              </div>
+            </div>
+            <div class="frame">
+              <canvas
+                id="preview"
+                width="900"
+                height="640"
+                aria-label="Eye-level view of the planned cinema street"
+              ></canvas>
+              <div id="cover" role="status">Preparing survey…</div>
+            </div>
+            <div class="caption">
+              <span id="camera-note">Eye level · 1.65 m</span><span id="case-ref">P03 / STREET</span>
+            </div>
+          </section>
+          <section class="map-panel">
+            <div class="rail">
+              <span class="eyebrow">SURVEY MAP &nbsp; / &nbsp; NORTH ↑</span>
+              <div class="map-controls">
+                <button id="grid" aria-pressed="false">Region grid</button
+                ><button id="extent" aria-pressed="false">Show whole street</button>
+              </div>
+            </div>
+            <div
+              class="map-scroll"
+              tabindex="0"
+              aria-label="Street map; scroll sideways in whole-street mode"
+            >
+              <svg
+                id="street-map"
+                xmlns="http://www.w3.org/2000/svg"
+                width="900"
+                height="360"
+                role="img"
+                aria-label="Reserved plots, cinema doors, crossing and mapped approach"
+              ></svg>
+            </div>
+            <div class="caption">
+              <span>● Door &nbsp; ◯► Camera &nbsp; ━ Route to standing point</span
+              ><span id="map-note">—</span>
+            </div>
+            <div id="districts" class="districts" aria-label="Map colours by neighbourhood"></div>
+          </section>
+        </div>
+        <aside>
+          <div class="eyebrow">FIELD INDEX</div>
+          <label for="fixture">Catalogue</label
+          ><select id="fixture"></select
+          ><label for="catalogue">Film directory</label
+          ><select id="catalogue"></select>
+          <p id="directory-status" role="status"></p>
+          <hr />
+          <div id="number" class="eyebrow">SELECTED FILM</div>
+          <h2 id="case-title" aria-live="polite">Loading directory…</h2>
+          <dl>
+            <dt>Neighbourhood</dt>
+            <dd id="group">—</dd>
+            <dt>Collection</dt>
+            <dd id="collection">—</dd>
+            <dt>Physical plot</dt>
+            <dd id="lot">—</dd>
+            <dt>Mapped walk</dt>
+            <dd id="route">—</dd>
+          </dl>
+          <details>
+            <summary>Survey measurements</summary>
+            <pre id="measurements"></pre>
+          </details>
+          <div class="intent">
+            <b>What to look for</b>
+            <p>
+              Can you tell where the pavements join, where to cross, and which entrance belongs to the
+              selected film?
+            </p>
+          </div>
+        </aside>
+      </div>
+      <footer>
+        <span>JELLY TOWN &nbsp; / &nbsp; STREET SURVEY</span
+        ><span>Original fixtures · In-memory plan · No live server</span>
+      </footer>
+    </main>
+    <script type="module" src="./street.ts"></script>
+  </body>
+</html>

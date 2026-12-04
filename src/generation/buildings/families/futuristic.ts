@@ -1,3 +1,4 @@
+import { selectFrontage } from '../frontage.ts';
 import type { Form, FormContext, Part } from '../types.ts';
 import { Assembly, front, top, wingWidth } from './assembly.ts';
 
@@ -11,14 +12,13 @@ function pod(a: Assembly, id: string, x: number, z: number, w: number, h: number
 
 export function futuristic(ctx: FormContext): Form {
   const a = new Assembly();
-  const choice = ctx.sample('composition', 3);
-  const x = [-111, -131, 0][choice];
+  const { choice, x, hand, door } = selectFrontage('futuristic', ctx.sample);
   const width = [674, 650, 640][choice];
   const span = ctx.sample('module-span', 11);
   const pitch = ctx.sample('canopy-profile', 7);
   const rise = ctx.sample('concourse-fascia-rise', 5) * 22;
   const ribbons = 3 + ctx.sample('glazing-ribbon-bays', 5);
-  const hall = a.ground('concourse', x, [-266, -230, -216][choice], width, [530, 523, 504][choice] + rise, [968, 1006, 880][choice]);
+  const hall = a.ground('concourse', x, door.at[2], width, [530, 523, 504][choice] + rise, [968, 1006, 880][choice]);
   const mode = ['Observatory and docking pod', 'Launch ramp and command pod', 'Twin hangars'][choice];
   const wing = (id: string, side: number, z: number, nominal: number, h: number, d: number, trim = 0) => {
     const edge = x + side * width / 2;
@@ -61,7 +61,6 @@ export function futuristic(ctx: FormContext): Form {
   }
 
   // Ribbon windows, inset light rails and a low visor over the glazing.
-  const hand = choice === 1 ? -1 : 1;
   a.window(hall, 'entry-side-glazing', [x + hand * 222, 38, 130, 214], { trim: 'metal', divisions: 2 });
   a.face(hall, 'glass-visor', 'metal', [x, 276, width - 42, 38], 144);
   a.face(hall, 'light-ribbon', 'light', [x, 438, width - 96, 14], 14);
@@ -69,5 +68,5 @@ export function futuristic(ctx: FormContext): Form {
   if (rise > 22) a.window(hall, 'upper-ribbon', [x, 462, 420, rise - 22], { trim: 'metal', divisions: ribbons, gauge: 8 });
   for (const dx of [-1, 1]) a.face(hall, `portal-light-${dx}`, 'light', [x + dx * 119, 70, 10, 122], 16);
   if (choice === 0) a.window(hall, 'concourse-return', [front(hall) - 43, 292, 48, 144], { face: 'right', trim: 'metal' });
-  return a.identity(mode, hall, [x, 0, 174, 244], [x - hand * 218, 36, 146, 218], [x, 332, 484, 86], 'metal', 10);
+  return a.identity(mode, hall, door, [x - hand * 218, 36, 146, 218], [x, 332, 484, 86], 'metal', 10);
 }

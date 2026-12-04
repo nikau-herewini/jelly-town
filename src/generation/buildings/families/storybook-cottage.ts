@@ -1,3 +1,4 @@
+import { selectFrontage } from '../frontage.ts';
 import type { Form, FormContext, Part } from '../types.ts';
 import { Assembly, front, top, wingWidth } from './assembly.ts';
 
@@ -26,14 +27,13 @@ function gardenRoom(a: Assembly, id: string, x: number, edge: number, w: number,
 
 export function storybookCottage(ctx: FormContext): Form {
   const a = new Assembly();
-  const choice = ctx.sample('composition', 3);
-  const x = [-121, 28, -139][choice];
+  const { choice, x, hand, door } = selectFrontage('storybook-cottage', ctx.sample);
   const span = ctx.sample('garden-room-span', 11);
   const pitch = ctx.sample('gable-steepness', 7);
   const timber = ctx.sample('timber-storey', 5);
   const rhythm = ctx.sample('casement-rhythm', 5);
   const height = [536, 506, 516][choice] + timber * 20;
-  const hall = a.ground('cottage-hall', x, [-246, -220, -234][choice], choice === 0 ? 630 : 632, height, [878, 930, 904][choice]);
+  const hall = a.ground('cottage-hall', x, door.at[2], choice === 0 ? 630 : 632, height, [878, 930, 904][choice]);
   const mode = ['Paired gables and side chimney', 'Hipped lodge', 'Loft and lean-to'][choice];
   const room = (id: string, side: number, nominal: number, z: number, h: number, d: number, chimneyBeside = false) => {
     const edge = x + side * hall.size[0] / 2;
@@ -68,19 +68,17 @@ export function storybookCottage(ctx: FormContext): Form {
     sideChimney(dairy, 820 + pitch * 12);
   }
 
-  const hand = choice === 1 ? -1 : 1;
-  const door = x - hand * 9;
   const bx = x + hand * 194;
   shutterWindow(a, hall, 'front-casement', bx, 111, 106, 126);
   const box = a.face(hall, 'window-box', 'wood', [bx, 71, 130, 30], 46);
   for (const dx of [-40, 0, 40]) {
     a.above(box, `window-box-plant-${dx}`, 'cone', dx === 0 ? 'accent' : 'secondary', [32, 30 - Math.abs(dx) / 4, 26], bx + dx, front(box) - 15, 'detail');
   }
-  a.face(hall, 'entry-porch-hood', 'roof', [door, 268, 230, 54], 128, 'front', 'gable');
+  a.face(hall, 'entry-porch-hood', 'roof', [door.at[0], 268, 230, 54], 128, 'front', 'gable');
   for (const s of [-1, 1]) {
     a.face(hall, `principal-timber-${s}`, 'wood', [x + s * 299, 0, 22, height - 16], 20);
     a.window(hall, `high-glass-${s}`, [x + s * (118 + rhythm * 14), 454, 104 + rhythm * 14, 28 + timber * 13], { trim: 'wood', divisions: 1 + (rhythm % 3), gauge: 8 });
   }
   a.face(hall, 'under-eaves-beam', 'wood', [x, height - 14, hall.size[0] - 12, 14], 22);
-  return a.identity(mode, hall, [door, 0, 168, 234], [x - hand * 201, 43, 146, 210], [x, 348, 480, 82], 'wood', 12);
+  return a.identity(mode, hall, door, [x - hand * 201, 43, 146, 210], [x, 348, 480, 82], 'wood', 12);
 }

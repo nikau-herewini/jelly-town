@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { edits, fixtures, mediaKey } from '../../apps/workshop/fixtures/streets.ts';
 import { buildStreet, planStreet } from '../../src/generation/streets/plan.ts';
-import { parcelQuery } from '../../src/generation/streets/regions.ts';
+import { indexParcel, parcelQuery } from '../../src/generation/streets/regions.ts';
 import { PROFILE, type Rect, type StreetRow } from '../../src/generation/streets/types.ts';
 
 const row = (itemId: string, primary?: string, collection?: string, serverId = 'unit-studio'): StreetRow => ({
@@ -102,6 +102,27 @@ describe('P03 signed spatial index', () => {
     expect(parcelQuery(plan, [x1, z0, x1 + 1, z1])).toEqual([]);
     expect(parcelQuery(plan, [x0, z1, x1, z1 + 1])).toEqual([]);
     expect(parcelQuery(plan, [0, z0, 0, z1])).toEqual([]);
+  });
+
+  it('uses half-open extent membership at a populated negative seam, not truncation toward zero', () => {
+    // An independent index control west of -4096 and north of -8192. Only bounds matter to a query.
+    const plan = planStreet(fixtures.short);
+    const [west, across, east] = plan.parcels;
+    west.bounds = [-4200, -8300, -4096, -8192];
+    across.bounds = [-4097, -8193, -4095, -8191];
+    east.bounds = [-4096, -8192, -4000, -8100];
+    plan.parcels = [west, across, east];
+    plan.regions = {};
+    for (const p of plan.parcels) indexParcel(plan.regions, p);
+    expect(plan.regions['-2,-3']).toEqual([west.id, across.id]);
+    expect(plan.regions['-1,-2']).toEqual([across.id, east.id]);
+    expect(plan.regions['-2,-2']).toEqual([across.id]);
+    expect(plan.regions['-1,-3']).toEqual([across.id]);
+    for (const dx of [-1, 0, 1]) for (const dz of [-1, 0, 1]) {
+      const x = -4096 + dx, z = -8192 + dz;
+      const q: Rect = [x, z, x + 1, z + 1];
+      expect(parcelQuery(plan, q)).toEqual(plan.parcels.filter(p => overlaps(p.bounds, q)));
+    }
   });
 
   it('matches exhaustive overlap at signed cell boundaries, including very large bounds', () => {

@@ -14,6 +14,7 @@ const entry = '/street.html';
 const timeout = 12_000;
 const maxElapsedMs = 150_000;
 const quality = 0.84;
+const eyeHeightCm = 165;
 const fixtures = ['empty', 'single', 'short', 'blocks', 'restricted'];
 const stations = ['arrival', 'crossing', 'connector', 'far', 'frontage'];
 const key = number => JSON.stringify(['p03-studio', `film-${String(number).padStart(3, '0')}`]);
@@ -24,6 +25,7 @@ const expected = {
   restricted: allKeys.filter(id => !denied.has(id)),
 };
 const known = new Set(allKeys);
+const unavailableKeys = [key(251), '["p03-other","film-001"]', 'film-001'];
 const sortHash = keys => sha256(JSON.stringify([...keys].sort()));
 const safeId = id => known.has(id) ? id : null;
 const isDigest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
@@ -32,7 +34,8 @@ const evidence = {
   schema: 1, run: 1, pass: false, status: 'BLOCKED', nodeVersion: process.versions.node,
   capture: { viewport: view, drawingBuffer: [width, height], dpr: 1, jpegQuality: quality },
   checks: {}, states: {}, images: {}, maps: {}, anchors: {}, storage: {}, failures: [], priorFailures: [],
-  smoke: { scope: 'Bounded headless SwiftShader only', maxElapsedMs, cycles: [] },
+  descriptors: {}, descriptorDenials: {}, extents: {},
+  smoke: { scope: 'Bounded headless SwiftShader only; elapsed measurements exclude descriptor audit', maxElapsedMs, cycles: [] },
   limits: {
     hardware: 'NOT TESTED', humanReview: 'NOT TESTED', movement: 'NOT TESTED', playback: 'NOT TESTED',
     network: 'Local static assets only; no Jellyfin or external network access.',
@@ -40,7 +43,7 @@ const evidence = {
     anchors: 'Mounted door thresholds and plotted SVG markers; not player motion or on-screen occlusion tests.',
   },
 };
-let nodeDigests;
+let nodeDigests, nodeBuildingDigests;
 let server, browser;
 let inputsPresent = false;
 
@@ -106,34 +109,44 @@ async function ready(page) {
   await invoke(page, 'ready');
 }
 
-async function readState(page) {
-  return page.evaluate(() => {
+async function readState(page, allowed = []) {
+  return page.evaluate(allowed => {
     const app = window.p03;
     const catalogue = document.querySelector('#catalogue');
     const title = document.querySelector('#case-title');
     const plan = app.plan();
+    const snapshot = app.snapshot();
+    const target = snapshot.pose?.target;
+    const visibleOptions = catalogue ? [...catalogue.options].filter(o => o.value || !o.disabled) : null;
+    const subject = target && plan?.parcels.find(p => allowed.includes(p.key) && snapshot.ids.includes(p.key) &&
+      p.door[0] === target[0] && p.door[2] === target[2]);
+    const subjectOptions = subject ? visibleOptions?.filter(o => o.value === subject.key) : null;
     return {
-      ...app.snapshot(), plan, planJson: plan === null ? null : JSON.stringify(plan),
+      ...snapshot, plan, planJson: plan === null ? null : JSON.stringify(plan),
       dom: {
         fixture: document.querySelector('#fixture')?.value,
         selection: catalogue?.value,
-        options: catalogue ? [...catalogue.options].filter(o => o.value || !o.disabled).map(o => o.value) : null,
+        options: visibleOptions?.map(o => o.value) ?? null,
         enabled: catalogue ? !catalogue.matches(':disabled') : false,
         optionTitle: catalogue?.selectedOptions[0]?.label.trim(),
         title: title?.textContent.trim(),
+        subject: subjectOptions?.length === 1 ? { key: subject.key, title: subjectOptions[0].label.trim() } : null,
         hasVisibleTitle: !!title?.getClientRects().length && !title.closest('[hidden], [inert], [aria-hidden="true"]'),
         stations: [...document.querySelectorAll('button[data-station]')].map(node => node.dataset.station),
         pressed: [...document.querySelectorAll('button[data-station][aria-pressed="true"]')].map(node => node.dataset.station),
       },
     };
-  });
+  }, allowed);
 }
 
 async function state(page, test, fixture, phase = 'ready', options = {}) {
-  const current = await readState(page);
-  const { ids, plan, planJson, selected, station, epoch, discarded, requestedArt, slices, dom } = current;
   const wanted = expected[fixture];
-  const row = evidence.states[test] = { fixture, phase, epoch, discarded, slices, selected: safeId(selected), station };
+  const current = await readState(page, wanted);
+  const { ids, plan, planJson, selected, station, epoch, discarded, requestedArt, slices, pose, dom } = current;
+  const row = evidence.states[test] = { fixture, phase, epoch, discarded, slices, selected: safeId(selected), station,
+    pose: publicPose(pose) };
+  check(phase === 'ready' && wanted.length ? validPose(pose) : pose === null, test,
+    'Expected a finite camera pose only for a ready, nonempty street');
   check(current.fixture === fixture && dom.fixture === fixture, test, 'API and DOM fixture must match');
   check(current.phase === phase, test, 'Wrong readiness phase');
   check(Number.isSafeInteger(epoch) && epoch >= 0 && Number.isSafeInteger(discarded) && discarded >= 0,
@@ -156,6 +169,15 @@ async function state(page, test, fixture, phase = 'ready', options = {}) {
     check(!!dom.title && dom.title === dom.optionTitle, test,
       'Selected title does not match the selected option label', { selected: safeId(selected) });
   }
+  // Publish text only for a known authorised full key with a matching DOM option. The camera subject may differ from the selection.
+  const inFixture = id => current.fixture === fixture && dom.fixture === fixture && current.phase === phase &&
+    wanted.includes(id) && Array.isArray(ids) && ids.includes(id);
+  if (inFixture(selected) && dom.selection === selected && dom.title === dom.optionTitle && publicTitle(dom.title)) {
+    row.selectedTitle = dom.title;
+  }
+  if (phase === 'ready' && current.phase === 'ready' && row.pose && inFixture(dom.subject?.key) && publicTitle(dom.subject.title)) {
+    row.subject = dom.subject;
+  }
   if ('selected' in options) check(selected === options.selected, test, 'Selection did not take effect or was not preserved',
     { selected: safeId(selected), expected: safeId(options.selected) });
   check(stations.every(name => dom.stations.includes(name)) && dom.stations.length === stations.length,
@@ -167,8 +189,10 @@ async function state(page, test, fixture, phase = 'ready', options = {}) {
     const anchors = await readAnchors(page);
     exactIDs(`${test}/mounted`, anchors.mounted?.map(a => a.key), []);
     exactIDs(`${test}/map`, anchors.map?.map(a => a.key), []);
+    await noDescriptors(page, test, [...allKeys, ...unavailableKeys]);
   } else if (check(Array.isArray(plan?.parcels), test, 'No ready plan parcels')) {
     row.parcels = exactIDs(`${test}/parcels`, plan.parcels.map(parcel => parcel.key), wanted);
+    if (validPose(pose)) row.eyeAnchor = checkEyeAnchor(test, pose, plan);
     row.planSha256 = sha256(planJson);
     check(row.planSha256 === nodeDigests[fixture], test, 'Browser plan hash does not match the Node plan',
       { actual: row.planSha256, expected: nodeDigests[fixture] });
@@ -176,8 +200,77 @@ async function state(page, test, fixture, phase = 'ready', options = {}) {
   return current;
 }
 
+const finitePoint = point => Array.isArray(point) && point.length === 3 && point.every(Number.isFinite);
+const validPose = pose => finitePoint(pose?.eye) && finitePoint(pose?.target) && pose.eye.some((axis, i) => axis !== pose.target[i]);
+const publicPose = pose => validPose(pose) ? { eye: pose.eye, target: pose.target } : null;
+const publicTitle = title => typeof title === 'string' && title.length > 0 && !/[\u0000-\u001f\u007f-\u009f]/u.test(title);
+
+function checkEyeAnchor(test, pose, plan) {
+  const [x, y, z] = pose.eye;
+  const floorCm = [x, y - eyeHeightCm, z];
+  const walkIds = new Set((plan?.edges ?? []).filter(edge => ['pavement', 'connector', 'crossing'].includes(edge.kind))
+    .flatMap(({ a, b }) => [a, b]));
+  let nearest = null;
+  for (const node of plan?.nodes ?? []) {
+    if (!walkIds.has(node.id)) continue;
+    const errorCm = Math.hypot(...node.at.map((axis, i) => axis - floorCm[i]));
+    if (!nearest || errorCm < nearest.errorCm) nearest = { node: node.id, canonicalCm: node.at, errorCm };
+  }
+  const result = { eyeCm: pose.eye, eyeHeightCm, floorCm, nearest };
+  check(nearest?.errorCm === 0, test, 'Camera eye minus 165 cm must coincide with a canonical walk node', result);
+  return result;
+}
+
+async function descriptorDigest(page, test, fixture) {
+  const wanted = expected[fixture];
+  const result = await page.evaluate(async ids => {
+    const encoder = new TextEncoder();
+    const hash = async value => [...new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(JSON.stringify(value))))]
+      .map(byte => byte.toString(16).padStart(2, '0')).join('');
+    const failedIds = [];
+    const missingIds = [];
+    const wrongIdentityIds = [];
+    const entries = [];
+    for (const id of ids) {
+      try {
+        const descriptor = window.p03.describe(id);
+        if (!descriptor) missingIds.push(id);
+        else if (JSON.stringify(descriptor.identity) !== id) wrongIdentityIds.push(id);
+        else entries.push([id, await hash(descriptor)]);
+      } catch { failedIds.push(id); }
+    }
+    entries.sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+    return { digest: await hash(entries), count: entries.length, missingIds, wrongIdentityIds, failedIds };
+  }, wanted);
+  const expectedDigest = nodeBuildingDigests[fixture];
+  evidence.descriptors[test] = { fixture, digest: result.digest, expectedDigest, count: result.count };
+  check(result.count === wanted.length, test, 'An authorised key did not return its building descriptor', {
+    missingIds: result.missingIds, wrongIdentityIds: result.wrongIdentityIds, failedIds: result.failedIds,
+  });
+  check(result.digest === expectedDigest, test, 'Browser cumulative building hash does not match Node',
+    { actual: result.digest, expected: expectedDigest });
+  const allowed = new Set(wanted);
+  await noDescriptors(page, test, [...allKeys.filter(id => !allowed.has(id)), ...unavailableKeys]);
+}
+
+async function noDescriptors(page, test, probes) {
+  const result = await page.evaluate(ids => {
+    const nonNullIds = [];
+    const failedIds = [];
+    for (const id of ids) {
+      try { if (window.p03.describe(id) !== null) nonNullIds.push(id); }
+      catch { failedIds.push(id); }
+    }
+    return { tested: ids.length, nonNullIds, failedIds };
+  }, probes);
+  evidence.descriptorDenials[test] = result;
+  check(!result.nonNullIds.length && !result.failedIds.length, test,
+    'Unavailable or held descriptor did not return null', result);
+}
+
 async function readAnchors(page) {
-  return page.evaluate(() => ({ map: window.p03.mapAnchors(), mounted: window.p03.anchors() }));
+  return page.evaluate(() => ({ map: window.p03.mapAnchors(), mounted: window.p03.anchors(),
+    reportedEntries: window.p03.stats()?.entries ?? null }));
 }
 
 function coordinates(test, anchors, parcels, dimensions) {
@@ -199,20 +292,27 @@ function coordinates(test, anchors, parcels, dimensions) {
 }
 
 async function inspectAnchors(page, test, current, { visible = false, far = false, selected = null } = {}) {
-  const { map, mounted } = await readAnchors(page);
+  const { map, mounted, reportedEntries } = await readAnchors(page);
   const parcels = new Map((current.plan?.parcels ?? []).map(parcel => [parcel.key, parcel]));
   const projected = coordinates(`${test}/map`, map, parcels, 'map');
   const rendered = coordinates(`${test}/mounted`, mounted, parcels, 'mounted');
-  if (visible) check(rendered.length > 0, test, 'No rendered door thresholds');
+  if (visible) check(rendered.length > 0 && rendered.length === reportedEntries, test,
+    'Every mounted entry must have a measured threshold', { measured: rendered.length, reportedEntries });
   if (selected) check(rendered.some(a => a.key === selected), test, 'Selected building threshold is not mounted', { key: selected });
+  const thresholds = { reportedEntries };
   if (far) {
     const maxBlock = Math.max(0, ...[...parcels.values()].map(parcel => parcel.block));
-    check(maxBlock > 1 && rendered.some(a => a.block > 0 && a.block * 2 >= maxBlock), test,
-      'No rendered threshold in a distant block', { maxBlock, mountedBlocks: [...new Set(rendered.map(a => a.block))] });
+    const mountedBlocks = [...new Set(rendered.map(a => a.block))];
+    const atTarget = rendered.find(({ block, measuredCm: [x, , z] }) => block === maxBlock && validPose(current.pose)
+      && Math.hypot(current.pose.target[0] - x, current.pose.target[2] - z) <= 1);
+    Object.assign(thresholds, { maxBlock, mountedBlocks, targetKey: atTarget?.key ?? null });
+    check(maxBlock > 1 && mountedBlocks.includes(maxBlock), test, 'No rendered threshold in the last occupied block',
+      { maxBlock, mountedBlocks });
+    check(!!atTarget, test, 'Far camera target is not aligned with a mounted threshold in the last block', { maxBlock });
   }
   evidence.anchors[test] = {
     map: { count: projected.length, maxErrorCm: Math.max(0, ...projected.map(a => a.errorCm)) },
-    rendered,
+    thresholds, rendered,
   };
   return rendered;
 }
@@ -229,34 +329,97 @@ async function storage(page, test) {
   catch { check(false, test, 'Storage access, residue, or unreadable storage snapshot'); }
 }
 
-async function jpeg(page, montage, test, save = true) {
-  const data = await page.locator('#preview').evaluate((canvas, quality) => ({
-    image: canvas.toDataURL('image/jpeg', quality), actual: [canvas.width, canvas.height], dpr: devicePixelRatio,
-  }), quality);
-  const [w, h] = data.actual;
-  need(data.image.startsWith('data:image/jpeg;base64,') && w === width && h === height && data.dpr === 1,
-    test, 'Expected JPEG from the 900 x 640 drawing buffer at DPR 1', { actual: data.actual, dpr: data.dpr });
-  const bytes = Buffer.from(data.image.split(',')[1], 'base64');
+async function readView(page, { image = false, map = true } = {}) {
+  return page.evaluate(({ image, map, quality }) => {
+    const app = window.p03;
+    const { fixture, station, selected, epoch, pose } = app.snapshot();
+    const pressed = document.querySelector('button[data-station][aria-pressed="true"]')?.dataset.station;
+    const whole = document.querySelector('#extent')?.getAttribute('aria-pressed');
+    const canvas = document.querySelector('#preview');
+    const svg = document.querySelector('#street-map');
+    const camera = svg.querySelector('[data-camera], circle[fill="none"]');
+    return {
+      fixture, station, selected, epoch, pose, pressed, whole,
+      map: map ? { xml: svg.outerHTML, svg: svg instanceof SVGSVGElement, content: svg.childElementCount,
+        mode: svg.dataset.mode,
+        viewBox: svg.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number),
+        cameraXZ: camera ? [Number(camera.getAttribute('cx')), Number(camera.getAttribute('cy'))] : null } : null,
+      image: image ? { jpeg: canvas.toDataURL('image/jpeg', quality), actual: [canvas.width, canvas.height], dpr: devicePixelRatio } : null,
+    };
+  }, { image, map, quality });
+}
+
+async function jpeg(page, montage, test, save = true, current = null) {
+  // Read the pose, actual map, and drawing buffer in one browser task. Do not pair a later redraw.
+  const frame = await readView(page, { image: true, map: save });
+  const { jpeg, actual, dpr } = frame.image;
+  const [w, h] = actual;
+  need(jpeg.startsWith('data:image/jpeg;base64,') && w === width && h === height && dpr === 1,
+    test, 'Expected JPEG from the 900 x 640 drawing buffer at DPR 1', { actual, dpr });
+  const bytes = Buffer.from(jpeg.split(',')[1], 'base64');
   const row = { ...(await inspectJPEG(montage, bytes)), bytes: bytes.length };
   if (save) {
+    check(validPose(frame.pose) && frame.station === frame.pressed && frame.whole === 'false' && frame.map.mode === 'detail', test,
+      'JPEG did not record a valid pose at the selected station with the map in station zoom');
+    const markerErrorCm = validPose(frame.pose) && frame.map.cameraXZ
+      ? Math.hypot(frame.pose.eye[0] - frame.map.cameraXZ[0], frame.pose.eye[2] - frame.map.cameraXZ[1]) : null;
+    check(markerErrorCm !== null && markerErrorCm <= 1, test, 'SVG camera marker differs from the recorded eye by more than 1 cm',
+      { markerErrorCm });
+    check(current && current.fixture === frame.fixture && current.station === frame.station && current.epoch === frame.epoch &&
+      current.selected === frame.selected && JSON.stringify(current.pose) === JSON.stringify(frame.pose), test,
+      'JPEG did not capture the audited fixture, station, selection, and pose');
+    row.view = { fixture: frame.fixture, station: frame.station, selected: safeId(frame.selected), epoch: frame.epoch,
+      pose: publicPose(frame.pose), cameraXZ: frame.map.cameraXZ, markerErrorCm, map: `${test}.svg` };
+    if (validPose(frame.pose)) row.view.eyeAnchor = checkEyeAnchor(`${test}/jpeg`, frame.pose, current?.plan);
     await writeFile(join(out, `${test}.jpg`), bytes);
+    await saveSVG(frame.map, test);
     evidence.images[test] = row;
   }
   check(row.luminanceLevels >= 7 && row.chromaticFraction >= 0.01, test, 'Drawing buffer is blank or lacks detail', row);
   return row;
 }
 
-async function svg(page, test, save = true) {
-  const data = await page.locator('#street-map').evaluate(map => ({
-    xml: map.outerHTML, svg: map instanceof SVGSVGElement, content: map.childElementCount,
-  }));
+async function saveSVG(data, test, save = true) {
   check(data.svg && data.content > 0, test, 'Street map must be a populated SVG');
-  const row = { sha256: sha256(data.xml), bytes: Buffer.byteLength(data.xml) };
+  const row = { sha256: sha256(data.xml), bytes: Buffer.byteLength(data.xml), viewBox: data.viewBox };
   if (save) {
-    await writeFile(join(out, `${test}.svg`), data.xml + '\n');
-    evidence.maps[test] = { ...row, sha256: sha256(data.xml + '\n'), bytes: row.bytes + 1 };
+    const bytes = data.xml + '\n';
+    await writeFile(join(out, `${test}.svg`), bytes);
+    evidence.maps[test] = { ...row, sha256: sha256(bytes), bytes: Buffer.byteLength(bytes) };
   }
   return row;
+}
+
+async function svg(page, test, save = true) {
+  return saveSVG((await readView(page)).map, test, save);
+}
+
+async function extentMaps(page, test, plan) {
+  const button = page.locator('#extent');
+  const start = await readView(page);
+  await button.click();
+  const whole = await readView(page);
+  await button.click();
+  const restored = await readView(page);
+  await saveSVG(whole.map, `${test}-whole`);
+  const fingerprint = frame => JSON.stringify([frame.fixture, frame.station, frame.selected, frame.epoch, frame.pose]);
+  check(start.whole === 'false' && whole.whole === 'true' && restored.whole === 'false' &&
+    start.map.mode === 'detail' && whole.map.mode === 'whole' && restored.map.mode === 'detail', test,
+    'Extent control did not switch from station zoom to whole street and back');
+  check(fingerprint(start) === fingerprint(whole) && fingerprint(start) === fingerprint(restored), test,
+    'Changing the map extent changed the camera or selection');
+  check(start.map.xml === restored.map.xml && start.map.xml !== whole.map.xml, test,
+    'Extent control did not restore the exact station map after showing the whole street');
+  const box = whole.map.viewBox;
+  const [x, z, w, h] = box ?? [];
+  const usable = box?.length === 4 && box.every(Number.isFinite) && w > 0 && h > 0;
+  const inside = (x0, z0, x1 = x0, z1 = z0) => usable && x0 >= x && z0 >= z && x1 <= x + w && z1 <= z + h;
+  const clippedIds = plan.parcels.filter(p => !inside(...p.bounds)).map(p => p.key);
+  const clippedSurfaces = plan.surfaces.filter(s => s.corners.some(([px, , pz]) => !inside(px, pz))).map(s => s.id);
+  check(usable && !clippedIds.length && !clippedSurfaces.length, test,
+    'Whole map does not enclose all parcels and street surfaces', { clippedIds, clippedSurfaces });
+  evidence.extents[test] = { fixture: start.fixture, station: start.station, stationViewBox: start.map.viewBox,
+    wholeViewBox: box, restoredViewBox: restored.map.viewBox, wholeMap: `${test}-whole.svg` };
 }
 
 async function selectWithKeyboard(page, test, wanted) {
@@ -279,23 +442,36 @@ async function chooseFixture(page, name) {
   }, name, { timeout });
 }
 
-async function releaseObserved(page, baseline) {
-  return page.evaluate(async ({ epoch, selected, station, timeout, authorised, keys }) => {
+async function releaseObserved(page, baseline, { decodeOutcome = null } = {}) {
+  return page.evaluate(async ({ epoch, selected, station, pose, timeout, authorised, keys, unavailable, decodeOutcome }) => {
     const valid = new Set(authorised);
     const known = new Set(keys);
     const outside = new Set();
-    let samples = 0, invalidSamples = 0, badStateSamples = 0, handle, timer;
+    const breachedDescriptors = new Set();
+    let samples = 0, invalidSamples = 0, badStateSamples = 0, overlayChanges = 0, handle, timer;
+    let uncaughtErrors = 0, unhandledRejections = 0;
+    const onError = () => { uncaughtErrors++; };
+    const onRejection = () => { unhandledRejections++; };
+    const cover = document.querySelector('#cover');
+    const overlay = JSON.stringify([cover?.hidden, cover?.textContent]);
     function sample() {
+      if (decodeOutcome && JSON.stringify([cover?.hidden, cover?.textContent]) !== overlay) overlayChanges++;
       samples++;
       const app = window.p03;
       const now = app.snapshot();
       if (now.epoch !== epoch || now.fixture !== 'restricted' || now.phase !== 'ready' ||
-          now.selected !== selected || now.station !== station) badStateSamples++;
+          now.selected !== selected || now.station !== station || JSON.stringify(now.pose) !== pose) badStateSamples++;
+      for (const id of unavailable) {
+        try { if (app.describe(id) !== null) breachedDescriptors.add(id); }
+        catch { breachedDescriptors.add(id); }
+      }
       const options = [...document.querySelectorAll('#catalogue option')].filter(o => o.value || !o.disabled).map(o => o.value);
-      const plan = app.plan();
-      if (!plan || plan.parcels.length !== valid.size || now.ids.length !== valid.size || options.length !== valid.size) badStateSamples++;
-      const ids = [...now.ids, ...options, ...now.requestedArt, ...app.anchors().map(a => a.key),
-        ...app.mapAnchors().map(a => a.key), ...(plan?.parcels ?? []).map(p => p.key)];
+      const planKeys = (app.plan()?.parcels ?? []).map(p => p.key);
+      const mapKeys = app.mapAnchors().map(a => a.key);
+      if (![planKeys, mapKeys, now.ids, options].every(ids => ids.length === valid.size && new Set(ids).size === valid.size)) {
+        badStateSamples++;
+      }
+      const ids = [...now.ids, ...options, ...now.requestedArt, ...app.anchors().map(a => a.key), ...mapKeys, ...planKeys];
       if (ids.some(id => !known.has(id))) invalidSamples++;
       for (const id of ids) if (known.has(id) && !valid.has(id)) outside.add(id);
     }
@@ -307,20 +483,198 @@ async function releaseObserved(page, baseline) {
     const observer = new MutationObserver(sample);
     observer.observe(document.querySelector('#catalogue'), { childList: true, subtree: true, attributes: true });
     observer.observe(document.querySelector('#street-map'), { childList: true, subtree: true, attributes: true });
+    if (decodeOutcome) {
+      observer.observe(cover, { childList: true, subtree: true, attributes: true, characterData: true });
+      window.addEventListener('error', onError);
+      window.addEventListener('unhandledrejection', onRejection);
+    }
     try {
       frame();
-      await Promise.race([window.p03.release(), new Promise((_, reject) => {
+      const decode = decodeOutcome ? window.__p03AuditDecode : null;
+      if (decodeOutcome && !decode) throw new Error('Decode control is not installed');
+      const release = window.p03.release();
+      const waiting = decode ? Promise.all([release.then(() => true, () => false), decode.originalRelease]) : release;
+      // The observer is armed before the optional callback opens the old decode gate.
+      decode?.unblock(decodeOutcome);
+      const outcomes = await Promise.race([waiting, new Promise((_, reject) => {
         timer = setTimeout(() => reject(new Error('P03 release timeout')), timeout);
       })]);
+      if (decode) await new Promise(resolve => setTimeout(resolve, 0));
       sample();
-      return { samples, invalidSamples, badStateSamples, outside: [...outside] };
+      return { samples, invalidSamples, badStateSamples, outside: [...outside], breachedDescriptors: [...breachedDescriptors],
+        ...(decode ? { overlayChanges, uncaughtErrors, unhandledRejections,
+          joinedReleaseResolved: outcomes[0], originalReleaseResolved: outcomes[1] } : {}) };
     } finally {
       clearTimeout(timer);
       cancelAnimationFrame(handle);
       observer.disconnect();
+      window.removeEventListener('error', onError);
+      window.removeEventListener('unhandledrejection', onRejection);
     }
-  }, { epoch: baseline.epoch, selected: baseline.selected, station: baseline.station, timeout,
-    authorised: expected.restricted, keys: allKeys });
+  }, { epoch: baseline.epoch, selected: baseline.selected, station: baseline.station, pose: JSON.stringify(baseline.pose), timeout,
+    authorised: expected.restricted, keys: allKeys, unavailable: [...denied, ...unavailableKeys], decodeOutcome });
+}
+
+async function installDecodeGate(page) {
+  await page.evaluate(() => {
+    const proto = HTMLImageElement.prototype;
+    const descriptor = Object.getOwnPropertyDescriptor(proto, 'decode');
+    if (window.__p03AuditDecode || typeof descriptor?.value !== 'function') throw new Error('Decode control cannot be installed');
+    let open, calls = 0, decoded = 0, failed = 0, injected = 0, unblocked = false, releaseFinished = false;
+    const gate = new Promise(resolve => { open = resolve; });
+    const restore = () => Object.defineProperty(proto, 'decode', descriptor);
+    const unblock = (outcome = 'success') => {
+      try { restore(); }
+      finally {
+        if (!unblocked) {
+          unblocked = true;
+          open(outcome);
+        }
+      }
+    };
+    const control = window.__p03AuditDecode = {
+      restore, unblock,
+      status: () => ({ calls, decoded, failed, injected, unblocked, releaseFinished, restored: proto.decode === descriptor.value }),
+      originalRelease: null,
+    };
+    try {
+      Object.defineProperty(proto, 'decode', { ...descriptor, value: function (...args) {
+        const native = Reflect.apply(descriptor.value, this, args);
+        calls++;
+        return native.then(async value => {
+          decoded++;
+          if (await gate === 'rejected' && injected === 0) {
+            injected++;
+            throw new Error('Synthetic stale-decode rejection');
+          }
+          return value;
+        }, async error => {
+          failed++;
+          await gate;
+          throw error;
+        });
+      } });
+      // Start release now, but leave the returned promise pending in the page while Node changes fixture.
+      control.originalRelease = window.p03.release().then(() => {
+        releaseFinished = true;
+        return true;
+      }, () => {
+        releaseFinished = true;
+        return false;
+      });
+    } catch (error) {
+      unblock();
+      delete window.__p03AuditDecode;
+      throw error;
+    }
+  });
+}
+
+async function restrictedViewFingerprint(page, test, current) {
+  await inspectAnchors(page, test, current, { visible: true });
+  const frame = await page.evaluate(async () => {
+    const gl = document.querySelector('#preview').getContext('webgl2');
+    if (!gl || gl.getParameter(gl.READ_FRAMEBUFFER_BINDING) !== null) throw new Error('Preview drawing buffer unavailable');
+    const rgba = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+    gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+    if (gl.getError() !== gl.NO_ERROR) throw new Error('Preview pixel read failed');
+    const app = window.p03;
+    const map = document.querySelector('#street-map').outerHTML;
+    const cover = document.querySelector('#cover');
+    const overlay = { hidden: cover.hidden, text: cover.textContent };
+    const anchors = { mounted: app.anchors(), map: app.mapAnchors() };
+    const digest = await crypto.subtle.digest('SHA-256', rgba);
+    return { dimensions: [gl.drawingBufferWidth, gl.drawingBufferHeight],
+      pixelsSha256: [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join(''), map, anchors, overlay };
+  });
+  check(frame.dimensions[0] === width && frame.dimensions[1] === height, test, 'Unexpected late-art drawing buffer dimensions');
+  const sorted = rows => [...rows].sort((a, b) => a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+  const row = evidence.states[test];
+  return { pixelsSha256: frame.pixelsSha256, mapSha256: sha256(frame.map),
+    overlayHidden: frame.overlay.hidden, overlaySha256: sha256(frame.overlay.text),
+    mountedAnchorsSha256: sha256(JSON.stringify(sorted(frame.anchors.mounted))),
+    mapAnchorsSha256: sha256(JSON.stringify(sorted(frame.anchors.map))),
+    selected: row.selected, planKeySetSha256: row.parcels?.sha256, requestedArtSetSha256: row.art?.sha256 };
+}
+
+async function lateArtControl(page, outcome) {
+  const keyBeforeRestriction = key(7);
+  const id = `late-art-${outcome}`;
+  const report = evidence.lateArt ??= {
+    scope: 'Supplemental synthetic controls, not real authorisation; the rejection is injected after a real successful decode, not a natural network fault',
+    cases: {},
+  };
+  const trial = report.cases[id] = { id, outcome, key: keyBeforeRestriction };
+  await invoke(page, 'load', 'blocks', { hold: true });
+  await invoke(page, 'select', keyBeforeRestriction);
+  const held = await state(page, `${id}-blocks-held`, 'blocks', 'directory', { selected: keyBeforeRestriction });
+  try {
+    await installDecodeGate(page);
+    await page.waitForFunction(({ id, epoch }) => {
+      const snapshot = window.p03.snapshot();
+      const status = window.__p03AuditDecode.status();
+      return snapshot.epoch === epoch && snapshot.phase === 'directory' && snapshot.selected === id &&
+        snapshot.requestedArt.includes(id) && status.decoded > 0 && !status.releaseFinished;
+    }, { id: keyBeforeRestriction, epoch: held.epoch }, { timeout });
+    trial.inFlight = await page.evaluate(id => {
+      const { epoch, requestedArt } = window.p03.snapshot();
+      return { ...window.__p03AuditDecode.status(), epoch, requestedKey: requestedArt.includes(id) };
+    }, keyBeforeRestriction);
+    need(trial.inFlight.requestedKey && trial.inFlight.decoded > 0 && !trial.inFlight.unblocked &&
+      !trial.inFlight.releaseFinished && !trial.inFlight.failed, `${id}-in-flight`,
+      'Old frontage must have a real successful decode still held and a ledger request for the selected full key', trial.inFlight);
+
+    // Future calls use native decode. Only the old promises remain gated while the new view becomes ready.
+    await page.evaluate(() => window.__p03AuditDecode.restore());
+    await invoke(page, 'load', 'restricted');
+    const before = await state(page, `${id}-restricted-before`, 'restricted', 'ready', { station: 'arrival' });
+    trial.heldAcrossSwitch = await page.evaluate(() => window.__p03AuditDecode.status());
+    need(before.epoch > held.epoch && before.requestedArt?.length > 0 && trial.heldAcrossSwitch.restored &&
+      !trial.heldAcrossSwitch.unblocked && !trial.heldAcrossSwitch.releaseFinished &&
+      trial.heldAcrossSwitch.calls === trial.inFlight.calls, `${id}-switch`,
+      'Restricted view must load its own art with native decode while old art is still held', trial.heldAcrossSwitch);
+    trial.before = await restrictedViewFingerprint(page, `${id}-restricted-before`, before);
+    trial.before.discardedPaints = before.discardedPaints;
+    trial.before.discardedPlans = before.discarded;
+    check(trial.before.overlayHidden, `${id}-overlay`, 'Restricted preview was already obscured before release');
+
+    const observed = trial.observed = await releaseObserved(page, before, { decodeOutcome: outcome });
+    check(observed.samples >= 2 && !observed.invalidSamples && !observed.badStateSamples && !observed.outside.length &&
+      !observed.breachedDescriptors.length && !observed.overlayChanges, `${id}-release`,
+      'Old art changed the current identity, descriptor, view state, or overlay', observed);
+    check(observed.originalReleaseResolved && observed.joinedReleaseResolved && !observed.uncaughtErrors &&
+      !observed.unhandledRejections, `${id}-exception`, 'Old artwork exception escaped the stale draw', {
+        originalReleaseResolved: observed.originalReleaseResolved, joinedReleaseResolved: observed.joinedReleaseResolved,
+        uncaughtErrors: observed.uncaughtErrors, unhandledRejections: observed.unhandledRejections,
+      });
+    trial.completed = await page.evaluate(() => window.__p03AuditDecode.status());
+    check(trial.completed.releaseFinished && !trial.completed.failed && trial.completed.injected === (outcome === 'rejected' ? 1 : 0),
+      `${id}-injection`, 'The expected native/injected decode outcome was not exercised', trial.completed);
+    const after = await state(page, `${id}-restricted-after`, 'restricted', 'ready', { selected: before.selected, station: before.station });
+    trial.after = await restrictedViewFingerprint(page, `${id}-restricted-after`, after);
+    trial.after.discardedPaints = after.discardedPaints;
+    trial.after.discardedPlans = after.discarded;
+    const paintDelta = after.discardedPaints - before.discardedPaints;
+    check(after.epoch === before.epoch && after.discarded === before.discarded && Number.isSafeInteger(before.discardedPaints) &&
+      Number.isSafeInteger(after.discardedPaints) && (outcome === 'success' ? paintDelta > 0 : paintDelta >= 0), `${id}-discard`,
+      'Expected a separate cancelled paint counter and no additional stale plan discard', {
+        beforePaints: before.discardedPaints, afterPaints: after.discardedPaints, beforePlans: before.discarded, afterPlans: after.discarded,
+      });
+    const changed = Object.keys(trial.before).filter(key => !key.startsWith('discarded') && trial.before[key] !== trial.after[key]);
+    check(!changed.length, `${id}-fingerprint`, 'Old art changed the restricted scene, map, overlay, selection, or permitted identities', { changed });
+  } finally {
+    trial.cleanup = await page.evaluate(() => {
+      const control = window.__p03AuditDecode;
+      if (!control) return { installed: false };
+      // Restore and open even after a failed check, HTML decode failure, or release timeout.
+      try {
+        control.unblock();
+        return { installed: true, ...control.status() };
+      } finally { delete window.__p03AuditDecode; }
+    });
+    check(!trial.cleanup.installed || (trial.cleanup.restored && trial.cleanup.unblocked), `${id}-cleanup`,
+      'Native image decode was not restored');
+  }
 }
 
 async function counters(page, test) {
@@ -348,8 +702,11 @@ async function run() {
   evidence.source = { head, dirty };
   const nodeBytes = await readFile(join(out, 'node.json'));
   evidence.nodeEvidenceSha256 = sha256(nodeBytes);
-  nodeDigests = JSON.parse(nodeBytes).planDigests;
-  need(fixtures.every(name => isDigest(nodeDigests?.[name])), 'inputs', 'Node evidence must contain a SHA-256 for every fixture');
+  const node = JSON.parse(nodeBytes);
+  nodeDigests = node.planDigests;
+  nodeBuildingDigests = Object.fromEntries(fixtures.map(name => [name, node.cases?.[name]?.buildingHash]));
+  need(fixtures.every(name => isDigest(nodeDigests?.[name]) && isDigest(nodeBuildingDigests[name])),
+    'inputs', 'Node evidence must contain plan and building SHA-256 digests for every fixture');
   // staticWorkshop currently requires an index.html; the build provides an identical alias.
   server = await staticWorkshop(join(root, 'dist/street-workshop'));
   need(server.files.has(entry) && server.files.get(entry).sha256 === server.files.get(server.entry)?.sha256,
@@ -369,10 +726,12 @@ async function run() {
     check(/WebGL 2/i.test(version) && /SwiftShader/i.test(renderer), 'initial', 'Expected software SwiftShader WebGL 2');
     await contexts(page, 'initial', 1);
     await inspectAnchors(page, 'short-arrival', current, { visible: true });
-    defaultImage = await jpeg(page, montage, 'short-arrival');
+    defaultImage = await jpeg(page, montage, 'short-arrival', true, current);
     await svg(page, 'short');
+    await extentMaps(page, 'short', current.plan);
     await storage(page, 'initial');
   });
+  await section('initial-descriptors', () => descriptorDigest(page, 'short', 'short'));
 
   await section('held-directory', async () => {
     await invoke(page, 'load', 'short', { hold: true });
@@ -386,7 +745,7 @@ async function run() {
     await page.waitForFunction(() => window.p03.snapshot().station === 'frontage', undefined, { timeout });
     const frontage = await state(page, 'short-click-frontage', 'short', 'ready', { selected, station: 'frontage' });
     await inspectAnchors(page, 'short-frontage', frontage, { visible: true, selected });
-    await jpeg(page, montage, 'short-frontage');
+    await jpeg(page, montage, 'short-frontage', true, frontage);
   });
 
   await section('empty-and-single', async () => {
@@ -398,6 +757,7 @@ async function run() {
         await invoke(page, 'station', station);
         await state(page, `${name}-${station}`, name, 'ready', { selected: expected[name][0] ?? null });
       }
+      await descriptorDigest(page, name, name);
     }
   });
 
@@ -408,6 +768,7 @@ async function run() {
     const current = await state(page, 'blocks', 'blocks');
     check(current.slices >= Math.ceil(expected.blocks.length / 8), 'blocks', 'Large fixture did not yield at block scale');
     await svg(page, 'blocks');
+    await extentMaps(page, 'blocks', current.plan);
     for (let i = 0; i < 2; i++) {
       const cycle = { number: i + 1, stations: {} };
       evidence.smoke.cycles.push(cycle);
@@ -418,10 +779,10 @@ async function run() {
         const elapsedMs = Math.round(performance.now() - at);
         const counts = await counters(page, test);
         cycle.stations[station] = { elapsedMs, counts };
+        const live = await state(page, test, 'blocks', 'ready', { station });
         if (i === 0) {
-          const live = await state(page, test, 'blocks', 'ready', { station });
           await inspectAnchors(page, test, live, { visible: true, far: station === 'far' });
-          if (station !== 'arrival') await jpeg(page, montage, `blocks-${station}`);
+          if (station !== 'arrival') await jpeg(page, montage, `blocks-${station}`, true, live);
         } else {
           const first = evidence.smoke.cycles[0].stations;
           for (const resource of ['geometries', 'textures', 'programs']) {
@@ -447,6 +808,7 @@ async function run() {
       await inspectAnchors(page, test, frontage, { visible: true, selected: parcel.key });
     }
   });
+  await section('blocks-descriptors', () => descriptorDigest(page, 'blocks', 'blocks'));
 
   await section('restricted-stale-job', async () => {
     const staleId = key(7);
@@ -462,12 +824,13 @@ async function run() {
     const restricted = await state(page, 'restricted-before-release', 'restricted');
     await inspectAnchors(page, 'restricted-before-release', restricted, { visible: true });
     check(restricted.requestedArt?.length > 0, 'restricted-before-release', 'No restricted poster loads were exercised');
+    await noDescriptors(page, 'restricted-before-release', [...denied, ...unavailableKeys]);
     const image = await jpeg(page, montage, 'restricted-before-release', false);
     const map = await svg(page, 'restricted');
     check(restricted.epoch > stale.epoch && stale.epoch > before.epoch, 'restricted-before-release', 'Switch must advance the epoch');
     const observed = evidence.restrictedRelease = await releaseObserved(page, restricted);
-    check(observed.samples >= 2 && !observed.invalidSamples && !observed.badStateSamples && !observed.outside.length,
-      'restricted-release', 'Stale identity or view state appeared during release', observed);
+    check(observed.samples >= 2 && !observed.invalidSamples && !observed.badStateSamples && !observed.outside.length
+      && !observed.breachedDescriptors.length, 'restricted-release', 'Stale identity, descriptor, or view state appeared during release', observed);
     const after = await state(page, 'restricted-after-release', 'restricted', 'ready', {
       selected: restricted.selected, station: restricted.station,
     });
@@ -484,6 +847,9 @@ async function run() {
     await contexts(page, 'before-reload', 1);
     await storage(page, 'before-reload');
   });
+  await section('restricted-descriptors', () => descriptorDigest(page, 'restricted', 'restricted'));
+  await section('late-art-success', () => lateArtControl(page, 'success'));
+  await section('late-art-rejected', () => lateArtControl(page, 'rejected'));
 
   await section('reload', async () => {
     await page.reload({ waitUntil: 'load', timeout });
@@ -494,6 +860,7 @@ async function run() {
     check(image.pixelSha256 === defaultImage?.pixelSha256, 'reload-short', 'Reload did not restore the default drawing buffer');
     await storage(page, 'after-reload');
   });
+  await section('reload-descriptors', () => descriptorDigest(page, 'reload-short', 'short'));
 
   await section('no-webgl', async () => {
     await page.addInitScript(() => {
@@ -520,7 +887,16 @@ async function run() {
     check(required.every(name => !!evidence.images[name]), 'visual-evidence', 'Missing required camera captures');
     check(new Set(required.map(name => evidence.images[name]?.pixelSha256).filter(Boolean)).size >= 3,
       'visual-evidence', 'Expected at least three distinct drawing buffers');
-    check(['short', 'blocks', 'restricted'].every(name => !!evidence.maps[name]), 'visual-evidence', 'Missing SVG map exports');
+    check(['short', 'blocks', 'restricted', 'short-whole', 'blocks-whole'].every(name => !!evidence.maps[name]),
+      'visual-evidence', 'Missing SVG map exports');
+    for (const name of [...required, 'short-frontage']) {
+      const [fixture, station] = name.split('-');
+      const frame = evidence.images[name]?.view;
+      check(!!frame?.pose && frame.fixture === fixture && frame.station === station &&
+        frame.map === `${name}.svg` && !!evidence.maps[name], name, 'Missing pose or paired JPEG/SVG at the fixed station');
+    }
+    check([...fixtures, 'reload-short'].every(name => !!evidence.descriptors[name]), 'visual-evidence',
+      'Missing cumulative browser building digests');
   });
 
   await section('network-and-storage', async () => {
@@ -561,7 +937,9 @@ finally {
     try { await resource?.close(); }
     catch (error) { exception(error, 'cleanup'); }
   }
-  evidence.smoke.elapsedMs = Math.round(performance.now() - started);
+  evidence.runElapsedMs = Math.round(performance.now() - started);
+  evidence.smoke.elapsedMs = (evidence.smoke.blocksLoadMs ?? 0) + evidence.smoke.cycles
+    .reduce((total, cycle) => total + Object.values(cycle.stations).reduce((sum, row) => sum + row.elapsedMs, 0), 0);
   evidence.pass = inputsPresent && evidence.failures.length === 0;
   evidence.status = evidence.pass ? 'PASS' : inputsPresent ? 'FAIL' : 'BLOCKED';
   await writeFile(browserFile, JSON.stringify(evidence, null, 2) + '\n');

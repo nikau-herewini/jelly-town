@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Lantern Lane | P03 field notebook</title>
+<style>
+:root{color-scheme:light;--ink:#203831;--quiet:#475e54;--sheet:#f8f4e8;--card:#fffdf6;--rule:#cbc9b6;--wash:#e7eadb;--copper:#8e3926;--blue:#244e72;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{font:16px/1.55 system-ui,sans-serif;background:var(--sheet);color:var(--ink)}body{margin:0}[hidden]{display:none!important}a{color:inherit}button,select{font:inherit;color:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}.wrap{width:min(100% - 2rem,72rem);margin-inline:auto}.eyebrow{font:700 .72rem/1.35 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--quiet)}.mast{background:#20352d;color:#fff9e9;border-bottom:4px solid #c8935c}.mast .wrap{display:flex;justify-content:space-between;gap:.85rem;align-items:center;padding-block:.86rem}.mast .eyebrow{color:#e6dac0;text-align:right}.tag{display:inline-block;border:1px solid #ad745a;color:var(--copper);background:#f5e9d9;padding:.34rem .52rem}.hero{padding:clamp(1.7rem,4vw,3.8rem) 0 1.25rem}.hero h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.05;margin:.38em 0;color:#20352d}.hero h1{font-size:clamp(2.75rem,8vw,6.2rem);letter-spacing:-.066em;margin:.11em 0 .14em}.dot{color:var(--copper)}.dek{font-size:clamp(1rem,2vw,1.23rem);max-width:49ch;margin:0;color:var(--quiet)}.small{font-size:.86rem;color:var(--quiet)}.counts{display:flex;gap:1rem 2.5rem;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:1.3rem;padding-top:.8rem}.counts div{display:grid;gap:.12rem}.counts strong{font:400 clamp(1.5rem,4vw,2.1rem)/1 Georgia,serif}.counts span{font-size:.78rem;color:var(--quiet)}.jump{display:flex;gap:.25rem .9rem;flex-wrap:wrap;align-items:center;padding:.45rem 0;border-block:1px solid var(--rule);margin:0 0 2.2rem}.jump a{padding:.38rem 0;font-size:.86rem;text-decoration:none}.jump a:hover,.jump a:focus-visible{text-decoration:underline}.jump b{font:700 .72rem var(--mono);color:var(--copper)}main section{margin-bottom:2.2rem}h2{font-size:clamp(2rem,5vw,3rem)}.section-lede{max-width:66ch;color:var(--quiet);margin-top:.5rem}.review{padding:1.1rem 1.25rem;background:#e7ebdc;border-left:4px solid #7f977a}.review h2{font-size:1.74rem;margin-top:.17rem}.review ol{padding-left:1.25rem;margin-bottom:.45rem}.review li+li{margin-top:.3rem}.review .small{margin:.5rem 0 0}.plate{border:1px solid var(--rule);border-top:3px solid #8c6b53;padding:clamp(.75rem,2.5vw,1.15rem);margin:0 0 1.25rem;background:var(--card);scroll-margin-top:.75rem}.plate-head{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:center;justify-content:space-between}.plate h3{font-size:clamp(1.65rem,4vw,2.45rem);margin:.08em 0}.film{font-size:.89rem;font-weight:670;margin:.38rem 0 .8rem;color:var(--quiet)}.plate-grid{display:grid;gap:.9rem}.plate figure{margin:0;min-width:0}.plate img,.whole img{display:block;width:100%;height:auto;background:var(--wash);color:var(--quiet);font-size:.83rem}.plate img.photo{background:#dce4d8}.plate figcaption{padding:.44rem 0;color:var(--quiet);font-size:.8rem}.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.4rem,1fr));gap:.46rem .9rem;margin:.35rem 0 0;padding:.54rem 0 0;border-top:1px solid var(--rule)}.facts dt{font-size:.71rem;color:var(--quiet)}.facts dd{font:600 .76rem/1.45 var(--mono);margin:0;overflow-wrap:anywhere}.locate,.map-controls button,.pan button{min-height:44px;border:1px solid #a7aa96;background:var(--card);padding:.3rem .68rem;color:var(--ink);font-size:.87rem}.locate:hover,.map-controls button:hover,.pan button:hover{background:var(--wash)}#map-title{scroll-margin-top:1rem}.map-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.25rem,1fr));gap:.65rem;padding:.8rem;background:var(--card);border:1px solid var(--rule);border-bottom:none}.map-tools div{display:grid;gap:.2rem;min-width:0}.map-tools label{font-size:.8rem;font-weight:700}.map-tools select{min-height:44px;padding:.32rem .45rem;width:100%;border:1px solid #a7aa96;background:var(--sheet);font-size:.86rem}.map-frame{background:#e5ebda;border:1px solid var(--rule);position:relative}.map-frame svg{width:100%;height:clamp(220px,37vw,355px);display:block}.north{position:absolute;top:.4rem;right:.46rem;background:#fbf8ed;padding:.14rem .26rem;font:700 .78rem var(--mono);pointer-events:none}.map-controls{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:.55rem;padding:.6rem .55rem;background:#eeeedf;border:1px solid var(--rule);border-top:none}.map-controls div{display:flex;gap:.24rem;flex-wrap:wrap}.map-controls .pan button{font-size:1.12rem;min-width:44px}.map-detail{color:var(--quiet);font-size:.84rem;min-height:2.4em;margin:.55rem 0}.map-legend{display:flex;gap:.4rem .82rem;flex-wrap:wrap;color:var(--quiet);font-size:.8rem;margin:.65rem 0;line-height:1.4;padding:0;list-style:none}.map-legend li{display:flex;align-items:center;gap:.26rem}.mark{width:.9em;height:.9em;display:inline-block;flex:none}.mark.plot{background:#bba276;border:1px solid #4a625a}.mark.road{background:#a4aba1}.mark.walk{background:#faf5e5;border:1px solid #b8b29a}.mark.cross{background:#efd69a;border:1px solid #90805c}.mark.grid{border-top:1px dashed #5a6864;height:0}.mark.door{background:#314b42;border-radius:50%;width:.68em;height:.68em}.mark.stop{border:1.5px solid #8e3926;background:transparent}.mark.route{border-top:2px solid #9e503c;height:0}.mark.camera{width:auto;height:auto;color:#2b4c67;font-weight:700}.mark.arrival{background:#ebc174;border:1px solid #2e4b41;border-radius:50%}details{border-top:1px solid var(--rule);padding:.54rem 0;color:var(--quiet)}summary{min-height:40px;align-content:center;cursor:pointer;font-weight:680;color:var(--ink)}details code{overflow-wrap:anywhere;font:.82rem var(--mono)}.whole{display:grid;gap:.55rem}.whole figure{margin:0}.whole figcaption{font-size:.8rem}.moves{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.9rem}.moves th,.moves td{border:1px solid var(--rule);text-align:left;padding:.58rem .6rem}.moves thead{background:#e2e8d6}.moves tbody tr:nth-child(odd){background:var(--card)}.moves th[scope=row]{font-weight:600}.moves small{display:block;color:var(--quiet)}.fault{background:#f4e6d9;color:#713623;border:1px solid #b48571;padding:.45rem .6rem;font-size:.88rem}.footer{border-top:1px solid var(--rule);color:var(--quiet);font-size:.8rem;display:flex;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:1rem 0 1.5rem}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:.5rem;background:var(--card);padding:.5rem;z-index:3}
+@media(min-width:55rem){.plate-grid{grid-template-columns:1.65fr 1fr}.review{padding:1.35rem 1.55rem}.whole{grid-template-columns:1fr 1fr}}
+@media(max-width:42rem){.moves,.moves tbody{display:block}.moves thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.moves tr{display:grid;grid-template-columns:1fr 1fr;margin:.45rem 0;border:1px solid var(--rule)}.moves th[scope=row]{grid-column:1/-1;background:#e2e8d6}.moves th,.moves td{border:0;padding:.45rem}.moves td{border-top:1px solid var(--rule)}.moves td:nth-child(odd){border-left:1px solid var(--rule)}.moves td::before{content:attr(data-label);display:block;font-size:.71rem;font-weight:650;color:var(--quiet)}.map-controls{justify-content:flex-start}.facts{grid-template-columns:repeat(auto-fit,minmax(7.55rem,1fr))}}
+.observation{background:#f5e9d9;border-left:4px solid #ad745a;padding:.75rem 1rem;margin-top:.9rem}.observation p{margin:.32rem 0 0}.whole-clip{overflow-x:auto;max-width:100%;border:1px solid var(--rule);background:#e4e8d6}.whole-clip:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.whole figure{min-width:0}.whole-clip img{width:auto;max-width:none;max-height:12rem;height:100%;min-height:6rem}.whole figcaption{margin-top:.25rem}
+@media(max-width:30rem){.map-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.map-tools>div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to notebook</a>
+<header class="mast"><div class="wrap"><strong>Jelly Workshop</strong><span class="eyebrow">FIELD SERIES / 03</span></div></header>
+<main id="main" class="wrap">
+<header class="hero"><span class="eyebrow tag">Archived survey · synthetic catalogue</span><h1>Lantern Lane<span class="dot">.</span></h1>
+<p class="dek">An eye-level field notebook of a planned cinema street. Five captured views, their plans, and the measured effects of catalogue edits.</p>
+<div class="counts" aria-label="Fixture sizes"><!-- SURVEY:counts --></div></header>
+<nav class="jump" aria-label="Notebook sections"><!-- SURVEY:nav --><a href="#map-title">Full plan</a><a href="#moves">Edit controls</a></nav>
+<section class="review" aria-labelledby="review-title"><span class="eyebrow">For the human reviewer</span><h2 id="review-title">Two questions</h2><ol>
+<li>Do neighbouring cinemas feel like one cohesive street while still reading as distinct places?</li>
+<li>At eye level, can you tell where the pavements join, where to cross, and which entrance belongs to the selected film?</li>
+</ol><p class="small">Human review is still open. This notebook does not collect responses.</p></section>
+<section aria-labelledby="views-title"><span class="eyebrow">01 / Fixed viewpoints</span><h2 id="views-title">Camera plates</h2>
+<p class="section-lede">These are captured JPEGs and SVG plans, not live 3D. The photographs record fixed poses, not walking or playback. <!-- SURVEY:profile -->.</p>
+<!-- SURVEY:plates --></section>
+<section aria-labelledby="map-title"><span class="eyebrow">02 / Verified geometry</span><h2 id="map-title" tabindex="-1">Explore the full plan</h2>
+<p class="section-lede">These north-up plans are distilled from the archived geometry. Pan, zoom, or jump to a block or neighbourhood. Changing the map does not change any photograph.</p>
+<p id="map-fallback" class="small">If the interactive map is unavailable, use the archived whole-street plans below.</p>
+<div id="explorer" hidden>
+<div class="map-tools">
+<div><label for="map-fixture">Catalogue</label><select id="map-fixture"></select></div>
+<div><label for="map-group">Neighbourhood</label><select id="map-group"></select></div>
+<div><label for="map-block">Block</label><select id="map-block"></select></div>
+</div>
+<div class="map-frame"><svg id="atlas-map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="North-up archived plan with road, crossings, film plots and camera stations"></svg><span class="north" aria-hidden="true">↑ N</span></div>
+<div class="map-controls" role="group" aria-label="Map view controls"><div><button type="button" data-map="zoom-in" aria-label="Zoom in">Zoom +</button><button type="button" data-map="zoom-out" aria-label="Zoom out">Zoom −</button><button type="button" data-map="all">Full extent</button></div>
+<div class="pan"><button type="button" data-map="west" aria-label="Pan west">←</button><button type="button" data-map="north" aria-label="Pan north">↑</button><button type="button" data-map="south" aria-label="Pan south">↓</button><button type="button" data-map="east" aria-label="Pan east">→</button></div></div>
+<p id="map-detail" class="map-detail" role="status"></p>
+</div>
+<ul class="map-legend" aria-label="Map legend"><li><i class="mark plot" aria-hidden="true"></i>Plot / neighbourhood colour</li><li><i class="mark road" aria-hidden="true"></i>Road</li><li><i class="mark walk" aria-hidden="true"></i>Pavement</li><li><i class="mark cross" aria-hidden="true"></i>Crossing</li><li><i class="mark grid" aria-hidden="true"></i>Region seam (<!-- SURVEY:region-size -->)</li><li><i class="mark arrival" aria-hidden="true"></i>Arrival</li><li><i class="mark door" aria-hidden="true"></i>Door threshold</li><li><i class="mark stop" aria-hidden="true"></i>Exterior stop</li><li><i class="mark route" aria-hidden="true"></i>Example route</li><li><i class="mark camera" aria-hidden="true">◯→</i>Camera / direction</li></ul>
+<ul class="map-legend" aria-label="Neighbourhood colours"><!-- SURVEY:districts --></ul>
+<p class="small">A threshold is the physical door line. The exterior stop is the clear standing point outside it; the route ends there. Zoom in to separate the stop square from the door dot. The recorded Workshop map shows the directory selection's route; the interactive plan can instead highlight the photographed subject. Routes illustrate graph connectivity, not actual movement or shortest paths.</p>
+<details><summary>Archived whole-street SVG plans</summary><p class="small">Scroll across each recorded plan. Keyboard users can focus a plan and use the arrow keys.</p><div class="whole"><!-- SURVEY:whole --></div></details></section>
+<section id="moves" aria-labelledby="move-title"><span class="eyebrow">03 / Comparative measurements</span><h2 id="move-title">What moved on a catalogue edit?</h2>
+<p class="section-lede">The denominator is the films shared by both plans. New and removed films do not count as moved. Displacement is horizontal. These results describe the six fixed controls, not a guarantee for future catalogues.</p>
+<table class="moves"><thead><tr><th scope="col">Edit control</th><th scope="col">Moved / shared</th><th scope="col">Inside / outside affected groups</th><th scope="col">Maximum displacement</th><th scope="col">Mean, moved / shared</th></tr></thead><tbody><!-- SURVEY:rows --></tbody></table>
+<aside class="observation" aria-label="Largest observed relocation"><strong>Large moves when the authorised catalogue changes</strong><p><!-- SURVEY:restricted --></p></aside>
+</section>
+<section aria-labelledby="record-title"><span class="eyebrow">04 / Reproducibility</span><h2 id="record-title">Evidence record</h2><p class="section-lede">The exporter accepts matching clean, passing Node and browser reports. It verifies the captured JPEG and SVG bytes and the semantic hashes of the plans before copying any asset. The headless SwiftShader capture is a software rendering smoke check, not a hardware, gameplay, or walking result.</p>
+<details><summary>Capture revision and SHA-256 hashes</summary><p>After the final P03 measurement, run <code>node tools/p03/export-survey.ts</code> from the checkout. Keep the generated <code>assets/</code> folder beside <code>index.html</code>.</p><ul><!-- SURVEY:details --></ul></details></section>
+</main>
+<footer class="wrap footer"><span>P03 / Street laboratory</span><span>Original synthetic fixtures · No live data</span></footer>
+<script type="application/json" id="survey-data"><!-- SURVEY:data --></script>
+<script>
+function showMapFallback() {
+  document.getElementById('explorer').hidden = true;
+  for (const button of document.querySelectorAll('[data-locate]')) button.hidden = true;
+  const fallback = document.getElementById('map-fallback');
+  fallback.hidden = false;
+  fallback.className = 'fault';
+  fallback.textContent = 'The interactive map could not open. The archived camera plates and whole-street plans are still available.';
+}
+window.onerror = showMapFallback;
+</script>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  for (const img of document.images) {
+    function missing() {
+      const figure = img.closest('figure');
+      if (figure && !figure.querySelector('.fault')) {
+        const note = document.createElement('p'); note.className = 'fault';
+        note.textContent = 'This archived image is unavailable. Keep the assets folder beside the notebook.';
+        figure.append(note);
+      }
+    }
+    img.addEventListener('error', missing);
+    if (img.complete && !img.naturalWidth) missing();
+  }
+  const panel = byId('explorer'), fallback = byId('map-fallback');
+  try {
+    const data = JSON.parse(byId('survey-data').textContent);
+    const map = byId('atlas-map'), fixture = byId('map-fixture'), group = byId('map-group'), block = byId('map-block');
+    const detail = byId('map-detail'), namespace = 'http://www.w3.org/2000/svg';
+    const ns = (tag, attrs = {}) => {
+      const elem = document.createElementNS(namespace, tag);
+      for (const [key, value] of Object.entries(attrs)) elem.setAttribute(key, value);
+      return elem;
+    };
+    const makeOption = (label, value) => new Option(label, value);
+    const ink = { road:'#a4aba1', pavement:'#faf5e5', crossing:'#efd69a', apron:'#d3d2bf' };
+    let plan, shot, viewport, layer, overlay, stopLayer;
+    const path = (parent, d, attrs = {}) => parent.append(ns('path', { ...attrs, d }));
+    const line = (parent, pairs, attrs) => path(parent, pairs.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(''), attrs);
+    function cover() { const [x,z,right,bottom] = plan.bounds; return [x,z,right-x,bottom-z]; }
+    function setZoom(cx, cz, width) {
+      const [x,z,w,h] = cover();
+      const v = Math.min(w, Math.max(2400, width)), tall = Math.min(h, v * .68);
+      const left = Math.max(x, Math.min(cx - v / 2, x + w - v));
+      const top = Math.max(z, Math.min(cz - tall / 2, z + h - tall));
+      viewport = [left, top, v, tall];
+    }
+    function options() {
+      group.replaceChildren(makeOption('Choose area', ''), ...Object.keys(plan.byGroup).map(n => makeOption(n, n)));
+      block.replaceChildren(makeOption('Choose a block', ''), ...plan.centres.map(([n]) => makeOption('Block ' + n, n)));
+    }
+    function base() {
+      map.replaceChildren();
+      const [x,z,w,h] = cover(), unit = data.region;
+      const defs = ns('defs');
+      const grid = ns('pattern',{id:'region-grid', width:unit,height:unit,patternUnits:'userSpaceOnUse'});
+      path(grid, `M0 ${unit}V0H${unit}`, {fill:'none',stroke:'#5a6864','stroke-width':23,'stroke-dasharray':'100 75'});
+      defs.append(grid); map.append(defs);
+      layer = ns('g'); overlay = ns('g');
+      map.append(layer, overlay);
+      layer.append(ns('rect',{x,y:z,width:w,height:h,fill:'#e4e8d6'}));
+      for (const [kind, color] of Object.entries(ink)) path(layer, plan.bySurface[kind], {fill:color});
+      for (const [name,d] of Object.entries(plan.byGroup)) path(layer,d,{fill:data.groups[name] || data.groups.Mixed,stroke:'#4a625a','stroke-width':23});
+      layer.append(ns('rect',{x,y:z,width:w,height:h,fill:'url(#region-grid)'}));
+      path(layer,plan.doors,{fill:'none',stroke:'#314b42','stroke-width':78,'stroke-linecap':'round'});
+      stopLayer = ns('g');
+      path(stopLayer,plan.stops,{fill:'none',stroke:'#8e3926','stroke-width':19}); layer.append(stopLayer);
+      if (plan.arrival) {
+        layer.append(ns('circle',{cx:plan.arrival[0],cy:plan.arrival[1],r:112,fill:'#ebc174',stroke:'#21392f','stroke-width':32}));
+      }
+    }
+    function overpaint() {
+      overlay.replaceChildren();
+      const [,,width] = viewport;
+      const scale = Math.max(200, Math.min(5000, width * .05));
+      stopLayer.style.display = width <= 16000 ? '' : 'none';
+      if (shot) {
+        line(overlay,shot.route,{fill:'none',stroke:'#9e503c','stroke-width':2,'stroke-linejoin':'round','vector-effect':'non-scaling-stroke'});
+        const [dx,dz] = shot.door, [sx,sz] = shot.stop;
+        if (width <= 16000) {
+          overlay.append(ns('circle',{cx:dx,cy:dz,r:76,fill:'#2e4b41',stroke:'#fffaf1','stroke-width':30}));
+          overlay.append(ns('rect',{x:sx-57,y:sz-57,width:114,height:114,rx:8,fill:'#fffaf1',stroke:'#8e3926','stroke-width':30}));
+        }
+      }
+      for (const s of data.stations.filter(s => s.fixture === fixture.value)) {
+        const [x,z] = s.eye, [ux,uz] = s.unit, tip = [x + ux*scale,z + uz*scale];
+        const wing = scale*.35, active = s.id === shot?.id;
+        const attr = {fill:'none',stroke:'#2b4c67','stroke-opacity':active?1:.72,'stroke-width':active?2.5:1.3,'stroke-linecap':'round','vector-effect':'non-scaling-stroke'};
+        line(overlay,[[x,z],tip],attr);
+        line(overlay,[[tip[0] - ux*wing + uz*wing*.6,tip[1] - uz*wing - ux*wing*.6],tip,[tip[0] - ux*wing - uz*wing*.6,tip[1] - uz*wing + ux*wing*.6]],attr);
+        const pin = ns('circle',{cx:x,cy:z,r:Math.max(85,scale*.17),...attr,fill:'#faf5e5'});
+        const title = ns('title'); title.textContent = s.label + ' · ' + s.title; pin.append(title); overlay.append(pin);
+      }
+    }
+    function show() {
+      map.setAttribute('viewBox', viewport.join(' ')); overpaint();
+      const span = Math.round(viewport[2] / 100);
+      detail.textContent = `${data.fixtures[fixture.value]} · ${plan.plots} plots in ${plan.centres.length} blocks · ${span} m across${shot ? ` · ${shot.label}, ${shot.compass} · route to ${shot.title}'s exterior stop` : ''}.`;
+    }
+    function pick(next, station) {
+      fixture.value = next;
+      plan = data.atlas[next]; options(); base(); shot = station ?? null;
+      if (station) { setZoom(...station.eye, 11600); block.value = String(station.block); }
+      else { const [, x, z] = plan.centres[0]; setZoom(x, z, 11600); }
+      show();
+    }
+    fixture.replaceChildren(...Object.entries(data.fixtures).map(([key,label]) => makeOption(label,key)));
+    fixture.addEventListener('change', () => pick(fixture.value, null));
+    group.addEventListener('change', () => {
+      const v = plan.districts[group.value];
+      if (!v) return;
+      block.value = '';
+      setZoom(v[0], v[1], Math.max(9800, v[2] + 2400)); show();
+    });
+    block.addEventListener('change', () => {
+      const v = plan.centres.find(row => String(row[0]) === block.value);
+      if (!v) return;
+      group.value = '';
+      setZoom(v[1],v[2],9800); show();
+    });
+    for (const control of document.querySelectorAll('[data-map]')) control.addEventListener('click', () => {
+      const [x,z,w,h] = viewport, cx = x + w / 2, cz = z + h / 2;
+      switch (control.dataset.map) {
+        case 'all': viewport = cover(); break;
+        case 'zoom-in': setZoom(cx,cz,w/1.6); break;
+        case 'zoom-out': setZoom(cx,cz,w*1.6); break;
+        case 'west': setZoom(cx-w*.32,cz,w); break;
+        case 'east': setZoom(cx+w*.32,cz,w); break;
+        case 'north': setZoom(cx,cz-h*.32,w); break;
+        case 'south': setZoom(cx,cz+h*.32,w); break;
+      }
+      group.value = ''; block.value = ''; show();
+    });
+    for (const button of document.querySelectorAll('[data-locate]')) {
+      const station = data.stations.find(s => s.id === button.dataset.locate);
+      if (!station) continue;
+      button.addEventListener('click', () => { pick(station.fixture, station); byId('map-title').focus(); });
+      button.hidden = false;
+    }
+    pick('short', data.stations[0]);
+    panel.hidden = false; fallback.hidden = true;
+  } catch {
+    showMapFallback();
+  }
+})();
+</script>
+</body>
+</html>
