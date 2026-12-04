@@ -1,0 +1,318 @@
+{
+  "experiment": "P03",
+  "overall": "PARTIAL",
+  "reason": "Technical gates passed on the fixed synthetic cases. Human street-level review is still open.",
+  "protocolCommit": "aaf3abe56fec1f766323689f056a4a94ec889fca",
+  "measuredCommit": "18f2dae39211fab3b6b3196b245f02fbf278dfe2",
+  "scope": {
+    "source": "Original synthetic catalogue snapshots on p03-studio; P02 cinemas and original art",
+    "jellyfinUsed": false,
+    "productionPayloadChanged": false,
+    "appPlacementPersistence": false
+  },
+  "environment": {
+    "os": "Debian 12 amd64",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "three": "0.187.0",
+    "chromium": "156.0.8078.108",
+    "webgl": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "lockfileSha256": "4cba57464c7ddc02140896a91781c01a939abf91d63e1a13265a305068fd7e29"
+  },
+  "profile": {
+    "regionSize": 4096,
+    "radius": 30,
+    "height": 180,
+    "stopOffset": 65,
+    "maxGrade": 0.05,
+    "eye": 165,
+    "blockCapacity": 8
+  },
+  "rules": {
+    "streets": "lantern-lane-1",
+    "building": "picture-houses-1",
+    "palette": "print-ink-2",
+    "schema": "cinema-cm-1"
+  },
+  "cases": {
+    "empty": {
+      "ids": 0,
+      "parcels": 0,
+      "reached": 0,
+      "checkedTraversals": 0,
+      "regionProbes": 19,
+      "plan": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07",
+      "buildings": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "single": {
+      "ids": 1,
+      "parcels": 1,
+      "reached": 1,
+      "checkedTraversals": 14,
+      "regionProbes": 31,
+      "plan": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f",
+      "buildings": "a6d1b12e1fccad7ab0ab0fa575f7ce0b9b32d2958aa8ae625f64884c16e52d94"
+    },
+    "short": {
+      "ids": 12,
+      "parcels": 12,
+      "reached": 12,
+      "checkedTraversals": 76,
+      "regionProbes": 76,
+      "plan": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e",
+      "buildings": "a80ac3ed592ce1d3718f2d9c5fabceb893d54412ca7b1f51ff069c03879116d4"
+    },
+    "blocks": {
+      "ids": 250,
+      "parcels": 250,
+      "reached": 250,
+      "checkedTraversals": 1568,
+      "regionProbes": 988,
+      "plan": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d",
+      "buildings": "6cc605f2fbbd6927a9d16dc3c2020884ee47c14a1f0f1bdca0a40f10e9605f71"
+    },
+    "restricted": {
+      "ids": 215,
+      "parcels": 215,
+      "reached": 215,
+      "checkedTraversals": 1356,
+      "regionProbes": 853,
+      "plan": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9",
+      "buildings": "a2d3962da859196d6a66784066b01b1042fd6fffc9dc1bf52f2cec52afd964ad"
+    }
+  },
+  "gates": {
+    "P03_1": "PASS",
+    "P03_2": "PASS",
+    "P03_3": {
+      "edits": "PASS",
+      "directory": "PASS",
+      "humanCohesionAndOrientation": "NOT TESTED"
+    },
+    "M02": "PARTIAL",
+    "M05": "PARTIAL",
+    "M09": "PASS (tested synthetic inputs and fixed rules only)"
+  },
+  "mapAndRender": {
+    "samples": 169,
+    "maxWorldThresholdErrorCm": 0.5,
+    "maxMapErrorCm": 0,
+    "maxBlockZeroBased": 31,
+    "gateCm": 1
+  },
+  "edits": [
+    {
+      "name": "capacity-add",
+      "affected": [
+        "Crime"
+      ],
+      "before": "790828fed357da676a92f5fa9310c44464d8c63cab545c97a52dd909da11b079",
+      "after": "da53b507f0597201aa66a83272899e4fa00401ff8c2abf84506cfc0fc948e36d",
+      "reachableBefore": 9,
+      "reachableAfter": 10,
+      "shared": 9,
+      "moved": 0,
+      "movedInside": 0,
+      "movedOutside": 0,
+      "movedFraction": 0,
+      "maxHorizontalCm": 0,
+      "meanAmongMovedCm": 0,
+      "meanAmongSharedCm": 0
+    },
+    {
+      "name": "capacity-remove",
+      "affected": [
+        "Crime"
+      ],
+      "before": "da53b507f0597201aa66a83272899e4fa00401ff8c2abf84506cfc0fc948e36d",
+      "after": "790828fed357da676a92f5fa9310c44464d8c63cab545c97a52dd909da11b079",
+      "reachableBefore": 10,
+      "reachableAfter": 9,
+      "shared": 9,
+      "moved": 0,
+      "movedInside": 0,
+      "movedOutside": 0,
+      "movedFraction": 0,
+      "maxHorizontalCm": 0,
+      "meanAmongMovedCm": 0,
+      "meanAmongSharedCm": 0
+    },
+    {
+      "name": "full-block",
+      "affected": [
+        "Crime"
+      ],
+      "before": "35c28debe9199ea869d2e4e44509bb2a39c00a2d1bc7a164070ef1c894b0d7e6",
+      "after": "c4717d0ca027d088fd0c4f9e994752acd45d9d698a0687ec9301d23399e0e875",
+      "reachableBefore": 16,
+      "reachableAfter": 17,
+      "shared": 16,
+      "moved": 8,
+      "movedInside": 0,
+      "movedOutside": 8,
+      "movedFraction": 0.5,
+      "maxHorizontalCm": 3322,
+      "meanAmongMovedCm": 2271,
+      "meanAmongSharedCm": 1135
+    },
+    {
+      "name": "new-group",
+      "affected": [
+        "Action"
+      ],
+      "before": "35c28debe9199ea869d2e4e44509bb2a39c00a2d1bc7a164070ef1c894b0d7e6",
+      "after": "705a17062a3a275cb356f179d30f5db3c9595a1b992ed175ada68c9775a8fa01",
+      "reachableBefore": 16,
+      "reachableAfter": 17,
+      "shared": 16,
+      "moved": 0,
+      "movedInside": 0,
+      "movedOutside": 0,
+      "movedFraction": 0,
+      "maxHorizontalCm": 0,
+      "meanAmongMovedCm": 0,
+      "meanAmongSharedCm": 0
+    },
+    {
+      "name": "changed-genre",
+      "affected": [
+        "Crime",
+        "Romance"
+      ],
+      "before": "35c28debe9199ea869d2e4e44509bb2a39c00a2d1bc7a164070ef1c894b0d7e6",
+      "after": "b6dac8e6a07a0f27b81eb92c5b2d4f1559654eef6c6c6597d83addbb1cbb8313",
+      "reachableBefore": 16,
+      "reachableAfter": 16,
+      "shared": 16,
+      "moved": 10,
+      "movedInside": 10,
+      "movedOutside": 0,
+      "movedFraction": 0.625,
+      "maxHorizontalCm": 12921,
+      "meanAmongMovedCm": 3145,
+      "meanAmongSharedCm": 1966
+    },
+    {
+      "name": "display-status",
+      "affected": [],
+      "before": "35c28debe9199ea869d2e4e44509bb2a39c00a2d1bc7a164070ef1c894b0d7e6",
+      "after": "35c28debe9199ea869d2e4e44509bb2a39c00a2d1bc7a164070ef1c894b0d7e6",
+      "reachableBefore": 16,
+      "reachableAfter": 16,
+      "shared": 16,
+      "moved": 0,
+      "movedInside": 0,
+      "movedOutside": 0,
+      "movedFraction": 0,
+      "maxHorizontalCm": 0,
+      "meanAmongMovedCm": 0,
+      "meanAmongSharedCm": 0
+    }
+  ],
+  "supplementalRestriction": {
+    "shared": 215,
+    "moved": 209,
+    "movedFraction": 0.9720930232558139,
+    "maxHorizontalCm": 41561,
+    "meanAmongMovedCm": 19543,
+    "meanAmongSharedCm": 18998,
+    "byGroup": {
+      "Crime": {
+        "shared": 40,
+        "moved": 34
+      },
+      "Science Fiction": {
+        "shared": 41,
+        "moved": 41
+      },
+      "Horror": {
+        "shared": 41,
+        "moved": 41
+      },
+      "Romance": {
+        "shared": 42,
+        "moved": 42
+      },
+      "Action": {
+        "shared": 42,
+        "moved": 42
+      },
+      "Mixed": {
+        "shared": 9,
+        "moved": 9
+      }
+    }
+  },
+  "lateWork": {
+    "oldPlanDiscarded": true,
+    "oldPaintsDiscarded": [
+      "success",
+      "injected rejection after actual decode"
+    ],
+    "priorFailure": "B3-1"
+  },
+  "checks": {
+    "strictTypecheck": true,
+    "unit": 161,
+    "clientBrowserFixtures": 24,
+    "streetBrowserSections": {
+      "initial": "PASS",
+      "initial-descriptors": "PASS",
+      "held-directory": "PASS",
+      "empty-and-single": "PASS",
+      "blocks-smoke": "PASS",
+      "blocks-descriptors": "PASS",
+      "restricted-stale-job": "PASS",
+      "restricted-descriptors": "PASS",
+      "late-art-success": "PASS",
+      "late-art-rejected": "PASS",
+      "reload": "PASS",
+      "reload-descriptors": "PASS",
+      "no-webgl": "PASS",
+      "visual-evidence": "PASS",
+      "network-and-storage": "PASS"
+    },
+    "allExpectedStaticResponses": 46,
+    "storageCalls": {},
+    "regressions": true,
+    "cleanReplay": "PASS",
+    "notebook": true
+  },
+  "pilot": {
+    "firstImplementation": "25a7072641bbf87d67b9e14b1cd07ca818a9618e",
+    "capture": {
+      "source": {
+        "head": "aaf3abe56fec1f766323689f056a4a94ec889fca",
+        "dirty": true
+      },
+      "pass": true,
+      "recordSha256": "d90b4580b806607d367df9c5ed981964bf900604b1816af373bc40531922f4c5"
+    },
+    "retainedFailure": "history/late-decode.json"
+  },
+  "humanReview": {
+    "status": "NOT TESTED",
+    "verdict": null
+  },
+  "physicalHardware": {
+    "status": "NOT TESTED",
+    "reason": "Software renderer only. No controller, P04 performance or release claim."
+  },
+  "receipts": {
+    "node.json": "0d7422ac46e7c023b91cbf71a5c4580880014c13f1ec01b65653d3f00db3cdab",
+    "browser.json": "ff7e0c1a0d4e48cb4727d0ec2b977faa99562959630bec143decce057455e0b7",
+    "regressions.json": "fd2be7f6b8cf62aec2bb89b1ef10a961bfa50075e7eef06643872b3476d6386b",
+    "replay.json": "455300a019e1ca2b3dfe1fbe4b031bdd5718a35c5aff646137de53c783fb3d3b",
+    "survey-check.json": "5dccdda79f3e9cd7594df99de1dda1df61e12157ed995dea5f7a12010923bc56",
+    "build-graph.json": "1e903c6dbe47f5e8edec23ed05b0fa212bd41e2152a2f1825ae81b7912e75586",
+    "history/late-decode.json": "c2766016b8f2b76f4b18d6320ba58de279f0f0395734d46309d7e09cbbe36025",
+    "history/pilot-crossing.jpg": "cb64958caea3f957493ad7513fa9045e7e7efcce09d586f87190cc524e2c109e"
+  }
+}

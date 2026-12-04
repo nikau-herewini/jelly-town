@@ -1,0 +1,21 @@
+{
+  "revision": "18f2dae39211fab3b6b3196b245f02fbf278dfe2",
+  "pass": true,
+  "p02": {
+    "descriptors": 100,
+    "descriptorInventory": "28fc69c35326dd8b45cd45c3d0b0bd98b779a2ad002f36834f4b370e90f89033",
+    "jpegs": 201,
+    "sheets": 10,
+    "cycles": 2
+  },
+  "p06StaticPayload": {
+    "files": 7,
+    "directories": 1,
+    "sha256": "3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae"
+  },
+  "streetChunks": [
+    "assets/street-BCDK6PZN.js",
+    "assets/street-engine-B8u5CYFW.js"
+  ],
+  "errors": []
+}

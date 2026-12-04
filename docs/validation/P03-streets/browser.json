@@ -1,0 +1,6288 @@
+{
+  "schema": 1,
+  "run": 4,
+  "pass": true,
+  "status": "PASS",
+  "nodeVersion": "24.22.3",
+  "capture": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "drawingBuffer": [
+      900,
+      640
+    ],
+    "dpr": 1,
+    "jpegQuality": 0.84
+  },
+  "checks": {
+    "initial": "PASS",
+    "initial-descriptors": "PASS",
+    "held-directory": "PASS",
+    "empty-and-single": "PASS",
+    "blocks-smoke": "PASS",
+    "blocks-descriptors": "PASS",
+    "restricted-stale-job": "PASS",
+    "restricted-descriptors": "PASS",
+    "late-art-success": "PASS",
+    "late-art-rejected": "PASS",
+    "reload": "PASS",
+    "reload-descriptors": "PASS",
+    "no-webgl": "PASS",
+    "visual-evidence": "PASS",
+    "network-and-storage": "PASS"
+  },
+  "states": {
+    "initial-short": {
+      "fixture": "short",
+      "phase": "ready",
+      "epoch": 1,
+      "discarded": 0,
+      "slices": 2,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "options": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "art": {
+        "requests": 9,
+        "uniqueIds": 9,
+        "sha256": "9c4e6d2c6ec37789bd48c737326136e4e3a2ad9b50c01d5729e949fb53e558bc"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e"
+    },
+    "short-held": {
+      "fixture": "short",
+      "phase": "directory",
+      "epoch": 2,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": null,
+      "directory": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "options": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Velvet Express"
+    },
+    "short-held-selected": {
+      "fixture": "short",
+      "phase": "directory",
+      "epoch": 2,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-002\"]",
+      "station": "arrival",
+      "pose": null,
+      "directory": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "options": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Quiet Orbit"
+    },
+    "short-released": {
+      "fixture": "short",
+      "phase": "ready",
+      "epoch": 2,
+      "discarded": 0,
+      "slices": 2,
+      "selected": "[\"p03-studio\",\"film-002\"]",
+      "station": "frontage",
+      "pose": {
+        "eye": [
+          3811,
+          165,
+          510
+        ],
+        "target": [
+          3680,
+          330,
+          -906
+        ]
+      },
+      "directory": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "options": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "art": {
+        "requests": 12,
+        "uniqueIds": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "selectedTitle": "Quiet Orbit",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-002\"]",
+        "title": "Quiet Orbit"
+      },
+      "parcels": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          3811,
+          165,
+          510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          3811,
+          0,
+          510
+        ],
+        "nearest": {
+          "node": "walk/0/1/slot-5",
+          "canonicalCm": [
+            3811,
+            0,
+            510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e"
+    },
+    "short-click-frontage": {
+      "fixture": "short",
+      "phase": "ready",
+      "epoch": 2,
+      "discarded": 0,
+      "slices": 2,
+      "selected": "[\"p03-studio\",\"film-002\"]",
+      "station": "frontage",
+      "pose": {
+        "eye": [
+          3811,
+          165,
+          510
+        ],
+        "target": [
+          3680,
+          330,
+          -906
+        ]
+      },
+      "directory": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "options": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "art": {
+        "requests": 12,
+        "uniqueIds": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "selectedTitle": "Quiet Orbit",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-002\"]",
+        "title": "Quiet Orbit"
+      },
+      "parcels": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          3811,
+          165,
+          510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          3811,
+          0,
+          510
+        ],
+        "nearest": {
+          "node": "walk/0/1/slot-5",
+          "canonicalCm": [
+            3811,
+            0,
+            510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e"
+    },
+    "empty": {
+      "fixture": "empty",
+      "phase": "ready",
+      "epoch": 3,
+      "discarded": 0,
+      "slices": 0,
+      "selected": null,
+      "station": "arrival",
+      "pose": null,
+      "directory": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "options": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parcels": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "planSha256": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07"
+    },
+    "empty-arrival": {
+      "fixture": "empty",
+      "phase": "ready",
+      "epoch": 3,
+      "discarded": 0,
+      "slices": 0,
+      "selected": null,
+      "station": "arrival",
+      "pose": null,
+      "directory": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "options": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parcels": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "planSha256": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07"
+    },
+    "empty-crossing": {
+      "fixture": "empty",
+      "phase": "ready",
+      "epoch": 3,
+      "discarded": 0,
+      "slices": 0,
+      "selected": null,
+      "station": "crossing",
+      "pose": null,
+      "directory": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "options": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parcels": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "planSha256": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07"
+    },
+    "empty-connector": {
+      "fixture": "empty",
+      "phase": "ready",
+      "epoch": 3,
+      "discarded": 0,
+      "slices": 0,
+      "selected": null,
+      "station": "connector",
+      "pose": null,
+      "directory": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "options": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parcels": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "planSha256": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07"
+    },
+    "empty-far": {
+      "fixture": "empty",
+      "phase": "ready",
+      "epoch": 3,
+      "discarded": 0,
+      "slices": 0,
+      "selected": null,
+      "station": "far",
+      "pose": null,
+      "directory": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "options": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parcels": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "planSha256": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07"
+    },
+    "empty-frontage": {
+      "fixture": "empty",
+      "phase": "ready",
+      "epoch": 3,
+      "discarded": 0,
+      "slices": 0,
+      "selected": null,
+      "station": "frontage",
+      "pose": null,
+      "directory": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "options": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "parcels": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "planSha256": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07"
+    },
+    "single": {
+      "fixture": "single",
+      "phase": "ready",
+      "epoch": 4,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "options": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Untitled film",
+      "parcels": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f"
+    },
+    "single-arrival": {
+      "fixture": "single",
+      "phase": "ready",
+      "epoch": 4,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "options": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Untitled film",
+      "parcels": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f"
+    },
+    "single-crossing": {
+      "fixture": "single",
+      "phase": "ready",
+      "epoch": 4,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "crossing",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          -600.8,
+          200,
+          -916
+        ]
+      },
+      "directory": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "options": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Untitled film",
+      "parcels": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f"
+    },
+    "single-connector": {
+      "fixture": "single",
+      "phase": "ready",
+      "epoch": 4,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "connector",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "options": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Untitled film",
+      "parcels": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f"
+    },
+    "single-far": {
+      "fixture": "single",
+      "phase": "ready",
+      "epoch": 4,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "far",
+      "pose": {
+        "eye": [
+          -1060,
+          165,
+          510
+        ],
+        "target": [
+          -220,
+          330,
+          -916
+        ]
+      },
+      "directory": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "options": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Untitled film",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-001\"]",
+        "title": "Untitled film"
+      },
+      "parcels": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -1060,
+          165,
+          510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -1060,
+          0,
+          510
+        ],
+        "nearest": {
+          "node": "walk/0/1/entry",
+          "canonicalCm": [
+            -1060,
+            0,
+            510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f"
+    },
+    "single-frontage": {
+      "fixture": "single",
+      "phase": "ready",
+      "epoch": 4,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "frontage",
+      "pose": {
+        "eye": [
+          -1060,
+          165,
+          510
+        ],
+        "target": [
+          -220,
+          330,
+          -916
+        ]
+      },
+      "directory": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "options": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Untitled film",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-001\"]",
+        "title": "Untitled film"
+      },
+      "parcels": {
+        "count": 1,
+        "sha256": "b2c592fc879253f738c43e7430aafff4793dab9259b88d8a24fafa12149868d4"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -1060,
+          165,
+          510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -1060,
+          0,
+          510
+        ],
+        "nearest": {
+          "node": "walk/0/1/entry",
+          "canonicalCm": [
+            -1060,
+            0,
+            510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f"
+    },
+    "blocks": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "5d44432b24e91694e960718323a5740ad9a5dfcaf6e400fde358810a27536e12"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-arrival-1": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "5d44432b24e91694e960718323a5740ad9a5dfcaf6e400fde358810a27536e12"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-crossing-1": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "crossing",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          -527.84,
+          200,
+          916
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "5d44432b24e91694e960718323a5740ad9a5dfcaf6e400fde358810a27536e12"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-connector-1": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "connector",
+      "pose": {
+        "eye": [
+          6560,
+          165,
+          -510
+        ],
+        "target": [
+          7905.3699450164995,
+          243,
+          -348.55560659802006
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 14,
+        "uniqueIds": 14,
+        "sha256": "81a535b73bc0e6aa064d775f106958bb83e1e2edf1301eddd87351e1c06af1e0"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          6560,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          6560,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/exit",
+          "canonicalCm": [
+            6560,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-far-1": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "far",
+      "pose": {
+        "eye": [
+          283300,
+          189,
+          410
+        ],
+        "target": [
+          285176,
+          354,
+          -1016
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 23,
+        "uniqueIds": 23,
+        "sha256": "681c57dfb695e59221107e71cc032fd0921388684062f09628196af850693c3c"
+      },
+      "selectedTitle": "Velvet Express",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-155\"]",
+        "title": "Signalman"
+      },
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          283300,
+          189,
+          410
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          283300,
+          24,
+          410
+        ],
+        "nearest": {
+          "node": "walk/31/1/slot-3",
+          "canonicalCm": [
+            283300,
+            24,
+            410
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-arrival-2": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 23,
+        "uniqueIds": 23,
+        "sha256": "681c57dfb695e59221107e71cc032fd0921388684062f09628196af850693c3c"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-crossing-2": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "crossing",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          -527.84,
+          200,
+          916
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 23,
+        "uniqueIds": 23,
+        "sha256": "681c57dfb695e59221107e71cc032fd0921388684062f09628196af850693c3c"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-connector-2": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "connector",
+      "pose": {
+        "eye": [
+          6560,
+          165,
+          -510
+        ],
+        "target": [
+          7905.3699450164995,
+          243,
+          -348.55560659802006
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 23,
+        "uniqueIds": 23,
+        "sha256": "681c57dfb695e59221107e71cc032fd0921388684062f09628196af850693c3c"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          6560,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          6560,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/exit",
+          "canonicalCm": [
+            6560,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "blocks-far-2": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "far",
+      "pose": {
+        "eye": [
+          283300,
+          189,
+          410
+        ],
+        "target": [
+          285176,
+          354,
+          -1016
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 23,
+        "uniqueIds": 23,
+        "sha256": "681c57dfb695e59221107e71cc032fd0921388684062f09628196af850693c3c"
+      },
+      "selectedTitle": "Velvet Express",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-155\"]",
+        "title": "Signalman"
+      },
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          283300,
+          189,
+          410
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          283300,
+          24,
+          410
+        ],
+        "nearest": {
+          "node": "walk/31/1/slot-3",
+          "canonicalCm": [
+            283300,
+            24,
+            410
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "frontage-facing-1": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-011\"]",
+      "station": "frontage",
+      "pose": {
+        "eye": [
+          -1060,
+          165,
+          510
+        ],
+        "target": [
+          -144,
+          330,
+          -916
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 23,
+        "uniqueIds": 23,
+        "sha256": "681c57dfb695e59221107e71cc032fd0921388684062f09628196af850693c3c"
+      },
+      "selectedTitle": "Moon over Meridian",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-011\"]",
+        "title": "Moon over Meridian"
+      },
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -1060,
+          165,
+          510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -1060,
+          0,
+          510
+        ],
+        "nearest": {
+          "node": "walk/0/1/entry",
+          "canonicalCm": [
+            -1060,
+            0,
+            510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "frontage-facing--1": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-036\"]",
+      "station": "frontage",
+      "pose": {
+        "eye": [
+          1776,
+          165,
+          -510
+        ],
+        "target": [
+          8,
+          330,
+          916
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 23,
+        "uniqueIds": 23,
+        "sha256": "681c57dfb695e59221107e71cc032fd0921388684062f09628196af850693c3c"
+      },
+      "selectedTitle": "Golden Hour",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-036\"]",
+        "title": "Golden Hour"
+      },
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          1776,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          1776,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/slot-2",
+          "canonicalCm": [
+            1776,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "before-restriction": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 5,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-007\"]",
+      "station": "frontage",
+      "pose": {
+        "eye": [
+          81560,
+          201,
+          630
+        ],
+        "target": [
+          83349,
+          366,
+          -800
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 34,
+        "uniqueIds": 34,
+        "sha256": "f4e4603111411dcc1174c5c8a83f86360b69baf12d336153298bea0d1a07c319"
+      },
+      "selectedTitle": "Sunday Matinee",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-007\"]",
+        "title": "Sunday Matinee"
+      },
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          81560,
+          201,
+          630
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          81560,
+          36,
+          630
+        ],
+        "nearest": {
+          "node": "walk/9/1/slot-1",
+          "canonicalCm": [
+            81560,
+            36,
+            630
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "stale-blocks-held": {
+      "fixture": "blocks",
+      "phase": "directory",
+      "epoch": 6,
+      "discarded": 0,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": null,
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Velvet Express"
+    },
+    "restricted-before-release": {
+      "fixture": "restricted",
+      "phase": "ready",
+      "epoch": 7,
+      "discarded": 0,
+      "slices": 34,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "options": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "restricted-after-release": {
+      "fixture": "restricted",
+      "phase": "ready",
+      "epoch": 7,
+      "discarded": 1,
+      "slices": 34,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "options": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "restricted-denied-select": {
+      "fixture": "restricted",
+      "phase": "ready",
+      "epoch": 7,
+      "discarded": 1,
+      "slices": 34,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "options": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9",
+      "attempt": {
+        "key": "[\"p03-studio\",\"film-007\"]",
+        "result": "rejected"
+      }
+    },
+    "late-art-success-blocks-held": {
+      "fixture": "blocks",
+      "phase": "directory",
+      "epoch": 8,
+      "discarded": 1,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-007\"]",
+      "station": "arrival",
+      "pose": null,
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Sunday Matinee"
+    },
+    "late-art-success-restricted-before": {
+      "fixture": "restricted",
+      "phase": "ready",
+      "epoch": 9,
+      "discarded": 1,
+      "slices": 34,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "options": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "late-art-success-restricted-after": {
+      "fixture": "restricted",
+      "phase": "ready",
+      "epoch": 9,
+      "discarded": 1,
+      "slices": 34,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "options": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "late-art-rejected-blocks-held": {
+      "fixture": "blocks",
+      "phase": "directory",
+      "epoch": 10,
+      "discarded": 1,
+      "slices": 1,
+      "selected": "[\"p03-studio\",\"film-007\"]",
+      "station": "arrival",
+      "pose": null,
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Sunday Matinee"
+    },
+    "late-art-rejected-restricted-before": {
+      "fixture": "restricted",
+      "phase": "ready",
+      "epoch": 11,
+      "discarded": 1,
+      "slices": 34,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "options": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "late-art-rejected-restricted-after": {
+      "fixture": "restricted",
+      "phase": "ready",
+      "epoch": 11,
+      "discarded": 1,
+      "slices": 34,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "options": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "art": {
+        "requests": 10,
+        "uniqueIds": 10,
+        "sha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 215,
+        "sha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "reload-short": {
+      "fixture": "short",
+      "phase": "ready",
+      "epoch": 1,
+      "discarded": 0,
+      "slices": 2,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "options": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "art": {
+        "requests": 9,
+        "uniqueIds": 9,
+        "sha256": "9c4e6d2c6ec37789bd48c737326136e4e3a2ad9b50c01d5729e949fb53e558bc"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e"
+    },
+    "no-webgl-short": {
+      "fixture": "short",
+      "phase": "ready",
+      "epoch": 1,
+      "discarded": 0,
+      "slices": 2,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "options": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 12,
+        "sha256": "21283ea87716de2aea3c446073bed806a074f1eb6725e712047b269ad61dcddc"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e"
+    },
+    "no-webgl-blocks": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 2,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-001\"]",
+      "station": "arrival",
+      "pose": {
+        "eye": [
+          -780,
+          165,
+          -510
+        ],
+        "target": [
+          2420,
+          235,
+          590
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Velvet Express",
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          -780,
+          165,
+          -510
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          -780,
+          0,
+          -510
+        ],
+        "nearest": {
+          "node": "walk/0/-1/cross",
+          "canonicalCm": [
+            -780,
+            0,
+            -510
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    },
+    "no-webgl-selected": {
+      "fixture": "blocks",
+      "phase": "ready",
+      "epoch": 2,
+      "discarded": 0,
+      "slices": 39,
+      "selected": "[\"p03-studio\",\"film-002\"]",
+      "station": "frontage",
+      "pose": {
+        "eye": [
+          83349,
+          201,
+          -390
+        ],
+        "target": [
+          81560,
+          366,
+          1026
+        ]
+      },
+      "directory": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "options": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "art": {
+        "requests": 0,
+        "uniqueIds": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "selectedTitle": "Quiet Orbit",
+      "subject": {
+        "key": "[\"p03-studio\",\"film-002\"]",
+        "title": "Quiet Orbit"
+      },
+      "parcels": {
+        "count": 250,
+        "sha256": "e9c7dfe96e1eca48f3a7a5a46118d95b4d9cf4a049679802c48000dbb7f6b199"
+      },
+      "eyeAnchor": {
+        "eyeCm": [
+          83349,
+          201,
+          -390
+        ],
+        "eyeHeightCm": 165,
+        "floorCm": [
+          83349,
+          36,
+          -390
+        ],
+        "nearest": {
+          "node": "walk/9/-1/slot-2",
+          "canonicalCm": [
+            83349,
+            36,
+            -390
+          ],
+          "errorCm": 0
+        }
+      },
+      "planSha256": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d"
+    }
+  },
+  "images": {
+    "short-arrival": {
+      "sha256": "13a24bbe1fbb98760aaf46de57d1e96fa39f447c9fce8412122715a6897522f2",
+      "pixelSha256": "b986812ccfac186b3aff360c7b14b433c0f18d7289083bef619a73e20f1b99eb",
+      "luminanceLevels": 23,
+      "chromaticFraction": 0.3767361111111111,
+      "bytes": 26917,
+      "view": {
+        "fixture": "short",
+        "station": "arrival",
+        "selected": "[\"p03-studio\",\"film-001\"]",
+        "epoch": 1,
+        "pose": {
+          "eye": [
+            -780,
+            165,
+            -510
+          ],
+          "target": [
+            2420,
+            235,
+            590
+          ]
+        },
+        "cameraXZ": [
+          -780,
+          -510
+        ],
+        "markerErrorCm": 0,
+        "map": "short-arrival.svg",
+        "eyeAnchor": {
+          "eyeCm": [
+            -780,
+            165,
+            -510
+          ],
+          "eyeHeightCm": 165,
+          "floorCm": [
+            -780,
+            0,
+            -510
+          ],
+          "nearest": {
+            "node": "walk/0/-1/cross",
+            "canonicalCm": [
+              -780,
+              0,
+              -510
+            ],
+            "errorCm": 0
+          }
+        }
+      }
+    },
+    "short-frontage": {
+      "sha256": "51b7ebceb3beee494cf5bc0d08414a0205cf812865b282591a08ffaab7c55c8c",
+      "pixelSha256": "fda97d68d2b93bee93dfc23106b64d6dfca2ef140d89c1dd533bc39857d90f3c",
+      "luminanceLevels": 23,
+      "chromaticFraction": 0.33576388888888886,
+      "bytes": 33390,
+      "view": {
+        "fixture": "short",
+        "station": "frontage",
+        "selected": "[\"p03-studio\",\"film-002\"]",
+        "epoch": 2,
+        "pose": {
+          "eye": [
+            3811,
+            165,
+            510
+          ],
+          "target": [
+            3680,
+            330,
+            -906
+          ]
+        },
+        "cameraXZ": [
+          3811,
+          510
+        ],
+        "markerErrorCm": 0,
+        "map": "short-frontage.svg",
+        "eyeAnchor": {
+          "eyeCm": [
+            3811,
+            165,
+            510
+          ],
+          "eyeHeightCm": 165,
+          "floorCm": [
+            3811,
+            0,
+            510
+          ],
+          "nearest": {
+            "node": "walk/0/1/slot-5",
+            "canonicalCm": [
+              3811,
+              0,
+              510
+            ],
+            "errorCm": 0
+          }
+        }
+      }
+    },
+    "blocks-crossing": {
+      "sha256": "30a3c06c815d777dd9ee1a882d7db08d7afd6e117cf6f2cb5559f2ddc01689ef",
+      "pixelSha256": "88d30f56cb18b3a01a4195b16d1d11db625d4d064db91e684558010ddc45d079",
+      "luminanceLevels": 27,
+      "chromaticFraction": 0.46927083333333336,
+      "bytes": 39665,
+      "view": {
+        "fixture": "blocks",
+        "station": "crossing",
+        "selected": "[\"p03-studio\",\"film-001\"]",
+        "epoch": 5,
+        "pose": {
+          "eye": [
+            -780,
+            165,
+            -510
+          ],
+          "target": [
+            -527.84,
+            200,
+            916
+          ]
+        },
+        "cameraXZ": [
+          -780,
+          -510
+        ],
+        "markerErrorCm": 0,
+        "map": "blocks-crossing.svg",
+        "eyeAnchor": {
+          "eyeCm": [
+            -780,
+            165,
+            -510
+          ],
+          "eyeHeightCm": 165,
+          "floorCm": [
+            -780,
+            0,
+            -510
+          ],
+          "nearest": {
+            "node": "walk/0/-1/cross",
+            "canonicalCm": [
+              -780,
+              0,
+              -510
+            ],
+            "errorCm": 0
+          }
+        }
+      }
+    },
+    "blocks-connector": {
+      "sha256": "5ad23919a2c41259fffb54d9c51e98856d67dcb67ec0e1cadf5a6e6dcfc067b2",
+      "pixelSha256": "1ad594f30d6efec0d5ebe989a063e21bfbcbf899e98b86e957bd1e1ec45cf309",
+      "luminanceLevels": 25,
+      "chromaticFraction": 0.5913194444444444,
+      "bytes": 38941,
+      "view": {
+        "fixture": "blocks",
+        "station": "connector",
+        "selected": "[\"p03-studio\",\"film-001\"]",
+        "epoch": 5,
+        "pose": {
+          "eye": [
+            6560,
+            165,
+            -510
+          ],
+          "target": [
+            7905.3699450164995,
+            243,
+            -348.55560659802006
+          ]
+        },
+        "cameraXZ": [
+          6560,
+          -510
+        ],
+        "markerErrorCm": 0,
+        "map": "blocks-connector.svg",
+        "eyeAnchor": {
+          "eyeCm": [
+            6560,
+            165,
+            -510
+          ],
+          "eyeHeightCm": 165,
+          "floorCm": [
+            6560,
+            0,
+            -510
+          ],
+          "nearest": {
+            "node": "walk/0/-1/exit",
+            "canonicalCm": [
+              6560,
+              0,
+              -510
+            ],
+            "errorCm": 0
+          }
+        }
+      }
+    },
+    "blocks-far": {
+      "sha256": "0047955d287eba0a6e7dd5f87ab12cf62d5f9928850694d191c6cfcaa2ca9970",
+      "pixelSha256": "d1368ff1c2f9bc118294cd53e37f9ad40438f8fd01fd900ed14b218eaa5150c9",
+      "luminanceLevels": 23,
+      "chromaticFraction": 0.2857638888888889,
+      "bytes": 29148,
+      "view": {
+        "fixture": "blocks",
+        "station": "far",
+        "selected": "[\"p03-studio\",\"film-001\"]",
+        "epoch": 5,
+        "pose": {
+          "eye": [
+            283300,
+            189,
+            410
+          ],
+          "target": [
+            285176,
+            354,
+            -1016
+          ]
+        },
+        "cameraXZ": [
+          283300,
+          410
+        ],
+        "markerErrorCm": 0,
+        "map": "blocks-far.svg",
+        "eyeAnchor": {
+          "eyeCm": [
+            283300,
+            189,
+            410
+          ],
+          "eyeHeightCm": 165,
+          "floorCm": [
+            283300,
+            24,
+            410
+          ],
+          "nearest": {
+            "node": "walk/31/1/slot-3",
+            "canonicalCm": [
+              283300,
+              24,
+              410
+            ],
+            "errorCm": 0
+          }
+        }
+      }
+    }
+  },
+  "maps": {
+    "short-arrival": {
+      "sha256": "cf8d0d250cff95e9b133f64d7484b65817534cee09a23f86291eed1e3f7a7088",
+      "bytes": 8182,
+      "viewBox": [
+        -1520,
+        -2630,
+        12800,
+        5480
+      ]
+    },
+    "short": {
+      "sha256": "cf8d0d250cff95e9b133f64d7484b65817534cee09a23f86291eed1e3f7a7088",
+      "bytes": 8182,
+      "viewBox": [
+        -1520,
+        -2630,
+        12800,
+        5480
+      ]
+    },
+    "short-whole": {
+      "sha256": "cbb14bdbfd14719315ab498033cfad0cc30373ebbe844e30fe5405b8216dd5af",
+      "bytes": 8181,
+      "viewBox": [
+        -1520,
+        -2630,
+        17560,
+        5480
+      ]
+    },
+    "short-frontage": {
+      "sha256": "07ecc38f8cc744fbf6358aca662b82587398a800fcda67dd374061192597055e",
+      "bytes": 8193,
+      "viewBox": [
+        -1520,
+        -2630,
+        12800,
+        5480
+      ]
+    },
+    "blocks": {
+      "sha256": "6e1c3cbead9c0996e5eceefddabe53fff8ecdde44a91920a10e4c2581e10ee2b",
+      "bytes": 152353,
+      "viewBox": [
+        -1520,
+        -2830,
+        12800,
+        5800
+      ]
+    },
+    "blocks-whole": {
+      "sha256": "62638fd17b0900ddc01d1acd5b1e9d696c1579cff12fde6e9a1cd30888be9a15",
+      "bytes": 152356,
+      "viewBox": [
+        -1520,
+        -2830,
+        289960,
+        5800
+      ]
+    },
+    "blocks-crossing": {
+      "sha256": "aa92f9d7a051f3e4652923d11b7610087f02f940c436d78fec29db23a5d1efdb",
+      "bytes": 152355,
+      "viewBox": [
+        -1520,
+        -2830,
+        12800,
+        5800
+      ]
+    },
+    "blocks-connector": {
+      "sha256": "ea3e28caede3f39fc0e52126b4f39272e81c559e0cb0922410a05e86d9f72bc4",
+      "bytes": 152345,
+      "viewBox": [
+        160,
+        -2830,
+        12800,
+        5800
+      ]
+    },
+    "blocks-far": {
+      "sha256": "c2bb57928dfe5ef0c9ac951715388e249d09ae91ae67d775fa0e6d1a42e27ef5",
+      "bytes": 152355,
+      "viewBox": [
+        275640,
+        -2830,
+        12800,
+        5800
+      ]
+    },
+    "restricted": {
+      "sha256": "617552c7681cbec4f955d947af0051a570330715986af102291bbccf7eb3d555",
+      "bytes": 131612,
+      "viewBox": [
+        -1520,
+        -2830,
+        12800,
+        5800
+      ]
+    }
+  },
+  "anchors": {
+    "short-arrival": {
+      "map": {
+        "count": 12,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 9
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-001\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            -100,
+            0,
+            916
+          ],
+          "measuredCm": [
+            -100.00000000000004,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-006\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1700,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1700,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-002\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3680,
+            0,
+            -906
+          ],
+          "measuredCm": [
+            3680.0000000000005,
+            0,
+            -905.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-007\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3811,
+            0,
+            920
+          ],
+          "measuredCm": [
+            3811.0000000000005,
+            0,
+            919.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-003\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5494,
+            0,
+            -917
+          ],
+          "measuredCm": [
+            5494,
+            0,
+            -916.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-008\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5706,
+            0,
+            917
+          ],
+          "measuredCm": [
+            5706,
+            0,
+            916.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-004\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8772,
+            36,
+            -804
+          ],
+          "measuredCm": [
+            8772,
+            35.999999999999986,
+            -803.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-009\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8883,
+            36,
+            1030
+          ],
+          "measuredCm": [
+            8883,
+            35.999999999999986,
+            1029.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "short-frontage": {
+      "map": {
+        "count": 12,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 12
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-007\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3811,
+            0,
+            920
+          ],
+          "measuredCm": [
+            3811.0000000000005,
+            0,
+            919.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-002\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3680,
+            0,
+            -906
+          ],
+          "measuredCm": [
+            3680.0000000000005,
+            0,
+            -905.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-008\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5706,
+            0,
+            917
+          ],
+          "measuredCm": [
+            5706,
+            0,
+            916.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-003\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5494,
+            0,
+            -917
+          ],
+          "measuredCm": [
+            5494,
+            0,
+            -916.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-006\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1700,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1700,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-001\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            -100,
+            0,
+            916
+          ],
+          "measuredCm": [
+            -100.00000000000004,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-009\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8883,
+            36,
+            1030
+          ],
+          "measuredCm": [
+            8883,
+            35.999999999999986,
+            1029.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-004\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8772,
+            36,
+            -804
+          ],
+          "measuredCm": [
+            8772,
+            35.999999999999986,
+            -803.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-010\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            10943,
+            36,
+            1060
+          ],
+          "measuredCm": [
+            10943,
+            36.00000000000001,
+            1059.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-005\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            10737,
+            36,
+            -820
+          ],
+          "measuredCm": [
+            10737,
+            36.00000000000001,
+            -819.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-012\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            12776,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            12776,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "empty": {
+      "map": {
+        "count": 0,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 0
+      },
+      "rendered": []
+    },
+    "single": {
+      "map": {
+        "count": 1,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 1
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-001\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -220,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -220.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        }
+      ]
+    },
+    "blocks-arrival-1": {
+      "map": {
+        "count": 250,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-161\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5768,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5768,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8936,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8936,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "blocks-crossing-1": {
+      "map": {
+        "count": 250,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-161\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5768,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5768,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8936,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8936,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "blocks-connector-1": {
+      "map": {
+        "count": 250,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 12
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-161\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5768,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5768,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8936,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8936,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-021\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            10856,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            10856,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            10900,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            10900,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-046\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            12776,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            12776,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-066\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            12928,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            12928,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "blocks-far-1": {
+      "map": {
+        "count": 250,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 11,
+        "maxBlock": 31,
+        "mountedBlocks": [
+          31,
+          30
+        ],
+        "targetKey": "[\"p03-studio\",\"film-155\"]"
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-031\"]",
+          "block": 31,
+          "facing": -1,
+          "expectedCm": [
+            283300,
+            24,
+            816
+          ],
+          "measuredCm": [
+            283300,
+            24,
+            815.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-248\"]",
+          "block": 31,
+          "facing": 1,
+          "expectedCm": [
+            283072,
+            24,
+            -1016
+          ],
+          "measuredCm": [
+            283072,
+            24,
+            -1015.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-217\"]",
+          "block": 31,
+          "facing": -1,
+          "expectedCm": [
+            281488,
+            24,
+            816
+          ],
+          "measuredCm": [
+            281488,
+            24,
+            815.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-155\"]",
+          "block": 31,
+          "facing": 1,
+          "expectedCm": [
+            285176,
+            24,
+            -1016
+          ],
+          "measuredCm": [
+            285176,
+            24,
+            -1015.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-196\"]",
+          "block": 31,
+          "facing": 1,
+          "expectedCm": [
+            281152,
+            24,
+            -1016
+          ],
+          "measuredCm": [
+            281152.00000000006,
+            24,
+            -1015.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-124\"]",
+          "block": 30,
+          "facing": -1,
+          "expectedCm": [
+            278168,
+            48,
+            716
+          ],
+          "measuredCm": [
+            278168,
+            48,
+            715.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-096\"]",
+          "block": 30,
+          "facing": 1,
+          "expectedCm": [
+            277940,
+            48,
+            -1116
+          ],
+          "measuredCm": [
+            277940,
+            48,
+            -1115.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-093\"]",
+          "block": 30,
+          "facing": -1,
+          "expectedCm": [
+            276064,
+            48,
+            716
+          ],
+          "measuredCm": [
+            276064.00000000006,
+            48,
+            715.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-186\"]",
+          "block": 30,
+          "facing": 1,
+          "expectedCm": [
+            276096,
+            48,
+            -1116
+          ],
+          "measuredCm": [
+            276096,
+            48,
+            -1115.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-062\"]",
+          "block": 30,
+          "facing": -1,
+          "expectedCm": [
+            274328,
+            48,
+            716
+          ],
+          "measuredCm": [
+            274328,
+            48,
+            715.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-012\"]",
+          "block": 30,
+          "facing": 1,
+          "expectedCm": [
+            274176,
+            48,
+            -1116
+          ],
+          "measuredCm": [
+            274176,
+            48,
+            -1115.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "frontage-facing-1": {
+      "map": {
+        "count": 250,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5768,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5768,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-161\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8936,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8936,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "frontage-facing--1": {
+      "map": {
+        "count": 250,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 12
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-161\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5768,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5768,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8936,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8936,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-021\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            10856,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            10856,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            10900,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            10900,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "before-restriction": {
+      "map": {
+        "count": 250,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 12
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-002\"]",
+          "block": 9,
+          "facing": -1,
+          "expectedCm": [
+            81560,
+            36,
+            1026
+          ],
+          "measuredCm": [
+            81560,
+            36.00000000000001,
+            1025.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-247\"]",
+          "block": 9,
+          "facing": 1,
+          "expectedCm": [
+            81429,
+            36,
+            -800
+          ],
+          "measuredCm": [
+            81429.00000000001,
+            36.00000000000001,
+            -799.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-027\"]",
+          "block": 9,
+          "facing": -1,
+          "expectedCm": [
+            83480,
+            36,
+            1026
+          ],
+          "measuredCm": [
+            83480,
+            36.00000000000001,
+            1025.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-007\"]",
+          "block": 9,
+          "facing": 1,
+          "expectedCm": [
+            83349,
+            36,
+            -800
+          ],
+          "measuredCm": [
+            83349.00000000001,
+            36.00000000000001,
+            -799.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-242\"]",
+          "block": 8,
+          "facing": -1,
+          "expectedCm": [
+            78371,
+            0,
+            920
+          ],
+          "measuredCm": [
+            78370.99999999999,
+            0,
+            919.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-222\"]",
+          "block": 8,
+          "facing": 1,
+          "expectedCm": [
+            78109,
+            0,
+            -920
+          ],
+          "measuredCm": [
+            78109,
+            0,
+            -919.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-052\"]",
+          "block": 9,
+          "facing": -1,
+          "expectedCm": [
+            85531,
+            36,
+            1040
+          ],
+          "measuredCm": [
+            85531,
+            36.00000000000001,
+            1039.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-032\"]",
+          "block": 9,
+          "facing": 1,
+          "expectedCm": [
+            85269,
+            36,
+            -800
+          ],
+          "measuredCm": [
+            85269,
+            36.00000000000001,
+            -799.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-197\"]",
+          "block": 8,
+          "facing": -1,
+          "expectedCm": [
+            76320,
+            0,
+            906
+          ],
+          "measuredCm": [
+            76320,
+            0,
+            905.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-192\"]",
+          "block": 8,
+          "facing": 1,
+          "expectedCm": [
+            76320,
+            0,
+            -906
+          ],
+          "measuredCm": [
+            76320,
+            0,
+            -905.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-077\"]",
+          "block": 9,
+          "facing": -1,
+          "expectedCm": [
+            87320,
+            36,
+            1026
+          ],
+          "measuredCm": [
+            87320,
+            36.00000000000001,
+            1025.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-057\"]",
+          "block": 9,
+          "facing": 1,
+          "expectedCm": [
+            87209,
+            36,
+            -836
+          ],
+          "measuredCm": [
+            87209,
+            36.00000000000001,
+            -835.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "restricted-before-release": {
+      "map": {
+        "count": 215,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5584,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5584,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8860,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8860,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "restricted-after-release": {
+      "map": {
+        "count": 215,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5584,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5584,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8860,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8860,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "restricted-denied-select": {
+      "map": {
+        "count": 215,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5584,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5584,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8860,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8860,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "late-art-success-restricted-before": {
+      "map": {
+        "count": 215,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5584,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5584,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8860,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8860,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "late-art-success-restricted-after": {
+      "map": {
+        "count": 215,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5584,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5584,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8860,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8860,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "late-art-rejected-restricted-before": {
+      "map": {
+        "count": 215,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5584,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5584,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8860,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8860,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "late-art-rejected-restricted-after": {
+      "map": {
+        "count": 215,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": 10
+      },
+      "rendered": [
+        {
+          "key": "[\"p03-studio\",\"film-011\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            -144,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            -144.00000000000003,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-036\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            8,
+            0,
+            916
+          ],
+          "measuredCm": [
+            7.999999999999963,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-061\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            1776,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            1776.0000000000002,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-086\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            1744,
+            0,
+            916
+          ],
+          "measuredCm": [
+            1744.0000000000002,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-111\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            3512,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            3512.0000000000005,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-136\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            3664,
+            0,
+            916
+          ],
+          "measuredCm": [
+            3664,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-211\"]",
+          "block": 0,
+          "facing": 1,
+          "expectedCm": [
+            5432,
+            0,
+            -916
+          ],
+          "measuredCm": [
+            5432,
+            0,
+            -915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-236\"]",
+          "block": 0,
+          "facing": -1,
+          "expectedCm": [
+            5584,
+            0,
+            916
+          ],
+          "measuredCm": [
+            5584,
+            0,
+            915.5000000000001
+          ],
+          "errorCm": 0.4999999999998863
+        },
+        {
+          "key": "[\"p03-studio\",\"film-016\"]",
+          "block": 1,
+          "facing": 1,
+          "expectedCm": [
+            8860,
+            36,
+            -796
+          ],
+          "measuredCm": [
+            8860,
+            35.999999999999986,
+            -795.5
+          ],
+          "errorCm": 0.5
+        },
+        {
+          "key": "[\"p03-studio\",\"film-041\"]",
+          "block": 1,
+          "facing": -1,
+          "expectedCm": [
+            8980,
+            36,
+            1036
+          ],
+          "measuredCm": [
+            8980,
+            35.999999999999986,
+            1035.5
+          ],
+          "errorCm": 0.5
+        }
+      ]
+    },
+    "no-webgl-short": {
+      "map": {
+        "count": 12,
+        "maxErrorCm": 0
+      },
+      "thresholds": {
+        "reportedEntries": null
+      },
+      "rendered": []
+    }
+  },
+  "storage": {
+    "initial": {
+      "calls": {},
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    "before-reload": {
+      "calls": {},
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    "after-reload": {
+      "calls": {},
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    },
+    "no-webgl": {
+      "calls": {},
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0
+    }
+  },
+  "failures": [],
+  "priorFailures": [
+    {
+      "run": 3,
+      "nodeEvidenceSha256": "10a079053f9f42e149bbc79288713b64820053997d1e5db0603d102579f30d67",
+      "failures": [
+        {
+          "id": "B3-1",
+          "test": "late-art-rejected-exception",
+          "rule": "Old artwork exception escaped the stale draw",
+          "originalReleaseResolved": false,
+          "joinedReleaseResolved": false,
+          "uncaughtErrors": 0,
+          "unhandledRejections": 0
+        }
+      ]
+    }
+  ],
+  "descriptors": {
+    "short": {
+      "fixture": "short",
+      "digest": "a80ac3ed592ce1d3718f2d9c5fabceb893d54412ca7b1f51ff069c03879116d4",
+      "expectedDigest": "a80ac3ed592ce1d3718f2d9c5fabceb893d54412ca7b1f51ff069c03879116d4",
+      "count": 12
+    },
+    "empty": {
+      "fixture": "empty",
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expectedDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "count": 0
+    },
+    "single": {
+      "fixture": "single",
+      "digest": "a6d1b12e1fccad7ab0ab0fa575f7ce0b9b32d2958aa8ae625f64884c16e52d94",
+      "expectedDigest": "a6d1b12e1fccad7ab0ab0fa575f7ce0b9b32d2958aa8ae625f64884c16e52d94",
+      "count": 1
+    },
+    "blocks": {
+      "fixture": "blocks",
+      "digest": "6cc605f2fbbd6927a9d16dc3c2020884ee47c14a1f0f1bdca0a40f10e9605f71",
+      "expectedDigest": "6cc605f2fbbd6927a9d16dc3c2020884ee47c14a1f0f1bdca0a40f10e9605f71",
+      "count": 250
+    },
+    "restricted": {
+      "fixture": "restricted",
+      "digest": "a2d3962da859196d6a66784066b01b1042fd6fffc9dc1bf52f2cec52afd964ad",
+      "expectedDigest": "a2d3962da859196d6a66784066b01b1042fd6fffc9dc1bf52f2cec52afd964ad",
+      "count": 215
+    },
+    "reload-short": {
+      "fixture": "short",
+      "digest": "a80ac3ed592ce1d3718f2d9c5fabceb893d54412ca7b1f51ff069c03879116d4",
+      "expectedDigest": "a80ac3ed592ce1d3718f2d9c5fabceb893d54412ca7b1f51ff069c03879116d4",
+      "count": 12
+    }
+  },
+  "descriptorDenials": {
+    "short": {
+      "tested": 241,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "short-held": {
+      "tested": 253,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "short-held-selected": {
+      "tested": 253,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "empty": {
+      "tested": 253,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "single": {
+      "tested": 252,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "blocks": {
+      "tested": 3,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "stale-blocks-held": {
+      "tested": 253,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "restricted-before-release": {
+      "tested": 38,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "restricted": {
+      "tested": 38,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "late-art-success-blocks-held": {
+      "tested": 253,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "late-art-rejected-blocks-held": {
+      "tested": 253,
+      "nonNullIds": [],
+      "failedIds": []
+    },
+    "reload-short": {
+      "tested": 241,
+      "nonNullIds": [],
+      "failedIds": []
+    }
+  },
+  "extents": {
+    "short": {
+      "fixture": "short",
+      "station": "arrival",
+      "stationViewBox": [
+        -1520,
+        -2630,
+        12800,
+        5480
+      ],
+      "wholeViewBox": [
+        -1520,
+        -2630,
+        17560,
+        5480
+      ],
+      "restoredViewBox": [
+        -1520,
+        -2630,
+        12800,
+        5480
+      ],
+      "wholeMap": "short-whole.svg"
+    },
+    "blocks": {
+      "fixture": "blocks",
+      "station": "arrival",
+      "stationViewBox": [
+        -1520,
+        -2830,
+        12800,
+        5800
+      ],
+      "wholeViewBox": [
+        -1520,
+        -2830,
+        289960,
+        5800
+      ],
+      "restoredViewBox": [
+        -1520,
+        -2830,
+        12800,
+        5800
+      ],
+      "wholeMap": "blocks-whole.svg"
+    }
+  },
+  "smoke": {
+    "scope": "Bounded headless SwiftShader only; elapsed measurements exclude descriptor audit",
+    "maxElapsedMs": 150000,
+    "cycles": [
+      {
+        "number": 1,
+        "stations": {
+          "arrival": {
+            "elapsedMs": 65,
+            "counts": {
+              "geometries": 6,
+              "textures": 21,
+              "programs": 4,
+              "calls": 1046,
+              "triangles": 12094
+            }
+          },
+          "crossing": {
+            "elapsedMs": 64,
+            "counts": {
+              "geometries": 5,
+              "textures": 4,
+              "programs": 4,
+              "calls": 188,
+              "triangles": 2682
+            }
+          },
+          "connector": {
+            "elapsedMs": 69,
+            "counts": {
+              "geometries": 6,
+              "textures": 14,
+              "programs": 4,
+              "calls": 780,
+              "triangles": 9492
+            }
+          },
+          "far": {
+            "elapsedMs": 71,
+            "counts": {
+              "geometries": 6,
+              "textures": 4,
+              "programs": 4,
+              "calls": 217,
+              "triangles": 3012
+            }
+          }
+        }
+      },
+      {
+        "number": 2,
+        "stations": {
+          "arrival": {
+            "elapsedMs": 60,
+            "counts": {
+              "geometries": 6,
+              "textures": 21,
+              "programs": 4,
+              "calls": 1046,
+              "triangles": 12094
+            }
+          },
+          "crossing": {
+            "elapsedMs": 73,
+            "counts": {
+              "geometries": 5,
+              "textures": 4,
+              "programs": 4,
+              "calls": 188,
+              "triangles": 2682
+            }
+          },
+          "connector": {
+            "elapsedMs": 67,
+            "counts": {
+              "geometries": 6,
+              "textures": 14,
+              "programs": 4,
+              "calls": 780,
+              "triangles": 9492
+            }
+          },
+          "far": {
+            "elapsedMs": 69,
+            "counts": {
+              "geometries": 6,
+              "textures": 4,
+              "programs": 4,
+              "calls": 217,
+              "triangles": 3012
+            }
+          }
+        }
+      }
+    ],
+    "blocksLoadMs": 259,
+    "elapsedMs": 797
+  },
+  "limits": {
+    "hardware": "NOT TESTED",
+    "humanReview": "NOT TESTED",
+    "movement": "NOT TESTED",
+    "playback": "NOT TESTED",
+    "network": "Local static assets only; no Jellyfin or external network access.",
+    "artwork": "Shared asset URLs do not identify films. Poster attribution uses the current-epoch Workshop request ledger.",
+    "anchors": "Mounted door thresholds and plotted SVG markers; not player motion or on-screen occlusion tests."
+  },
+  "source": {
+    "head": "18f2dae39211fab3b6b3196b245f02fbf278dfe2",
+    "dirty": false
+  },
+  "nodeEvidenceSha256": "0d7422ac46e7c023b91cbf71a5c4580880014c13f1ec01b65653d3f00db3cdab",
+  "chromium": "156.0.8078.108",
+  "network": {
+    "responses": {
+      "street.html": {
+        "count": 3,
+        "bytes": 5125,
+        "sha256": "068f7b7a5e544e3b286dad00c7d8b2ff14bf0e6609101fccddee3de7220956a9"
+      },
+      "assets/street-DvyeLPFU.css": {
+        "count": 3,
+        "bytes": 5605,
+        "sha256": "6f734e712cc0ba065e090dfa61aa4ada881141f5f747249aede27fbbb88d3927"
+      },
+      "assets/street-BCDK6PZN.js": {
+        "count": 3,
+        "bytes": 59659,
+        "sha256": "bc92c8fdafaa6fb3fb39072a1d3b8530bc91de7d1750fc2ec789afc16a10c46f"
+      },
+      "assets/street-engine-B8u5CYFW.js": {
+        "count": 3,
+        "bytes": 529614,
+        "sha256": "c350155c3baa4d06d5cf41d424a5af3734bdb745d3a98e44fde6df05401698bd"
+      },
+      "assets/art-deco-3-BfkoEBBp.png": {
+        "count": 2,
+        "bytes": 1074,
+        "sha256": "7fab6d9e6bf18c8a1e2108c92ee40aeb9ef436c31f63f91ec08f24b57c12f247"
+      },
+      "assets/art-deco-1-ZXpgS6iW.png": {
+        "count": 2,
+        "bytes": 1284,
+        "sha256": "d2b3af63598b74554afd3b24a31ff70762fa6eb23125963fc8ac5ad47e3e0d30"
+      },
+      "assets/futuristic-1-5c3G03A_.png": {
+        "count": 4,
+        "bytes": 1873,
+        "sha256": "c91d84ff09c60f05f1459ba0d084fc3f2736def03cd276ed969aa3bda4a820fd"
+      },
+      "assets/art-deco-2-BuCCjyG9.png": {
+        "count": 2,
+        "bytes": 1398,
+        "sha256": "cec348737b3827e4fb421178d202bfd21dfbffd40013fb16a3b08ebee54177ee"
+      },
+      "assets/storybook-cottage-2-D6Brt4X-.png": {
+        "count": 2,
+        "bytes": 1811,
+        "sha256": "e8c13ba43c13fbc1d95f015f73da80bfe4e0ee4d9db309d27a4673ff47791149"
+      },
+      "assets/futuristic-2-DNAC0SjL.png": {
+        "count": 4,
+        "bytes": 1978,
+        "sha256": "114fca01ba4be7b8f6705c0397b71821516f264d2b6b5fb7400e6760da8eb0b9"
+      },
+      "assets/gothic-1-Oh-RsH7b.png": {
+        "count": 2,
+        "bytes": 1763,
+        "sha256": "6837e532c5744d309600b2c817d0e9b0b8867b7734c41d6b4f85b8c7e211c5be"
+      },
+      "assets/gothic-2-BlgHWE4Y.png": {
+        "count": 3,
+        "bytes": 1913,
+        "sha256": "fb15b797f1c9d9b1ebb7146c053ee1a4cdfd1f4b1163df2f9f1f8ab4dddc0a6b"
+      },
+      "assets/storybook-cottage-1-BhLhk3JG.png": {
+        "count": 3,
+        "bytes": 1698,
+        "sha256": "854d9738808be2e13ecb44154ba617b35e0949c212a87b0dd23d6b9a6f7db585"
+      },
+      "assets/industrial-2-BlUTzAkJ.png": {
+        "count": 1,
+        "bytes": 1745,
+        "sha256": "d30b5b00994b356ca73b12304c1ad3f897b61dcafef62e09ac16435b98d3ee14"
+      },
+      "assets/industrial-1-B4OPhCpi.png": {
+        "count": 1,
+        "bytes": 1625,
+        "sha256": "4e1dc960b56916ac4209c8b5b5493a5fd557a8799e4fb250b11a7812fce3080b"
+      },
+      "assets/futuristic-3-CEh8Bk9g.png": {
+        "count": 3,
+        "bytes": 1456,
+        "sha256": "b0bdb7b8cef0dabd536a05102bf35b93d5d85af0e4b96ce67b88e358a76471ac"
+      },
+      "assets/art-deco-4-BVdwo1ZR.png": {
+        "count": 1,
+        "bytes": 851,
+        "sha256": "597f730bb1ca57901492f62ac635202935e0093d0db80d9e61cc4897c770aaa9"
+      },
+      "assets/futuristic-4-dEFKoanA.png": {
+        "count": 2,
+        "bytes": 1121,
+        "sha256": "8f4943f8e63ed0ed2e782f3f72929d3d10f97899df6113f817b9abeb24b2b7b1"
+      },
+      "assets/industrial-3-2gGTy1ZU.png": {
+        "count": 1,
+        "bytes": 1318,
+        "sha256": "148e62665f72a0ea0ae30952ad3241a85430d0cfe7771c9819de7f911bf7571a"
+      },
+      "assets/gothic-3-BDOace-F.png": {
+        "count": 1,
+        "bytes": 1543,
+        "sha256": "1b83e5d6eddbcd5be9adee92e815f1756e5f0507df59bca1bc5a4f2efd344c46"
+      }
+    },
+    "blockedRequests": 0,
+    "blockedSockets": 0,
+    "failedStaticRequests": 0
+  },
+  "storageCalls": {},
+  "webgl": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "contexts": {
+    "initial": {
+      "total": 1,
+      "lost": 0,
+      "previewWebGL2": 1
+    },
+    "blocks-cycle-1": {
+      "total": 1,
+      "lost": 0,
+      "previewWebGL2": 1
+    },
+    "blocks-cycle-2": {
+      "total": 1,
+      "lost": 0,
+      "previewWebGL2": 1
+    },
+    "before-reload": {
+      "total": 1,
+      "lost": 0,
+      "previewWebGL2": 1
+    },
+    "reload": {
+      "total": 1,
+      "lost": 0,
+      "previewWebGL2": 1
+    },
+    "no-webgl": {
+      "total": 0,
+      "lost": 0,
+      "previewWebGL2": 0
+    }
+  },
+  "restrictedRelease": {
+    "samples": 2,
+    "invalidSamples": 0,
+    "badStateSamples": 0,
+    "outside": [],
+    "breachedDescriptors": []
+  },
+  "lateArt": {
+    "scope": "Supplemental synthetic controls, not real authorisation; the rejection is injected after a real successful decode, not a natural network fault",
+    "cases": {
+      "late-art-success": {
+        "id": "late-art-success",
+        "outcome": "success",
+        "key": "[\"p03-studio\",\"film-007\"]",
+        "inFlight": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": false,
+          "epoch": 8,
+          "requestedKey": true
+        },
+        "heldAcrossSwitch": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": true
+        },
+        "before": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 0,
+          "discardedPlans": 1
+        },
+        "observed": {
+          "samples": 2,
+          "invalidSamples": 0,
+          "badStateSamples": 0,
+          "outside": [],
+          "breachedDescriptors": [],
+          "overlayChanges": 0,
+          "uncaughtErrors": 0,
+          "unhandledRejections": 0,
+          "joinedReleaseResolved": true,
+          "originalReleaseResolved": true
+        },
+        "completed": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        },
+        "after": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 1,
+          "discardedPlans": 1
+        },
+        "cleanup": {
+          "installed": true,
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        }
+      },
+      "late-art-rejected": {
+        "id": "late-art-rejected",
+        "outcome": "rejected",
+        "key": "[\"p03-studio\",\"film-007\"]",
+        "inFlight": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": false,
+          "epoch": 10,
+          "requestedKey": true
+        },
+        "heldAcrossSwitch": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": true
+        },
+        "before": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 1,
+          "discardedPlans": 1
+        },
+        "observed": {
+          "samples": 2,
+          "invalidSamples": 0,
+          "badStateSamples": 0,
+          "outside": [],
+          "breachedDescriptors": [],
+          "overlayChanges": 0,
+          "uncaughtErrors": 0,
+          "unhandledRejections": 0,
+          "joinedReleaseResolved": true,
+          "originalReleaseResolved": true
+        },
+        "completed": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 1,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        },
+        "after": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 2,
+          "discardedPlans": 1
+        },
+        "cleanup": {
+          "installed": true,
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 1,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        }
+      }
+    }
+  },
+  "runElapsedMs": 20941
+}
