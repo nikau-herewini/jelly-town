@@ -1,6 +1,6 @@
 # Lantern Lane: street-level review
 
-**Human verdict: NOT TESTED.** [Open the offline field notebook](survey/index.html) with the `assets/` directory beside it. It contains five measured photographs, not a live simulation. Use **Locate on full plan** to compare the eye position and heading to the street. If viewing this file on a code host that shows HTML source, the direct image links below work without running the Workshop.
+**Human verdict: accepted overall.** The reviewer replied "LGTM" to the two questions below. No separate findings were supplied. [Open the offline field notebook](survey/index.html) with the `assets/` directory beside it. It contains five measured photographs, not a live simulation. Use **Locate on full plan** to compare the eye position and heading to the street. If viewing this file on a code host that shows HTML source, the direct image links below work without running the Workshop.
 
 | Station | Eye-level photograph | Same-station survey | What to inspect |
 |---|---|---|---|
@@ -12,11 +12,11 @@
 
 On a station map, a dot is the physical threshold and the line ends at the exterior **standing point**. The camera arrow is a viewing direction, not a walking instruction. The captured route follows the directory selection; only **Frontage** necessarily points at that selection. The notebook can locate the photographed subject separately. [Short whole street](survey/assets/short-whole.svg) · [All 32 blocks](survey/assets/blocks-whole.svg). The interactive map also includes the restricted plan. The [live synthetic Workshop](REPRODUCE.md) can frame any authorised film.
 
-**Please judge two things:**
+**Questions presented at review:**
 
 1. Do neighbouring cinemas feel like one street while still reading as different places? Which view supports that judgment, or breaks it?
 2. At eye level, can you tell where the pavements join, where to cross, and which entrance belongs to the selected film? Name any misleading station or facade.
 
 **Agent inspection, not a human score:** the connector plate shows two continuous pavement edges through the change in direction. The height change is subtle. The crossing plate shows the stripes reaching the opposite pavement; the frontage plate shows a title, poster and double door together. Distant signs are not generally legible in the arrival view. The far end is sparse and has few orientation cues beyond the facade and road. These observations do not establish that the street feels cohesive, cozy or easy to navigate in motion.
 
-No feedback is stored in the notebook. P03 awaits review before P05.
+The notebook is the unchanged pre-review capture. This document records the subsequent approval.

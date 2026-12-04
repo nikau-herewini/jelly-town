@@ -1,7 +1,7 @@
 {
   "experiment": "P03",
   "overall": "PARTIAL",
-  "reason": "Technical gates passed on the fixed synthetic cases. Human street-level review is still open.",
+  "reason": "Technical gates passed and the reviewer accepted the street survey overall. Separate cohesion and orientation findings were not supplied.",
   "protocolCommit": "aaf3abe56fec1f766323689f056a4a94ec889fca",
   "measuredCommit": "18f2dae39211fab3b6b3196b245f02fbf278dfe2",
   "scope": {
@@ -94,7 +94,7 @@
     "P03_3": {
       "edits": "PASS",
       "directory": "PASS",
-      "humanCohesionAndOrientation": "NOT TESTED"
+      "humanCohesionAndOrientation": "PARTIAL"
     },
     "M02": "PARTIAL",
     "M05": "PARTIAL",
@@ -298,8 +298,10 @@
     "retainedFailure": "history/late-decode.json"
   },
   "humanReview": {
-    "status": "NOT TESTED",
-    "verdict": null
+    "status": "PARTIAL",
+    "checkpoint": "accepted overall",
+    "verdict": "LGTM",
+    "limitation": "No separate cohesion or orientation findings recorded"
   },
   "physicalHardware": {
     "status": "NOT TESTED",

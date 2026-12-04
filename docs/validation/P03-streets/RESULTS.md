@@ -1,6 +1,6 @@
 # P03 results: a connected street, not permanent addresses
 
-**Technical gates: PASS on the fixed synthetic catalogues. Human street review: NOT TESTED. Overall: PARTIAL.** The planner reached every exterior cinema stop, including all 250 in the large case. Six input/page variants reproduced the plans and buildings without consulting previous placements. Spare capacity prevented unrelated moves in the control. A full block did not: adding one film displaced eight neighbours.
+**Technical gates: PASS on the fixed synthetic catalogues. Review checkpoint: accepted overall. Detailed human evidence: PARTIAL.** The planner reached every exterior cinema stop, including all 250 in the large case. Six input/page variants reproduced the plans and buildings without consulting previous placements. Spare capacity prevented unrelated moves in the control. A full block did not: adding one film displaced eight neighbours.
 
 [Open the field notebook](survey/index.html) · [Visual plates and review questions](REVIEW.md) · [Protocol](EXPERIMENT.md) · [Run receipt](run.json) · [Failure history](HISTORY.md) · [Reproduce](REPRODUCE.md)
 
@@ -51,7 +51,7 @@ Opposing-pair padding absorbed the small add/remove. Overflow consumed a pair be
 
 **Directory and stale work: PASS.** With real construction held after its first slice, the 12-row directory was keyboard-usable, with no plan, mounted door or art request. The second selection, `film-002` / Quiet Orbit, became the active frontage when that revision completed. The 250-film run yielded 39 times. Changing to the restricted view invalidated the earlier job. No forbidden ID appeared in the directory, selection, published plan, map, mounted geometry or active art ledger. The restricted scene also remained unchanged when held **actual image decodes** for an older frontage succeeded or were made to reject. The pre-fix exception is retained as [B3-1](history/late-decode.json). Native no-WebGL fallback kept the map and keyboard directory usable.
 
-**Human review: NOT TESTED.** The [notebook](survey/index.html) has five eye-level frames, matching maps, a full-plan explorer and the edit table. Agent inspection is recorded in [REVIEW](REVIEW.md). No human verdict about street cohesion or orientation is inferred from P02.
+**Human review: accepted overall.** The [notebook](survey/index.html) has five eye-level frames, matching maps, a full-plan explorer and the edit table. Agent inspection is recorded in [REVIEW](REVIEW.md). The P03 reviewer replied "LGTM". No station-specific or separate cohesion and orientation judgments were recorded.
 
 ## Boundaries, reuse and remaining risks
 
@@ -59,4 +59,4 @@ Decision 00 is unchanged. The browser verified 46 static responses against file 
 
 Keep the pure planner, shared cheap frontage projection, signed index, physical counterexamples and revision guard as reuse candidates. Do **not** promote the full SVG directory/map, synchronous snapshot sort, per-part meshes, or local poster decode policy as a release streaming design. The graph guarantees designated routes, not arbitrary free-space walking. Before promising location stability, test a less compact expansion policy against these same churn controls, without saving placements. Keep the directory available during a rebuild.
 
-**M02: PARTIAL** (synthetic coverage and routes; human cohesion still open). **M05: PARTIAL** (space and clearance, not a movement controller). **M09: PASS for these fixed rules, inputs and runtimes**. [Regressions](regressions.json): strict types, 161 unit and 24 non-live client browser tests passed; P02 retained all 100 descriptor hashes, 201 JPEGs, ten sheets and both resource cycles. The P06 seven-file payload still has its accepted digest. **P05 and P04 remain NOT TESTED. Pause for P03 review.**
+**M02: PARTIAL** (synthetic coverage and routes; overall visual approval, not first-person navigation evidence). **M05: PARTIAL** (space and clearance, not a movement controller). **M09: PASS for these fixed rules, inputs and runtimes**. [Regressions](regressions.json): strict types, 161 unit and 24 non-live client browser tests passed; P02 retained all 100 descriptor hashes, 201 JPEGs, ten sheets and both resource cycles. The P06 seven-file payload still has its accepted digest. **P05 and P04 remain NOT TESTED.**
