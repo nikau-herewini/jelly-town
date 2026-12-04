@@ -27,7 +27,8 @@ export async function launch() {
 }
 
 function instrument({ graphics, world }) {
-  const counts = { attempts: 0, failed: 0, created: 0, callbacks: 0, draws: 0, uploads: 0, loss: 0, fullscreenChanges: 0, keys: 0, pointers: 0 };
+  const counts = { attempts: 0, failed: 0, created: 0, callbacks: 0, draws: 0, uploads: 0, loss: 0,
+    fullscreenEnter: 0, fullscreenExit: 0, lockEntries: 0, keys: 0, pointers: 0 };
   let gl, backend = 'unobserved', retained;
   const isWorld = canvas => canvas?.getAttribute('data-testid') === 'street';
   const getContext = HTMLCanvasElement.prototype.getContext;
@@ -69,7 +70,12 @@ function instrument({ graphics, world }) {
   }
   addEventListener('keydown', e => { if (e.isTrusted) counts.keys++; }, true);
   addEventListener('pointerdown', e => { if (e.isTrusted) counts.pointers++; }, true);
-  document.addEventListener('fullscreenchange', e => { if (e.isTrusted) counts.fullscreenChanges++; });
+  document.addEventListener('fullscreenchange', e => {
+    if (!e.isTrusted) return;
+    if (document.fullscreenElement?.contains(document.querySelector('video'))) counts.fullscreenEnter++;
+    else if (!document.fullscreenElement) counts.fullscreenExit++;
+  });
+  document.addEventListener('pointerlockchange', e => { if (e.isTrusted && isWorld(document.pointerLockElement)) counts.lockEntries++; });
   window.p05Observation = {
     counters: () => ({ ...counts, backend, contextHealthy: !!gl && !gl.isContextLost() }),
     lose: () => {
@@ -92,6 +98,11 @@ function instrument({ graphics, world }) {
 }
 
 const webPath = u => u.pathname.startsWith('/web/') ? u.pathname.slice(5) : null;
+const storageReads = new Set(['local.getItem.auth', 'local.getItem.other', 'session.getItem.auth', 'session.getItem.other',
+  'idb.databases', 'cache.match', 'cache.keys', 'cache.has', 'sw.getRegistrations', 'cookie.read']);
+const storageMutations = new Set(['idb.open', 'idb.deleteDatabase', 'cache.open', 'cache.delete', 'sw.register', 'opfs.getDirectory', 'cookie.write',
+  ...['local', 'session'].flatMap(store => ['setItem', 'removeItem', 'clear'].flatMap(op => ['auth', 'other'].map(keyClass => `${store}.${op}.${keyClass}`))),
+]);
 export async function app(browser, lab, graphics, options = {}) {
   const privacy = { external: 0, blockedWrites: 0, credentialDiagnostics: 0 };
   lab.checkListener();
@@ -113,7 +124,13 @@ export async function app(browser, lab, graphics, options = {}) {
       return r.continue();
     });
     await c.addInitScript(instrument, { graphics, world: [...lab.entries].filter(([, e]) => e.world).map(([f]) => f) });
-    await c.exposeBinding('p01Access', () => {});
+    // Keep counts across reloads. Only fixed operation categories may be recorded.
+    const storage = { reads: {}, mutationsOrOpens: {}, unclassified: 0 };
+    await c.exposeBinding('p01Access', (_source, kind) => {
+      const bucket = storageReads.has(kind) ? storage.reads : storageMutations.has(kind) ? storage.mutationsOrOpens : null;
+      if (bucket) bucket[kind] = (bucket[kind] ?? 0) + 1;
+      else if (kind !== 'p05-audit-barrier') storage.unclassified++;
+    });
     await c.addInitScript(storageProbe);
     const p = await c.newPage();
     p.setDefaultTimeout(10_000);
@@ -146,7 +163,12 @@ export async function app(browser, lab, graphics, options = {}) {
     const h = { p, c, log, privacy, media, infoRequests, reportRequests, scripts, responses, lab, audit: async () => {
       await log.drain();
       privacy.credentialDiagnostics = log.problem.filter(s => s === 'credential-bearing diagnostic').length;
-      const stores = await p.evaluate(() => window.p01Audit());
+      const stores = await p.evaluate(async () => {
+        const observed = await window.p01Audit();
+        await window.p01Access('p05-audit-barrier');
+        return { local: observed.local, session: observed.session, idb: observed.idb,
+          cache: observed.cache, sw: observed.sw, opfs: observed.opfs };
+      });
       const persistentKeys = stores.local + stores.session + (await c.cookies()).length;
       const clear = persistentKeys === 0 && ['idb', 'cache', 'sw', 'opfs'].every(k => stores[k] === 0);
       const requestInventory = {
@@ -154,7 +176,9 @@ export async function app(browser, lab, graphics, options = {}) {
         successfulThreeScripts: [...scripts].filter(f => lab.entries.get(f).three && responses.get(f) === 200).length,
         unknownScripts,
       };
-      return { ...privacy, ...requestInventory, persistentKeys, storesClear: clear, otherDiagnostics: log.problem.length - privacy.credentialDiagnostics };
+      return { ...privacy, ...requestInventory, persistentKeys, storesClear: clear,
+        storageAccess: { reads: { ...storage.reads }, mutationsOrOpens: { ...storage.mutationsOrOpens }, unclassified: storage.unclassified },
+        otherDiagnostics: log.problem.length - privacy.credentialDiagnostics };
     } };
     return h;
   } catch (e) { await c.close().catch(() => {}); throw e; }

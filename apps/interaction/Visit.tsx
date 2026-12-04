@@ -142,7 +142,10 @@ export function PictureHouse({ visit, leave }: { visit: Visit; leave(invalid: bo
     if (view === 'street') { directory(); return; }
     if (view !== 'details') return;
     const toStreet = origin === 'street' && ready;
-    focusNext.current = toStreet ? 'street' : selection ? 'row-' + selection : 'search';
+    // A film reached on foot may not match the last directory search. After
+    // context loss, do not try to return focus to an unmounted result row.
+    const rowVisible = current?.title.toLocaleLowerCase().includes(filter.trim().toLocaleLowerCase());
+    focusNext.current = toStreet ? 'street' : selection && rowVisible ? 'row-' + selection : 'search';
     setAlert(''); select(null); setView(toStreet ? 'street' : 'directory');
   }
   async function presentation() {

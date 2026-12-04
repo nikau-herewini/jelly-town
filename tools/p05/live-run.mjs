@@ -4,7 +4,7 @@ import { api, controlLogin, names, origin, titles } from '../p01/lab-guard.mjs';
 import { stock } from '../p01/stock.mjs';
 import { app, advance, launch, login, matchDirectory, tid, video, wait } from './live-browser.mjs';
 import { check, qualify, reason } from './live-guard.mjs';
-import { continuity, openRow, playbackMark, playControl, verifyPlayback } from './live-media.mjs';
+import { continuity, healthyContinuity, openRow, playbackMark, playControl, verifyPlayback } from './live-media.mjs';
 import { keyboardFlow } from './live-keyboard.mjs';
 import { explore, spatialDetails } from './live-street.mjs';
 
@@ -221,6 +221,10 @@ export async function run(evidence) {
       });
     }
     const direct = oracle.ids.get(directTitle), injection = { count: 0, enabled: true };
+    await get('i3-direct-healthy-return', 'real', {}, async (h, rec) => {
+      await explore(h);
+      await healthyContinuity(h, oracle.ids, direct, rec);
+    });
     await get('i3-denied', 'real', { async route(route, url) {
       if (!injection.enabled || url.pathname.toLowerCase() !== `/items/${direct.toLowerCase()}/playbackinfo` || route.request().method() !== 'POST') return false;
       injection.count++;
@@ -232,8 +236,9 @@ export async function run(evidence) {
     await get('i4-clean', 'unavailable', {}, (h, rec) => keyboardFlow(h, oracle.ids, rec, false), false);
     await get('i4-create-failure', 'create-failure', {}, (h, rec) => keyboardFlow(h, oracle.ids, rec, true), false);
     await test('privacy', async rec => {
-      check(audits.length === 6 && audits.every(a => !a.unreadable && !a.external && !a.blockedWrites && !a.credentialDiagnostics &&
-        !a.otherDiagnostics && !a.unknownScripts && a.storesClear), 'unexpected transport, script, storage or diagnostic observation');
+      check(audits.length === 7 && audits.every(a => !a.unreadable && !a.external && !a.blockedWrites && !a.credentialDiagnostics &&
+        !a.otherDiagnostics && !a.unknownScripts && a.storesClear && !a.storageAccess.unclassified &&
+        !Object.values(a.storageAccess.mutationsOrOpens).some(Boolean)), 'unexpected transport, script, storage or diagnostic observation');
       rec.verifiedAppContexts = audits.length;
     });
   } finally {

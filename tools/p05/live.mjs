@@ -3,7 +3,7 @@ import { lstatSync, mkdirSync, realpathSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 process.umask(0o077);
-const cases = Object.fromEntries(['preflight', 'stock-b', 'i3-direct', 'i3-encode', 'i3-denied', 'i3-stale-world', 'i4-clean', 'i4-create-failure', 'privacy'].map(k => [k, { status: 'BLOCKED' }]));
+const cases = Object.fromEntries(['preflight', 'stock-b', 'i3-direct', 'i3-encode', 'i3-direct-healthy-return', 'i3-denied', 'i3-stale-world', 'i4-clean', 'i4-create-failure', 'privacy'].map(k => [k, { status: 'BLOCKED' }]));
 const evidence = { protocol: 'P05', pairing: 'real-lab', utc: new Date().toISOString(), cases,
   humanKeyboardOnly: 'NOT TESTED', screenReaderBrowser: 'NOT TESTED', accessibilityVerdict: 'OPEN' };
 if (!process.env.PWDEBUG && !process.env.DEBUG && !process.env.NODE_DEBUG) {

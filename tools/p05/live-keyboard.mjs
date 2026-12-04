@@ -101,7 +101,7 @@ export async function keyboardFlow(h, ids, output, forced) {
     output.playbackStatus = await live('status', true);
     const end = await video(p);
     await p.keyboard.press('Escape');
-    output.delivery = await verifyPlayback(h, before, id, 'Transcode', { position: end.time });
+    output.delivery = await verifyPlayback(h, before, id, 'Transcode', { position: end.time, diagnostics: output.mediaCorrelation = {} });
     await tid(p, 'details').waitFor();
     await active('details', 'heading-after-player-back', ['heading'], titles[1], ' :is(h1,h2,h3)');
     await activate('back', 'back-from-details', 'directory');

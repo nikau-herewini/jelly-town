@@ -2,7 +2,8 @@ import { titles } from '../p01/lab-guard.mjs';
 import { planStreet } from '../../src/generation/streets/plan.ts';
 import { composeMovieBuilding } from '../../src/media/movie-building.ts';
 import { createWalkScene } from '../../src/interaction/index.ts';
-import { check } from './live-guard.mjs';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { check, round } from './live-guard.mjs';
 import { counters, tid, wait } from './live-browser.mjs';
 
 const shortest = a => ((a % 360) + 540) % 360 - 180;
@@ -52,7 +53,7 @@ export async function explore(h) {
   await wait(async () => { const s = await counters(p); return s.created > 0 && s.contextHealthy && s.draws > 0 && s.callbacks > 0; }, 'real opted-in street did not draw');
 }
 
-export async function spatialDetails(h, ids, id) {
+export async function spatialDetails(h, ids, id, beforeOpen) {
   const { p, log, lab } = h;
   const movies = new Map(log.pages.flatMap(batch => batch.items).filter(i => [...ids.values()].includes(i.id)).map(i => [i.id, i]));
   const serverId = lab.state.serverId;
@@ -69,10 +70,71 @@ export async function spatialDetails(h, ids, id) {
   await walkAxis(p, 'x', target.center[0]);
   const current = await pose(p), [x, y, z] = target.center;
   await aim(p, degrees(Math.atan2(x - current.x, current.z - z)), degrees(Math.atan2(y - current.y, Math.hypot(x - current.x, z - current.z))));
-  await wait(async () => (await tid(p, 'street').getAttribute('data-world-preview')) === id && await tid(p, 'preview').isVisible(), 'real dwell did not select the expected spatial door');
+  const previewReady = async () => (await tid(p, 'street').getAttribute('data-world-preview')) === id && await tid(p, 'preview').isVisible();
+  await wait(previewReady, 'real dwell did not select the expected spatial door');
   check(!await tid(p, 'details').isVisible() && !h.infoRequests.length, 'the preview activated without a deliberate input');
+  if (beforeOpen) await beforeOpen(previewReady);
   await p.keyboard.press('e');
   await tid(p, 'details').waitFor();
-  check((await tid(p, 'details').innerText()).includes(title) && await p.evaluate(() => !document.pointerLockElement), 'explicit street action did not open the matching details');
+  check((await tid(p, 'details').innerText()).includes(title), 'explicit street action did not open the matching details');
+  await wait(() => p.evaluate(() => !document.pointerLockElement), 'spatial entry did not release pointer lock');
   return { via: 'spatial-preview', action: 'E', matched: true };
+}
+
+export async function watchAndReturnToStreet(h, ids, id, play, output) {
+  const { p } = h;
+  const surface = await tid(p, 'street').elementHandle();
+  check(surface, 'missing native street canvas');
+  let forwardHeld = false;
+  const surfaceState = () => p.evaluate(original => {
+    const canvas = document.querySelector('[data-testid="street"]');
+    return { sameCanvas: original === canvas, focused: !!canvas && document.activeElement === canvas,
+      active: canvas?.dataset.worldActive === 'true', locked: !!document.pointerLockElement };
+  }, surface);
+  const poseDelta = (a, b) => ({ positionCm: round(Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z)),
+    angleDegrees: round(Math.max(Math.abs(shortest(b.yaw - a.yaw)), Math.abs(b.pitch - a.pitch))) });
+  try {
+    output.stage = 'spatial-entry-with-lock';
+    output.entry = await spatialDetails(h, ids, id, async previewReady => {
+      await tid(p, 'capture').click();
+      await wait(async () => (await surfaceState()).locked && (await counters(p)).lockEntries === 1,
+        'genuine pointer lock was not acquired', 4000);
+      await wait(previewReady, 'real dwell did not recover after pointer lock');
+      // Keep one real movement key down across E, playback, Stop and Back.
+      forwardHeld = true;
+      await p.keyboard.down('w');
+    });
+    const pausedPose = await pose(p), pausedCounters = await counters(p);
+    check(pausedCounters.contextHealthy && pausedCounters.lockEntries === 1, 'street context or pointer lock evidence missing');
+    await play();
+    output.stage = 'healthy-street-return';
+    await tid(p, 'details').waitFor();
+    await p.keyboard.press('Escape');
+    await wait(async () => { const s = await surfaceState(); return s.sameCanvas && s.focused && s.active && !s.locked; },
+      'Back did not restore focus to the original unlocked street');
+    const firstDelta = poseDelta(pausedPose, await pose(p));
+    const still = await counters(p);
+    await sleep(450);
+    const resumed = await counters(p), afterHold = poseDelta(pausedPose, await pose(p));
+    check(firstDelta.positionCm === 0 && firstDelta.angleDegrees === 0 && afterHold.positionCm === 0 && afterHold.angleDegrees === 0 &&
+      resumed.callbacks > still.callbacks && resumed.contextHealthy && resumed.created === pausedCounters.created && resumed.loss === pausedCounters.loss &&
+      resumed.lockEntries === 1 && !(await surfaceState()).locked, 'street moved, replaced its context or recaptured the pointer on return');
+    await p.keyboard.up('w');
+    forwardHeld = false;
+    const beforeTurn = await pose(p);
+    await p.keyboard.down('ArrowRight');
+    try {
+      await wait(async () => poseDelta(beforeTurn, await pose(p)).angleDegrees >= 5 && (await counters(p)).draws > resumed.draws,
+        'restored street did not render a new keyboard turn', 3500);
+    } finally { await p.keyboard.up('ArrowRight'); }
+    const turn = poseDelta(beforeTurn, await pose(p));
+    const end = await surfaceState();
+    check(end.sameCanvas && end.focused && !end.locked && (await counters(p)).lockEntries === 1 && turn.positionCm === 0,
+      'restored street lost focus, reacquired capture or retained movement');
+    output.streetReturn = { sameCanvas: true, focusRestored: true, sameContext: true, heldMovementCanceled: true,
+      displacementCm: afterHold.positionCm, automaticLockEntries: 0, turnDegrees: turn.angleDegrees };
+  } finally {
+    if (forwardHeld) await p.keyboard.up('w').catch(() => {});
+    await surface.dispose().catch(() => {});
+  }
 }
