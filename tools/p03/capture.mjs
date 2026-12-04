@@ -656,7 +656,7 @@ async function lateArtControl(page, outcome) {
     trial.after.discardedPlans = after.discarded;
     const paintDelta = after.discardedPaints - before.discardedPaints;
     check(after.epoch === before.epoch && after.discarded === before.discarded && Number.isSafeInteger(before.discardedPaints) &&
-      Number.isSafeInteger(after.discardedPaints) && (outcome === 'success' ? paintDelta > 0 : paintDelta >= 0), `${id}-discard`,
+      Number.isSafeInteger(after.discardedPaints) && paintDelta > 0, `${id}-discard`,
       'Expected a separate cancelled paint counter and no additional stale plan discard', {
         beforePaints: before.discardedPaints, afterPaints: after.discardedPaints, beforePlans: before.discarded, afterPlans: after.discarded,
       });

@@ -82,6 +82,16 @@ function overlay(message: string) {
 function failure() {
   overlay('The street view could not be drawn. The film directory remains available.');
 }
+function ownsView(ticket: number, stamp: number) {
+  return !closed && epoch === ticket && paint === stamp;
+}
+function present(action: Promise<void>) {
+  const ticket = epoch,
+    stamp = paint;
+  void action.catch(() => {
+    if (ownsView(ticket, stamp)) failure();
+  });
+}
 function pickInfo() {
   const row = selected ? rows.get(selected) : undefined,
     p = published?.parcels.find((l) => l.key === selected);
@@ -107,7 +117,7 @@ function updateMap() {
   }
   const p = published.parcels.find((l) => l.key === selected);
   const route = paintMap(map, published, p, pose, whole, grid, (k) => {
-    void select(k).catch(failure);
+    present(select(k));
   });
   text('route', p ? `${route.toFixed(1)} m from arrival` : '—');
   text('map-note', whole ? 'FULL EXTENT · SCROLL TO EXPLORE' : 'STATION DETAIL');
@@ -152,7 +162,7 @@ async function draw(plan: StreetPlan, stamp: number, ticket: number, mode: Stati
         return { parcel, building: composeBuilding(row.input, parcel.plot), poster: await imageFor(row) };
       }),
     );
-    if (closed || ticket !== epoch || stamp !== paint) {
+    if (!ownsView(ticket, stamp)) {
       discardedPaints++;
       return;
     }
@@ -182,7 +192,13 @@ async function draw(plan: StreetPlan, stamp: number, ticket: number, mode: Stati
 }
 function requestDraw() {
   if (!candidate) return Promise.resolve();
-  lastDraw = draw(candidate, ++paint, epoch, desired);
+  const stamp = ++paint,
+    ticket = epoch;
+  lastDraw = draw(candidate, stamp, ticket, desired).catch((error) => {
+    // Late failures have no more authority to replace the current view than late successes.
+    if (ownsView(ticket, stamp)) throw error;
+    discardedPaints++;
+  });
   return lastDraw;
 }
 async function select(key: string) {
@@ -251,6 +267,7 @@ async function load(name: FixtureName, options: { hold?: boolean } = {}) {
       }
       candidate = step.value;
       await requestDraw();
+      if (ticket !== epoch || closed) return;
       let frame: Promise<void>;
       do {
         frame = lastDraw;
@@ -285,14 +302,14 @@ function environment() {
 }
 for (const name of names) selector.add(new Option(labels[name], name));
 selector.addEventListener('change', () => {
-  void load(selector.value as FixtureName).catch(failure);
+  present(load(selector.value as FixtureName));
 });
 catalogue.addEventListener('change', () => {
-  void select(catalogue.value).catch(failure);
+  present(select(catalogue.value));
 });
 for (const b of buttons)
   b.addEventListener('click', () => {
-    void changeStation(b.dataset.station as StationName).catch(failure);
+    present(changeStation(b.dataset.station as StationName));
   });
 $('extent').addEventListener('click', () => {
   whole = !whole;
@@ -315,7 +332,7 @@ canvas.addEventListener('webglcontextlost', () => {
 });
 canvas.addEventListener('webglcontextrestored', () => {
   lost = false;
-  void requestDraw().catch(failure);
+  present(requestDraw());
 });
 const ready = load('short');
 Object.assign(window, {
