@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
         for (const entry of Object.values(bundle)) {
           if (entry.type !== 'chunk') continue;
           const ids = Object.keys(entry.modules);
-          if (ids.some(id => /\/(?:apps\/workshop|tests|tools\/p01|node_modules\/(?:three|@playwright|vitest))\//.test(id))) {
+          if (ids.some(id => /\/(?:apps\/workshop|docs\/validation|tests|tools|src\/(?:rendering|generation)|node_modules\/(?:three|@playwright|vitest))\//.test(id))) {
             this.error('Non-client module in the validation build');
           }
           chunks.push({

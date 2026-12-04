@@ -7,6 +7,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:client": "vite build",
+    "build:street-workshop": "vite build --config vite.street.config.ts",
+    "test:p03:node": "node tools/p03/batch.ts",
+    "test:p03:browser": "node tools/p03/capture.mjs",
+    "test:p03": "npm run test:p03:node && npm run build:street-workshop && npm run test:p03:browser",
     "build:workshop": "vite build --config vite.workshop.config.ts",
     "test:p02:node": "node tools/p02/posters.mjs && node tools/p02/batch.ts && node tools/p02/family-isolation.ts",
     "test:p02:browser": "node tools/p02/capture.mjs",
