@@ -1,0 +1,62 @@
+[
+  {
+    "file": "assets/street-BCDK6PZN.js",
+    "modules": [
+      "apps/workshop/fixtures/art-manifest.ts",
+      "apps/workshop/fixtures/art/art-deco-1.png?url",
+      "apps/workshop/fixtures/art/art-deco-2.png?url",
+      "apps/workshop/fixtures/art/art-deco-3.png?url",
+      "apps/workshop/fixtures/art/art-deco-4.png?url",
+      "apps/workshop/fixtures/art/futuristic-1.png?url",
+      "apps/workshop/fixtures/art/futuristic-2.png?url",
+      "apps/workshop/fixtures/art/futuristic-3.png?url",
+      "apps/workshop/fixtures/art/futuristic-4.png?url",
+      "apps/workshop/fixtures/art/gothic-1.png?url",
+      "apps/workshop/fixtures/art/gothic-2.png?url",
+      "apps/workshop/fixtures/art/gothic-3.png?url",
+      "apps/workshop/fixtures/art/gothic-4.png?url",
+      "apps/workshop/fixtures/art/industrial-1.png?url",
+      "apps/workshop/fixtures/art/industrial-2.png?url",
+      "apps/workshop/fixtures/art/industrial-3.png?url",
+      "apps/workshop/fixtures/art/industrial-4.png?url",
+      "apps/workshop/fixtures/art/storybook-cottage-1.png?url",
+      "apps/workshop/fixtures/art/storybook-cottage-2.png?url",
+      "apps/workshop/fixtures/art/storybook-cottage-3.png?url",
+      "apps/workshop/fixtures/art/storybook-cottage-4.png?url",
+      "apps/workshop/fixtures/cases.ts",
+      "apps/workshop/fixtures/streets.ts",
+      "apps/workshop/street-map.ts",
+      "apps/workshop/street-stations.ts",
+      "apps/workshop/street.css",
+      "apps/workshop/street.html",
+      "apps/workshop/street.ts",
+      "apps/workshop/workshop.css",
+      "src/generation/buildings/compose.ts",
+      "src/generation/buildings/families/art-deco.ts",
+      "src/generation/buildings/families/assembly.ts",
+      "src/generation/buildings/families/futuristic.ts",
+      "src/generation/buildings/families/gothic.ts",
+      "src/generation/buildings/families/index.ts",
+      "src/generation/buildings/families/industrial.ts",
+      "src/generation/buildings/families/storybook-cottage.ts",
+      "src/generation/buildings/frontage.ts",
+      "src/generation/buildings/palette.ts",
+      "src/generation/buildings/samples.ts",
+      "src/generation/buildings/types.ts",
+      "src/generation/streets/plan.ts",
+      "src/generation/streets/regions.ts",
+      "src/generation/streets/types.ts",
+      "src/rendering/building-preview/decals.ts",
+      "src/rendering/building-preview/primitives.ts",
+      "src/rendering/street-preview/ground.ts",
+      "src/rendering/street-preview/index.ts"
+    ]
+  },
+  {
+    "file": "assets/street-engine-B8u5CYFW.js",
+    "modules": [
+      "node_modules/three/build/three.core.js",
+      "node_modules/three/build/three.module.js"
+    ]
+  }
+]

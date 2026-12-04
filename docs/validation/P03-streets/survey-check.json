@@ -1,0 +1,106 @@
+{
+  "pass": true,
+  "views": [
+    {
+      "photos": 5,
+      "maps": 7,
+      "frame": 390,
+      "scroll": 390,
+      "contexts": 0,
+      "errors": 0
+    },
+    {
+      "photos": 5,
+      "maps": 7,
+      "frame": 1440,
+      "scroll": 1440,
+      "contexts": 0,
+      "errors": 0
+    }
+  ],
+  "chromium": "156.0.8078.108",
+  "network": {
+    "responses": {
+      "index.html": {
+        "count": 2,
+        "bytes": 124172,
+        "sha256": "2929686411eb159ab8180819b3966df6010247a8689c0e8ef94ec2825fd3afc4"
+      },
+      "assets/short-arrival.jpg": {
+        "count": 2,
+        "bytes": 26917,
+        "sha256": "13a24bbe1fbb98760aaf46de57d1e96fa39f447c9fce8412122715a6897522f2"
+      },
+      "assets/short-arrival.svg": {
+        "count": 2,
+        "bytes": 8182,
+        "sha256": "cf8d0d250cff95e9b133f64d7484b65817534cee09a23f86291eed1e3f7a7088"
+      },
+      "assets/blocks-connector.jpg": {
+        "count": 2,
+        "bytes": 38941,
+        "sha256": "5ad23919a2c41259fffb54d9c51e98856d67dcb67ec0e1cadf5a6e6dcfc067b2"
+      },
+      "assets/blocks-connector.svg": {
+        "count": 2,
+        "bytes": 152345,
+        "sha256": "ea3e28caede3f39fc0e52126b4f39272e81c559e0cb0922410a05e86d9f72bc4"
+      },
+      "assets/blocks-far.svg": {
+        "count": 2,
+        "bytes": 152355,
+        "sha256": "c2bb57928dfe5ef0c9ac951715388e249d09ae91ae67d775fa0e6d1a42e27ef5"
+      },
+      "assets/blocks-far.jpg": {
+        "count": 2,
+        "bytes": 29148,
+        "sha256": "0047955d287eba0a6e7dd5f87ab12cf62d5f9928850694d191c6cfcaa2ca9970"
+      },
+      "assets/short-frontage.jpg": {
+        "count": 2,
+        "bytes": 33390,
+        "sha256": "51b7ebceb3beee494cf5bc0d08414a0205cf812865b282591a08ffaab7c55c8c"
+      },
+      "assets/short-frontage.svg": {
+        "count": 2,
+        "bytes": 8193,
+        "sha256": "07ecc38f8cc744fbf6358aca662b82587398a800fcda67dd374061192597055e"
+      },
+      "assets/blocks-crossing.jpg": {
+        "count": 2,
+        "bytes": 39665,
+        "sha256": "30a3c06c815d777dd9ee1a882d7db08d7afd6e117cf6f2cb5559f2ddc01689ef"
+      },
+      "assets/blocks-crossing.svg": {
+        "count": 2,
+        "bytes": 152355,
+        "sha256": "aa92f9d7a051f3e4652923d11b7610087f02f940c436d78fec29db23a5d1efdb"
+      },
+      "assets/short-whole.svg": {
+        "count": 2,
+        "bytes": 8181,
+        "sha256": "cbb14bdbfd14719315ab498033cfad0cc30373ebbe844e30fe5405b8216dd5af"
+      },
+      "assets/blocks-whole.svg": {
+        "count": 2,
+        "bytes": 152356,
+        "sha256": "62638fd17b0900ddc01d1acd5b1e9d696c1579cff12fde6e9a1cd30888be9a15"
+      }
+    },
+    "blockedRequests": 0,
+    "blockedSockets": 0,
+    "failedStaticRequests": 0
+  },
+  "storageCalls": {},
+  "storage": {
+    "calls": {},
+    "local": 0,
+    "authFields": [],
+    "session": 0,
+    "idb": 0,
+    "cache": 0,
+    "sw": 0,
+    "opfs": 0,
+    "cookies": 0
+  }
+}

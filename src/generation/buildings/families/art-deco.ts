@@ -1,3 +1,4 @@
+import { selectFrontage } from '../frontage.ts';
 import type { Form, FormContext, Part } from '../types.ts';
 import { Assembly, bays, top, wingWidth } from './assembly.ts';
 
@@ -13,14 +14,13 @@ function crown(a: Assembly, host: Part, id: string, w: number, h: number, d: num
 
 export function artDeco(ctx: FormContext): Form {
   const a = new Assembly();
-  const choice = ctx.sample('composition', 3);
-  const x = [-76, -184, 0][choice];
+  const { choice, x, door } = selectFrontage('art-deco', ctx.sample);
   const storey = [-24, 0, 34, 68, 106][ctx.sample('clerestory-rise', 5)];
   const crownOrder = ctx.sample('crown-order', 7);
   const wingOrder = ctx.sample('pavilion-order', 11);
   const rhythm = 3 + ctx.sample('clerestory-bays', 5);
   const height = [714, 598, 570][choice] + storey;
-  const hall = a.ground('theatre', x, -226, 632, height, 890);
+  const hall = a.ground('theatre', x, door.at[2], 632, height, 890);
   const mode = ['Crown tower', 'Cascade pavilion', 'Twin pylons'][choice];
   const tallWing = (id: string, side: number, nominal: number, y: number, z: number, d: number) => {
     const edge = x + side * hall.size[0] / 2;
@@ -60,7 +60,6 @@ export function artDeco(ctx: FormContext): Form {
     }
   }
 
-  const door = x + 16;
   const poster = x - 202;
   a.window(hall, 'vestibule-glass', [x + 222, 70, 108, 168], { divisions: 2, trim: 'metal' });
   const canopy = a.face(hall, 'marquee-canopy', 'metal', [x, 282, 580, 24], 98);
@@ -76,5 +75,5 @@ export function artDeco(ctx: FormContext): Form {
     a.window(hall, `clerestory-${i}`, [x + dx, 451, interval - 34, height - 491], { trim: 'metal' });
   }
   if (choice === 0) a.window(hall, 'return-windows', [-294, 438, 104, 178], { face: 'right', trim: 'metal', divisions: 2 });
-  return a.identity(mode, hall, [door, 0, 176, 238], [poster, 44, 144, 204], [x, 324, 508, 98], 'trim', 12);
+  return a.identity(mode, hall, door, [poster, 44, 144, 204], [x, 324, 508, 98], 'trim', 12);
 }

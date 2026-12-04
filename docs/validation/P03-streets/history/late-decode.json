@@ -1,0 +1,189 @@
+{
+  "source": {
+    "head": "c8e7c42af10b7e3b627432f98730efcb9e1f622e",
+    "dirty": false
+  },
+  "run": 3,
+  "status": "FAIL",
+  "rawRecordSha256": "b4d27f8ee2fe7662c1ade4f00f0481f52c578dd8298f88a8b3f88377e3c07939",
+  "failures": [
+    {
+      "id": "B3-1",
+      "test": "late-art-rejected-exception",
+      "rule": "Old artwork exception escaped the stale draw",
+      "originalReleaseResolved": false,
+      "joinedReleaseResolved": false,
+      "uncaughtErrors": 0,
+      "unhandledRejections": 0
+    }
+  ],
+  "lateArt": {
+    "scope": "Supplemental synthetic controls, not real authorisation; the rejection is injected after a real successful decode, not a natural network fault",
+    "cases": {
+      "late-art-success": {
+        "id": "late-art-success",
+        "outcome": "success",
+        "key": "[\"p03-studio\",\"film-007\"]",
+        "inFlight": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": false,
+          "epoch": 8,
+          "requestedKey": true
+        },
+        "heldAcrossSwitch": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": true
+        },
+        "before": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 0,
+          "discardedPlans": 1
+        },
+        "observed": {
+          "samples": 2,
+          "invalidSamples": 0,
+          "badStateSamples": 0,
+          "outside": [],
+          "breachedDescriptors": [],
+          "overlayChanges": 0,
+          "uncaughtErrors": 0,
+          "unhandledRejections": 0,
+          "joinedReleaseResolved": true,
+          "originalReleaseResolved": true
+        },
+        "completed": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        },
+        "after": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 1,
+          "discardedPlans": 1
+        },
+        "cleanup": {
+          "installed": true,
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        }
+      },
+      "late-art-rejected": {
+        "id": "late-art-rejected",
+        "outcome": "rejected",
+        "key": "[\"p03-studio\",\"film-007\"]",
+        "inFlight": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": false,
+          "epoch": 10,
+          "requestedKey": true
+        },
+        "heldAcrossSwitch": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 0,
+          "unblocked": false,
+          "releaseFinished": false,
+          "restored": true
+        },
+        "before": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 1,
+          "discardedPlans": 1
+        },
+        "observed": {
+          "samples": 2,
+          "invalidSamples": 0,
+          "badStateSamples": 0,
+          "outside": [],
+          "breachedDescriptors": [],
+          "overlayChanges": 0,
+          "uncaughtErrors": 0,
+          "unhandledRejections": 0,
+          "joinedReleaseResolved": false,
+          "originalReleaseResolved": false
+        },
+        "completed": {
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 1,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        },
+        "after": {
+          "pixelsSha256": "f4f2cbbcae9cad7b6ce010ee780d60b7ef6dfb44ca5b4d96e7f16c117d08533f",
+          "mapSha256": "96ef48093dc24455114cc95db48b322438f712289656d4f9ec10b7c11fd09851",
+          "overlayHidden": true,
+          "overlaySha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mountedAnchorsSha256": "5c80535c62771f5ddf65c6b9807f88a47a2bf605ef4680bd749af6edbbf6045c",
+          "mapAnchorsSha256": "da775e7829f7d03bf1254d2cd5a9954073f33619dba355e4a773f0791acb0a9b",
+          "selected": "[\"p03-studio\",\"film-001\"]",
+          "planKeySetSha256": "33ef0192bbafa34c1df340ee8e421adc5f2fbbeb868d07134882a37379374429",
+          "requestedArtSetSha256": "7b8b9cff037ff45726baa3de16329c40c94642389812fc5efb4d02abafaa30e1",
+          "discardedPaints": 1,
+          "discardedPlans": 1
+        },
+        "cleanup": {
+          "installed": true,
+          "calls": 4,
+          "decoded": 4,
+          "failed": 0,
+          "injected": 1,
+          "unblocked": true,
+          "releaseFinished": true,
+          "restored": true
+        }
+      }
+    }
+  }
+}

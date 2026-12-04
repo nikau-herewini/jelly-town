@@ -1,3 +1,4 @@
+import { selectFrontage } from '../frontage.ts';
 import type { Form, FormContext, Part } from '../types.ts';
 import { Assembly, front, top, wingWidth } from './assembly.ts';
 
@@ -35,14 +36,13 @@ function spire(a: Assembly, wall: Part, id: string, h: number): void {
 
 export function gothic(ctx: FormContext): Form {
   const a = new Assembly();
-  const choice = ctx.sample('composition', 3);
-  const x = [-128, 0, -96][choice];
+  const { choice, x, hand, door } = selectFrontage('gothic', ctx.sample);
   const span = ctx.sample('chapel-span', 11);
   const pitch = ctx.sample('ridge-pitch', 7);
   const elevation = ctx.sample('nave-elevation', 5) * 20;
   const rhythm = ctx.sample('lancet-layout', 5);
   const height = [613, 594, 646][choice] + elevation;
-  const hall = a.ground('nave', x, -227, 620, height, [928, 970, 876][choice]);
+  const hall = a.ground('nave', x, door.at[2], 620, height, [928, 970, 876][choice]);
   const mode = ['Nave and bell tower', 'Twin spires', 'Chapter hall and side chapel'][choice];
   const wing = (id: string, side: number, nominal: number, y: number, z: number, d: number, inset = 0) => {
     const edge = x + side * hall.size[0] / 2;
@@ -71,20 +71,18 @@ export function gothic(ctx: FormContext): Form {
     a.above(side, 'chapel-pitch', 'pointed', 'roof', [side.size[0] - 6, 376 + pitch * 33, 842]);
   }
 
-  const hand = choice === 2 ? -1 : 1;
-  const door = x + hand * 10;
   for (const dx of [174, 248]) lancet(a, hall, `aisle-light-${dx}`, x + hand * dx, 78, 36, 151);
   const tracery = [[-190, 0, 190], [-192, -61, 61, 192], [-216, -108, 0, 108, 216], [-128, 0, 128], [-183, -77, 77, 183]][rhythm];
   for (const dx of tracery) {
     const archDrop = dx === 0 ? 0 : 15;
     lancet(a, hall, `gallery-lancet-${dx}`, x + dx, 465, dx === 0 ? 90 : 48, height - 489 - archDrop);
   }
-  a.face(hall, 'entry-crown', 'stone', [door, 258, 194, 61], 28, 'front', 'pointed');
+  a.face(hall, 'entry-crown', 'stone', [door.at[0], 258, 194, 61], 28, 'front', 'pointed');
   for (const s of [-1, 1]) {
     a.face(hall, `nave-pier-${s}`, 'stone', [x + s * 298, 0, 22, 295], 50);
     for (let n = 0; n < 3; n++) {
       a.face(hall, `quoin-${s}-${n}`, 'stone', [x + s * (288 - (n % 2) * 5), 351 + 68 * n, 32 + 16 * (n % 2), 32], 18);
     }
   }
-  return a.identity(mode, hall, [door, 0, 168, 242], [x - hand * 200, 40, 148, 214], [x, 345, 492, 88], 'stone', 12);
+  return a.identity(mode, hall, door, [x - hand * 200, 40, 148, 214], [x, 345, 492, 88], 'stone', 12);
 }

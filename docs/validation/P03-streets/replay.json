@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "revision": "18f2dae39211fab3b6b3196b245f02fbf278dfe2",
+  "lockedOfflineInstall": true,
+  "cleanSource": true,
+  "fullNodeRecordSha256": "0d7422ac46e7c023b91cbf71a5c4580880014c13f1ec01b65653d3f00db3cdab",
+  "browserReplaySha256": "36bed71a8054ede1250decb3f31d2bfd21b458aba35fb76f17673e3ab0affd26",
+  "sameRunner": true,
+  "exactPlans": 5,
+  "allPerKeyDescriptorInventories": true,
+  "editRecordsIdentical": true,
+  "exactJpegs": 5,
+  "exactSvgs": 10,
+  "allMeasuredThresholdsIdentical": true,
+  "lateArtFingerprintsIdentical": true,
+  "resourceCountCyclesIdentical": 2,
+  "reviewWidths": [
+    390,
+    1440
+  ],
+  "limitation": "Browser timing, run history, notebook provenance and therefore whole browser/report hashes need not repeat."
+}
