@@ -4,10 +4,15 @@ import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { requireLab, titles } from './lab-guard.mjs';
-const root = requireLab(), media = join(root,'media');
+const root = requireLab(), staged = process.argv[4] === '--stage';
+const media = join(root, staged ? 'staged-media' : 'media');
 const [ffmpeg, ffprobe] = process.argv.slice(2);
 if (!ffmpeg || !ffprobe) throw Error('Usage: node tools/p01/fixtures.mjs FFMPEG FFPROBE');
 process.umask(0o077);
+if (staged) {
+  mkdirSync(join(root, 'media'), { recursive: true });
+  for (const group of ['Shared', 'Restricted', 'Empty']) mkdirSync(join(root, 'media', group));
+}
 mkdirSync(media,{recursive:true});
 for (const name of ['Shared','Restricted','Empty']) mkdirSync(join(media,name));
 const folder = i => join(media,i===3?'Restricted':'Shared',titles[i]);

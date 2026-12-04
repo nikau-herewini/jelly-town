@@ -1,5 +1,5 @@
 // One-shot setup for the private synthetic lab only. Never accepts a server URL or existing login.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, realpathSync, readdirSync, renameSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
@@ -28,6 +28,18 @@ try {
     const allowed=(role==='a'?['Shared','Restricted']:role==='b'?['Shared']:['Empty']).map(n=>folders.find(f=>f.Name==='P01 '+n+' Library')?.ItemId);
     if (allowed.includes(undefined) || u.Policy.IsAdministrator) throw Error('Unexpected user or library.');
     await post(`/Users/${u.Id}/Policy`,{...u.Policy,EnableAllFolders:false,EnabledFolders:allowed,EnableVideoPlaybackTranscoding:true,EnableAudioPlaybackTranscoding:true},token);
+  }
+  // Optional fresh-lab sequence: finish every restricted account before scanning any film.
+  if (process.argv[2] === '--publish-staged') {
+    for (const group of ['Shared', 'Restricted', 'Empty']) {
+      const dest = join(dir, 'media', group), source = join(dir, 'staged-media', group);
+      const expected = group === 'Shared' ? titles.slice(0, 3) : group === 'Restricted' ? titles.slice(3) : [];
+      if (realpathSync(dest) !== dest || realpathSync(source) !== source || readdirSync(dest).length ||
+          readdirSync(source).length !== expected.length || expected.some(t => realpathSync(join(source, t)) !== join(source, t))) {
+        throw Error('Unexpected staged lab contents.');
+      }
+      for (const title of expected) renameSync(join(source, title), join(dest, title));
+    }
   }
   await post('/Library/Refresh',undefined,token);
   let verified=false;

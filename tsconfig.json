@@ -25,6 +25,8 @@
     "vite.config.ts",
     "vite.workshop.config.ts",
     "vite.street.config.ts",
+    "vite.interaction.config.ts",
+    "tools/p05/**/*.ts",
     "tools/p03/**/*.ts",
     "tools/p02/**/*.ts",
     "vitest.config.ts"
