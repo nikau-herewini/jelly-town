@@ -164,6 +164,8 @@ async function runTrial(browser, server, build, config, trial, output) {
     step = 'back';
     await id('back').click();
     await id('details').waitFor({ state: 'hidden' });
+    await page.waitForFunction(want => document.activeElement?.dataset?.itemId === want, lastId);
+    check('Back from filtered last title focused its actual row', await result.evaluate(el => el === document.activeElement));
     step = 'title search';
     ensure(!!title?.trim(), 'empty-title');
     await id('search').fill(title);
@@ -182,10 +184,23 @@ async function runTrial(browser, server, build, config, trial, output) {
     check('Back restored browse and clearing search restored original results', beforeStreet.independent.actions.back === 1 &&
       beforeStreet.independent.rows === browse.independent.rows && beforeStreet.independent.maxRows <= 24 && beforeStreet.app.maxRows <= 24 &&
       await rows.first().getAttribute('data-item-id') === 'movie-00001');
+    step = 'interior film';
+    const middle = rows.filter({ hasText: 'movie-00013' });
+    await middle.click();
+    await page.waitForFunction(() => Number.isFinite(window.__p04Witness.marks.interiorPanel) && window.p04Report.lastPanelId === 'movie-00013');
+    // Let the app's independent two-paint measurement commit for this selection.
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const interior = await checkpoint('interior');
+    check('interior cached film opened without a spatial jump', interior.independent.actions.interiorPanel === 1 &&
+      await id('details').isVisible() && await id('details').locator('#card-id').textContent() === 'movie-00013' &&
+      (await id('details').locator('#card-summary').textContent()).length >= 40);
+    await id('back').click();
+    await page.waitForFunction(() => document.activeElement?.dataset?.itemId === 'movie-00013');
+    check('Back from interior film focused its actual row', await middle.evaluate(el => el === document.activeElement) && await id('details').isHidden());
     const eager = currentRequests();
     check('no Three, GL, poster or reel activity before real opt-in', eager.length > 0 && transport.outside === 0 &&
       eager.every(request => !build.assets.get(request.file)?.record.three && !/\.(?:png|mp4)$/.test(request.file ?? '')) &&
-      beforeStreet.independent.glRequests === 0 && beforeStreet.independent.offscreenAttempts === 0 && beforeStreet.independent.bitmapsStarted === 0);
+      interior.independent.glRequests === 0 && interior.independent.offscreenAttempts === 0 && interior.independent.bitmapsStarted === 0);
     step = 'opt-in';
     await id('street-open').click();
     const street = await move('street');
@@ -195,11 +210,11 @@ async function runTrial(browser, server, build, config, trial, output) {
     const app = paintedStreet.app;
     const marks = observer.marks;
     trial.clocks = { independent: { browseMs: marks.browse, streetFromOptInMs: marks.street, streetMs: marks.streetClickAt + marks.street,
-      idSearchMs: marks.search, titleSearchMs: marks.titleSearch, panelMs: marks.panel },
+      idSearchMs: marks.search, titleSearchMs: marks.titleSearch, panelMs: marks.panel, interiorPanelMs: marks.interiorPanel },
       application: { browseMs: app.browseMs, streetFromOptInMs: app.streetFromOptInMs, streetMs: app.streetMs,
-        idSearchMs: search.app.queryMeasurements.at(-1)?.ms, titleSearchMs: titleSearch.app.queryMeasurements.at(-1)?.ms, panelMs: app.panelMs } };
+        idSearchMs: search.app.queryMeasurements.at(-1)?.ms, titleSearchMs: titleSearch.app.queryMeasurements.at(-1)?.ms, panelMs: panel.app.panelMs, interiorPanelMs: interior.app.panelMs } };
     for (const [clock, cap, inclusive] of [['browseMs', 30000, true], ['streetFromOptInMs', 30000, true], ['streetMs', 30000, true],
-      ['idSearchMs', 300, false], ['titleSearchMs', 300, false], ['panelMs', 200, false]]) {
+      ['idSearchMs', 300, false], ['titleSearchMs', 300, false], ['panelMs', 200, false], ['interiorPanelMs', 200, false]]) {
       const target = value => Number.isFinite(value) && value > 0 && (inclusive ? value <= cap : value < cap);
       check(`${clock}: separate application and independent paint clocks against target`, target(trial.clocks.independent[clock]) &&
         target(trial.clocks.application[clock]), { independent: trial.clocks.independent[clock], application: trial.clocks.application[clock], targetMs: cap });

@@ -65,7 +65,7 @@ function instruments({ size, files }) {
     bitmapsDone: 0, bitmapsFailed: 0, bitmapsClosed: 0, bitmapsOpen: 0, bitmapsPeak: 0, jobsPeak: 0, frames: 0,
     maxRows: 0, errors: 0, rejections: 0, cspViolations: 0, offscreenAttempts: 0 };
   const marks = {};
-  const actions = { search: 0, titleSearch: 0, panel: 0, back: 0, street: 0, route: 0, presentation: 0 };
+  const actions = { search: 0, titleSearch: 0, panel: 0, interiorPanel: 0, back: 0, street: 0, route: 0, presentation: 0 };
   let gl, camera, canvas, program, batchProgram, visibilityArmed = false;
   const allowedFiles = new Set(files);
   const visibility = [], stationEvents = [], presentation = { samples: [] };
@@ -102,9 +102,10 @@ function instruments({ size, files }) {
   document.addEventListener('click', event => {
     if (!event.isTrusted) return;
     const node = event.target.closest?.('[data-testid], button[data-item-id]');
-    if (node?.dataset.itemId === selected) {
-      actions.panel++;
-      paint('panel', () => shown(test('details')) && shown(test('back')), performance.now());
+    if (node?.dataset.itemId === selected || node?.dataset.itemId === 'movie-00013') {
+      const key = node.dataset.itemId === selected ? 'panel' : 'interiorPanel';
+      actions[key]++;
+      paint(key, () => shown(test('details')) && shown(test('back')) && document.getElementById('card-id')?.textContent === node.dataset.itemId, performance.now());
     }
     if (node === test('back')) actions.back++;
     if (node === test('street-open')) {
@@ -244,7 +245,7 @@ function instruments({ size, files }) {
       const observedGL = gl && !gl.isContextLost() ? { webgl2: gl instanceof WebGL2RenderingContext,
         version: gl.getParameter(gl.VERSION), vendor: debug ? gl.getParameter(debug.UNMASKED_VENDOR_WEBGL) : null,
         renderer: debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : null, drawingBuffer: [gl.drawingBufferWidth, gl.drawingBufferHeight],
-        canvas: [canvas.width, canvas.height], attached: canvas.isConnected } : null;
+        canvas: [canvas.width, canvas.height], cssSize: [canvas.getBoundingClientRect().width, canvas.getBoundingClientRect().height], attached: canvas.isConnected } : null;
       return { ...stats, inFlightBitmaps: stats.bitmapsStarted - stats.bitmapsDone - stats.bitmapsFailed, camera, gl: observedGL,
         viewport: [innerWidth, innerHeight], dpr: devicePixelRatio, focused: document.hasFocus(), visible: document.visibilityState === 'visible',
         fullscreen: !!document.fullscreenElement, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -329,7 +330,7 @@ export async function residual(run) {
 export function qualifyGL(independent, headed, metadata) {
   const gl = independent.gl;
   const dimensions = independent.viewport.join(',') === '1280,720' && independent.dpr === 1 &&
-    sameDrawSize(gl?.drawingBuffer) && sameDrawSize(gl?.canvas) && !independent.reduced;
+    sameDrawSize(gl?.drawingBuffer) && sameDrawSize(gl?.canvas) && sameDrawSize(gl?.cssSize) && !independent.reduced;
   const usingSoftware = !!gl?.renderer && (software.test(gl.renderer) || microsoftSoftwareDevice.test(gl.renderer));
   const genuine = !!gl?.renderer && gl.renderer !== '[redacted]' && !!gl.vendor && gl.vendor !== '[redacted]' &&
     !usingSoftware && /\b(?:Intel|AMD|Radeon|Apple|Qualcomm|Adreno|Mali|ARM)\b/i.test(gl.renderer);
