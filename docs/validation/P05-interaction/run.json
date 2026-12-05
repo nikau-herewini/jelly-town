@@ -1,7 +1,7 @@
 {
   "experiment": "P05",
   "overall": "PARTIAL",
-  "reason": "Technical gates passed on the declared pairing. Integrated visual review, a human keyboard-only task and a named screen reader/browser remain open.",
+  "reason": "Technical gates passed on the declared pairing. The integrated interface was accepted at visual review. A human keyboard-only task and a named screen reader/browser remain untested.",
   "protocolCommit": "9719f1e23d552590fe955ff2f790d678160cf0b5",
   "cameraAndFixtureCommit": "f8b7265b0cce3ea0452bd64aedcfff4ca9de781e",
   "finalRealObserverCommit": "d4e900cb420c3e62730ac6a514ba5b2fe1c4915d",
@@ -46,8 +46,8 @@
     },
     "I5": {
       "sixCapturesAndReviewAid": "PASS",
-      "humanVisualReview": "NOT TESTED",
-      "overall": "PARTIAL"
+      "humanVisualReview": "PASS",
+      "overall": "PASS"
     }
   },
   "measuredCommands": [
@@ -271,6 +271,8 @@
   },
   "review": {
     "artifact": "p05-at-the-cinema-door",
+    "humanVerdict": "LGTM",
+    "verdictScope": "Overall visual approval of the combined street and film panel; no separate ratings or human input observations.",
     "images": "plates/",
     "scope": "Static contact sheet and optional isolated keyboard rehearsal with an original local leader. No real server or human verdict in the rehearsal test."
   },

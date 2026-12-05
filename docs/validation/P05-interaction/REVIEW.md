@@ -1,6 +1,6 @@
 # At the cinema door | review card
 
-**Human verdict: pending.** These are six browser captures of the integrated P05 street and film controls. They are not a video of a physical input device or a screen-reader transcript.
+**Human verdict: accepted overall.** The reviewer replied "LGTM" when asked for pass or rework on the combined street and film panel. No individual ratings or input-device observations were supplied. These are six browser captures of the integrated P05 street and film controls. They are not a video of a physical input device or a screen-reader transcript.
 
 | Moment | Normal | Reduced motion |
 |---|---|---|
@@ -12,7 +12,7 @@ The source is the captured 1280 x 800 viewport, not a design mock. Open a plate 
 
 **Agent inspection, not a human verdict:** the arrival frame clips the left edge of the near marquee and poster. At the door the upright ticket poster and entrance are recognisable; the lower-left preview supplies the full title without covering the door. In details the right-hand ticket leaves the street visible and outlines the focused full title. The small framed poster in the ticket is a thumbnail, not a substitute for the title text. These are observations about the supplied plates, not measured contrast ratios or a comfort rating.
 
-## What to judge
+## Questions presented at review
 
 1. From the street view, can you find the approach and entrance? Can you distinguish the facade and pavement in this light?
 2. Is the title identifiable at a useful distance? Is the poster recognisable, and is the full title available at the door and in details? Name any obscured text.

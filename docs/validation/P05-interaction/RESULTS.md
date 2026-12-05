@@ -50,9 +50,9 @@ Inventory was built from actual module membership, not just filenames. The brows
 
 **Human keyboard-only user: NOT TESTED. Named screen reader/browser: NOT TESTED.** A browser AX tree does not speak. The review aid offers an optional rehearsal with the actual DOM/player and a tiny original local film, without credentials or a server. It is not another real-server measurement or a WCAG claim.
 
-## I5: integrated review — PARTIAL, human verdict pending
+## I5: integrated review — PASS for the combined interface
 
-Six full-viewport captures pair the same eye-level route, intentional preview and open details under normal and reduced settings. See the [review sheet, scope and prompts](REVIEW.md). These are built UI + actual street captures, not isolated P02 renders. No human verdict is inferred from collecting or inspecting the images.
+Six full-viewport captures pair the same eye-level route, intentional preview and open details under normal and reduced settings. See the [review sheet, scope and prompts](REVIEW.md). These are built UI + actual street captures, not isolated P02 renders. The reviewer's response was "LGTM" to the combined interface. No per-plate or per-criterion scores were supplied.
 
 ## What else was checked
 
@@ -61,5 +61,5 @@ Strict TypeScript and **189/189** unit cases passed, including the 28 walk cases
 ## Decision and acceptance impact
 
 - **M06:** supported on the measured neighbours and modes. **M07:** supported for the two tested media paths and presentation controls on this pairing. Not a codec/version range.
-- **M05 and M08: PARTIAL** overall. The tested routes and independent keyboard flow work. Physical responsiveness, a keyboard-only user's experience and actual screen-reader speech remain separate evidence. **M10:** contributes controlled recovery cases, not a claim about all errors. **M11:** awaits the combined human judgment alongside prior building/street evidence.
+- **M05 and M08: PARTIAL** overall. The tested routes and independent keyboard flow work. Physical responsiveness, a keyboard-only user's experience and actual screen-reader speech remain separate evidence. **M10:** contributes controlled recovery cases, not a claim about all errors. **M11:** the overall visual approval supports the combined interface on this street, alongside the earlier building and street reviews. It does not establish readability on every device.
 - No change to Decision 00. Retain account ownership, independent DOM media controls, revocable world work, lazy optional imports and deliberate gaze/activation as reuse candidates. Do not ship the lab, measurement hooks, review films, one-block limit or this diagnostic as a release. No production packaging, hardware benchmark or Phase 4 approval follows from P05.

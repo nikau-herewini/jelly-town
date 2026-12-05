@@ -10,7 +10,7 @@
 - [P02 results](validation/P02-buildings/RESULTS.md) · [visual review atlas](validation/P02-buildings/REVIEW.md) · [measurements](validation/P02-buildings/run.json). The 100 fixed buildings passed structural and descriptor checks. Fifteen recipes produced 98 mass/roof geometries; two exact silhouette pairs repeat. Identical counts on two SwiftShader gallery cycles establish bounded preview reuse on that runner, not GPU performance or meaningful visual variety.
 - [P03 results](validation/P03-streets/RESULTS.md) · [street-level review](validation/P03-streets/REVIEW.md) · [run receipt](validation/P03-streets/run.json). Every synthetic entrance was reachable (250/250 full, 215/215 restricted). Spare-pair add/remove caused no unrelated relocation, but adding a ninth Crime film moved eight Romance neighbours. Rebuilding for the restricted catalogue moved 209 of 215 surviving films. Repeatability is not address permanence.
 - [P05 results](validation/P05-interaction/RESULTS.md) · [real restricted playback](validation/P05-interaction/live.json) · [review card](validation/P05-interaction/REVIEW.md). Direct and transcoded HLS retained their video and play session through fullscreen and real WebGL loss. The default keyboard directory played a non-first movie with zero Three chunks or WebGL attempts. Human input and visual review are separate.
-- **Checkpoint:** P01, P06, P02 and P03 were accepted at review (PRs #2 through #5). P02/P03 overall approval did not supply detailed individual ratings. **P05 awaits review. P04 has not started; Phase 4 is not ready.**
+- **Checkpoint:** P01, P06, P02, P03 and P05 were accepted at review (PRs #2 through #6). The P02, P03 and P05 reviews gave overall approval, not individual ratings. **P04 has not started; Phase 4 is not ready.**
 
 ## Progress tracker
 
@@ -20,7 +20,7 @@
 | P06 — Drop-in Deployment | Bounded experiment complete | Named installations measured; see limits | Accepted | Complete |
 | P02 — Building Laboratory | Bounded experiment complete | 100 synthetic cases measured | Accepted overall; no plate-by-plate verdicts | Complete (see limits) |
 | P03 — Street Laboratory | Bounded experiment complete | Five synthetic snapshots and six edits; clean replay | Accepted overall; no separate cohesion or orientation findings | Complete (see limits) |
-| P05 — Media Interaction | Bounded experiment complete | Synthetic street and restricted real media measured | Visual, human keyboard-only and named screen-reader judgments pending | Ready for review (see limits) |
+| P05 — Media Interaction | Bounded experiment complete | Synthetic street and restricted real media measured | Integrated visual review accepted overall; human keyboard-only and screen-reader use not tested | Complete (see limits) |
 | P04 — World Benchmark | Pending | Pending | Pending | Pending |
 
 The tracker describes workflow; see the criterion results for evidence. P04 remains **NOT TESTED**. For each run record criterion ID, applicability, commit and versions, inputs, command/steps, expected vs observed, retries, evidence and follow-up. Use PASS, FAIL, PARTIAL, BLOCKED or NOT TESTED. Identify out-of-milestone checks with a reason; a partial, inapplicable or missing test is not a pass. Keep fixture, real-server, human review and physical-hardware results separate.
@@ -66,7 +66,7 @@ The [Phase 2 decisions](TECHNICAL_DECISIONS.md) settle choices described as open
 
 **P03:** [protocol](validation/P03-streets/EXPERIMENT.md), [criterion results](validation/P03-streets/RESULTS.md), [prior failure](validation/P03-streets/HISTORY.md) and [visual review](validation/P03-streets/REVIEW.md). M09 passed for these synthetic inputs on the named runtimes. M02/M05 are partial: measured access to every door stop and agreement with the map do not establish a coherent human experience or responsive first-person movement. No live Jellyfin or hardware run.
 
-**P05:** [protocol](validation/P05-interaction/EXPERIMENT.md), [criterion results](validation/P05-interaction/RESULTS.md), [failure ledger](validation/P05-interaction/HISTORY.md) and [six-view review](validation/P05-interaction/REVIEW.md). M06 and M07 are supported for the tested street/browser/media; M05/M08 and M10/M11 remain bounded or partial. No human accessibility or release verdict.
+**P05:** [protocol](validation/P05-interaction/EXPERIMENT.md), [criterion results](validation/P05-interaction/RESULTS.md), [failure ledger](validation/P05-interaction/HISTORY.md) and [six-view review](validation/P05-interaction/REVIEW.md). M06 and M07 are supported for the tested street/browser/media; M05/M08 and M10 remain partial. For M11 the reviewer accepted the combined interface overall, without separate findings. No human accessibility or release verdict.
 
 **P04:** no run or review verdict. Its named integrated-GPU benchmark still requires a suitable device.
 
