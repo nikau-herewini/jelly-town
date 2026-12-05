@@ -7,6 +7,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:client": "vite build",
+    "build:p04": "vite build --config vite.benchmark.config.ts",
+    "test:p04:model": "node tools/p04/model-check.ts",
+    "test:p04:browser": "node tools/p04/browser.mjs",
+    "test:p04": "npm run test:p04:model && npm run build:p04 && npm run test:p04:browser",
     "build:p05": "vite build --config vite.interaction.config.ts",
     "test:p05:fixture": "node tools/p05/fixture.mjs",
     "build:p05:review": "vite build --config vite.interaction-review.config.ts",

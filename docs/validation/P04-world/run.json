@@ -1,0 +1,135 @@
+{
+  "experiment": "P04-world-benchmark",
+  "overall": "PARTIAL",
+  "protocolCommit": "bb2981ff71e8b394fb7854691fe66b539bfe9dfb",
+  "measuredCommit": "a018dd5f56f2196364923d4e64ab7795fc2cf361",
+  "protocol": "EXPERIMENT.md",
+  "sourceFingerprint": "2fd0af699f520b8dc0d7b9d29c70090cc45926b949f8c959150ea527452f9d66",
+  "buildInventorySha256": "e151aa13d1aaddb4d1479f5b35a24ee25d028754b1feb746436590e36f04b4bf",
+  "environment": {
+    "hostRamMiB": 61187,
+    "headed": false,
+    "privateHome": true,
+    "version": "156.0.8078.108",
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.12.115+deb13.1-amd64",
+    "os": "Debian 12",
+    "hostProcessor": "AMD Ryzen 7 5700U, 16 visible logical CPUs",
+    "graphics": "Headless ANGLE Vulkan 1.3.0, SwiftShader Device (Subzero), WebGL 2",
+    "viewport": [
+      1280,
+      720
+    ],
+    "drawingBuffer": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "three": "0.187.0",
+    "playwright": "1.65.1",
+    "powerAndThermals": "unknown",
+    "physicalGpu": "unavailable in container"
+  },
+  "synthetic": true,
+  "remoteJellyfin": false,
+  "sizes": [
+    100,
+    1000,
+    5000,
+    20000
+  ],
+  "checks": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "status": "PASS",
+      "scope": "fresh detached replay from lockfile"
+    },
+    {
+      "command": "npm run typecheck && npm test",
+      "status": "PASS",
+      "scope": "capture and replay; 189/189 unit cases each"
+    },
+    {
+      "command": "npm run test:p04",
+      "status": "PASS",
+      "scope": "capture and replay; four model sizes and twelve cold built cases in each; local only"
+    },
+    {
+      "command": "prior non-live regressions",
+      "status": "PASS",
+      "evidence": "regressions.json"
+    }
+  ],
+  "runs": [
+    {
+      "receipts": "sample/overview.json",
+      "rawModelSha256": "dd7cf3f0e7caa50e801c71b813b2bb73cc13b1671f16cf85f3428d9e09563b5f",
+      "rawBrowserSha256": "5d72bfa58c4bf510ce93309e56a1e8278d57384d8d2d3d20d0588fafe356651c",
+      "model": "PASS",
+      "builtBrowser": "PASS",
+      "passedColdCases": 12,
+      "hardware": "BLOCKED",
+      "listenerClosed": true,
+      "privateBrowserClosed": true
+    },
+    {
+      "receipts": "replay/overview.json",
+      "rawModelSha256": "77c0dfef809902f1ca188403b243ae5b8658ee51a2ec59ba9931b8410b2a4705",
+      "rawBrowserSha256": "19fa44a64baf72e1532f18af51854023ab41a0a1a1958f0a3775fbe3867574cc",
+      "model": "PASS",
+      "builtBrowser": "PASS",
+      "passedColdCases": 12,
+      "hardware": "BLOCKED",
+      "listenerClosed": true,
+      "privateBrowserClosed": true
+    }
+  ],
+  "hardware": {
+    "eco": "BLOCKED",
+    "reason": "No foreground physical laptop with verified integrated GPU acceleration; SwiftShader cannot qualify.",
+    "balanced": "NOT TESTED",
+    "procedure": "REPRODUCE.md"
+  },
+  "gates": {
+    "W1": "PASS",
+    "W2": "PASS",
+    "W3routeInstrumentation": "PASS",
+    "W3referenceTiming": "BLOCKED",
+    "W4local": "PASS"
+  },
+  "protocolReplay": "PASS",
+  "extraExactTransientPeakComparison": "FAIL at 1000; see history/replay-exact-peaks.json; both settled resources and caps pass",
+  "photographsIdentical": 8,
+  "earlierTrials": "HISTORY.md",
+  "agentPhotoInspection": "REVIEW.md",
+  "humanReview": {
+    "overall": "Accepted",
+    "response": "LGTM",
+    "reviewedCommit": "97e4d97127198d9bb479724067f46a034f830076",
+    "scope": "Overall review of the P04 evidence package. No individual photo ratings or hardware qualification."
+  },
+  "releaseOrPhase4Decision": "not made",
+  "receipts": {
+    "sample/frames-100.json": "ee8e457ac73578725a1dc63a3560cc519d00ed372dfd7a76cf2e2fd2e13b798c",
+    "sample/frames-1000.json": "1a37139144650e7298dbba27e796cf1e6fc4d2a52bd099a586273d0e49685fd4",
+    "sample/frames-20000.json": "6a451ada52cdccdacc611866a328457263f5cbe6d0afd555f68829b78c1671f0",
+    "sample/frames-5000.json": "02a996951948308d7bfb7ebd6252b5475a8a04ddf25c7c91077373bfdab0b9f0",
+    "sample/overview.json": "c1743932a2739939acb58dddbdace635c721e87c98e77b029b7ff78683313f20",
+    "replay/frames-100.json": "bbf86960343f1fcdc88582987a573546ee0c06f5b8aa667ea1cdd238e13a2a3e",
+    "replay/frames-1000.json": "1824828dcf29497c82ae59051ca5c768d693b11a4f67f97643f9e48ddaa8566b",
+    "replay/frames-20000.json": "093ea6a01fc91098861e77edbc0c371a2ba0dd59399bd0ac0f84c316350448a1",
+    "replay/frames-5000.json": "e2381c38467eda3c18cca30b1d6bbed9db7c5bf1c3c43669d9f846e667e67f74",
+    "replay/overview.json": "35c806e4af022ddf791c7f76efa6fc0099c9f149104768201b74ddb6beada2fb",
+    "EXPERIMENT.md": "6ac6db8686888d9d13e3b3254de8f0cda9f056fdbe194acf6acc2c1e741fc45c",
+    "comparison.json": "f1e29eca9afb06c15f4b02fa3f305025a36750d03bc41e24f8fc5780d1ad5f9c",
+    "regressions.json": "a3ecbc31dcb182efb74a4d4c2fb049859bb927a78b21eea88aef13a7529d0c3c",
+    "history/first-print-trial.json": "767f710fa961b21d78a4bd933e605709366bea0e5929d213ae14db41f148a365",
+    "history/second-observers.json": "4cd4dcdf51f6628030a0c238b107df6c09d2dadd5c6e6525fcb265d9ddfb4442",
+    "history/replay-exact-peaks.json": "f9b080526d920d10a690e149d629c416bae7f3acae071ada44ff026ae023a2c1"
+  }
+}

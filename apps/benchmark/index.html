@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183b3b">
+<title>The Long Street | Jelly Town survey office</title>
+<link rel="stylesheet" href="./bench.css">
+</head><body>
+<header class="mast"><span class="stamp" aria-hidden="true">JT</span><div><b>Jelly Town</b><small>Survey office</small></div><span class="edition">FIELD TRIAL <b>04</b></span></header>
+<main id="register">
+  <div class="intro"><div><p class="eyebrow">Office of pictures &amp; public works</p><h1>The Long Street</h1><p class="deck">One neighbourhood in detail. An entire town in the register.</p></div>
+    <div class="scale"><label for="size">Edition / film count</label><select id="size"><option value="100">100 films</option><option value="1000">1,000 films</option><option value="5000">5,000 films</option><option value="20000">20,000 films</option></select></div></div>
+  <section class="sheet" aria-labelledby="listing-title"><div class="rubric"><b>No. 1 &nbsp; / &nbsp; Circulation register</b><span>Original synthetic listings</span></div>
+    <div class="desk"><div><h2 id="listing-title">Find a picture</h2><label for="search">Title or full movie ID</label><input id="search" data-testid="search" type="search" placeholder="Search the register" autocomplete="off"></div>
+      <div class="map-tab"><button id="street-open" data-testid="street-open" disabled>Open the street <span aria-hidden="true">→</span></button><small>Optional WebGL 2 view</small></div></div>
+    <p id="list-status" role="status">Preparing the register…</p><ol id="movies" data-testid="movies" aria-label="Films"></ol>
+    <nav aria-label="Directory pages"><button id="prev">Previous</button><button id="next">Next</button></nav>
+  </section><p class="note">Development experiment. The listings, prints and screening reel are synthetic. No Jellyfin account, server connection or saved town.</p>
+</main>
+<dialog id="details" data-testid="details" aria-labelledby="film-title"><div class="rubric"><b>Picture file</b><span id="card-id"></span></div><article><p class="eyebrow" id="card-billing"></p><h2 tabindex="-1" id="film-title"></h2><p id="card-summary"></p><button data-testid="back" id="card-back">Back to register</button></article></dialog>
+<section id="street" hidden aria-label="Street benchmark"><canvas id="canvas" aria-label="Eye-level view of the measured street"></canvas>
+  <div class="plate"><small>JELLY TOWN &nbsp; / &nbsp; FIELD TRIAL 04</small><b>The Long Street</b><span id="extent">Opening the plan…</span></div>
+  <div class="actions"><button id="run-route" data-testid="run-route" disabled>Measure route</button><button data-testid="presentation" id="presentation" disabled>Screen the reel</button><button id="receipt" disabled>Save receipt</button></div>
+  <div class="legend" role="status"><span class="lamp" aria-hidden="true"></span><span id="message">Preparing the street…</span></div>
+</section>
+<section id="projection" hidden aria-label="Local screening reel"><h2>Survey office screening reel</h2><video id="reel" controls muted playsinline preload="none" aria-label="Original ten-second projection leader"></video><p id="projection-status" role="status">Checking native fullscreen playback…</p></section>
+<p id="error" role="alert" hidden></p>
+<script type="module" src="./main.ts"></script>
+</body></html>

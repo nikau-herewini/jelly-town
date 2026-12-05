@@ -1,0 +1,260 @@
+{
+  "revision": "9b5e26aa1e370ffc5145e406cd2d1ecd50030db6",
+  "command": "npm run test:p04",
+  "expected": "Only the exact generated print and tag for the requested film may be served. The initial six authorised synthetics should mount.",
+  "model": "PASS",
+  "browser": "FAIL",
+  "input": "a4f241b792dff7530b6616c54aec8825979d4367537190284ecbaffd0eefab93",
+  "checks": [
+    {
+      "size": 100,
+      "cold": 1,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 100,
+      "cold": 2,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 100,
+      "cold": 3,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 1000,
+      "cold": 1,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 1000,
+      "cold": 2,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 1000,
+      "cold": 3,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 5000,
+      "cold": 1,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 5000,
+      "cold": 2,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 5000,
+      "cold": 3,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 20000,
+      "cold": 1,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 20000,
+      "cold": 2,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    },
+    {
+      "size": 20000,
+      "cold": 3,
+      "stage": "street",
+      "violations": [
+        "built application receipt identity and stage",
+        "no application errors",
+        "complete expected case phases",
+        "independent peak witnesses do not exceed declared resource peaks",
+        "origin-only static transport and empty browser cache",
+        "browser HTTP response sizes, range bounds and no cache/service worker",
+        "verified per-item fetched PNGs and real bitmap accounting"
+      ],
+      "error": [
+        "loading-street: P04 -1,-1/movie-00001: poster job failed: HTTP 404 for /art/art-deco-1.png"
+      ],
+      "started": 2,
+      "finished": 2,
+      "draws": 0
+    }
+  ],
+  "closeout": {
+    "browser": {
+      "browserClosed": true,
+      "privateHomeRemoved": true
+    },
+    "server": {
+      "listenerClosed": true
+    }
+  },
+  "cause": "The static verification server expected a 19-character SHA prefix, not the actual P02 manifest tag (20). It also interchanged the Romance and Action print families. Valid posters were rejected; no route or fullscreen trial at any size qualified."
+}

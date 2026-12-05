@@ -1,0 +1,141 @@
+{
+  "revision": "a018dd5f56f2196364923d4e64ab7795fc2cf361",
+  "status": "PASS",
+  "nonLiveOnly": true,
+  "commands": [
+    "npm run test:p05",
+    "npm run test:p05:review",
+    "npm run test:p03",
+    "npm run test:p03:survey",
+    "npm run test:p03:regressions"
+  ],
+  "p05": {
+    "walkUnit": 28,
+    "builtCases": 16,
+    "listenerClosed": true,
+    "review": "PASS: phone touch and desktop keyboard with native advancing local reel, Back and focus",
+    "photos": [
+      {
+        "view": "normal-establishing",
+        "sameSubject": true,
+        "sameSize": true,
+        "pixelFileIdentical": true,
+        "poseDifferenceCm": 0,
+        "sha256": "4e921d4835a76dc5360d34837a016c0f0286a0ccf73004166d0740e82fb458f2"
+      },
+      {
+        "view": "normal-preview",
+        "sameSubject": true,
+        "sameSize": true,
+        "pixelFileIdentical": false,
+        "poseDifferenceCm": 7.99,
+        "sha256": "3b9db69e1a4f7699ff1df5009697c1248dfc2e868d9fcaee524c58df1eae9c96"
+      },
+      {
+        "view": "normal-details",
+        "sameSubject": true,
+        "sameSize": true,
+        "pixelFileIdentical": false,
+        "poseDifferenceCm": 7.99,
+        "sha256": "aba40940928414b9e92a26ac17ed8c5dfd1c20930b25e9d88bae3115109c7934"
+      },
+      {
+        "view": "reduce-establishing",
+        "sameSubject": true,
+        "sameSize": true,
+        "pixelFileIdentical": true,
+        "poseDifferenceCm": 0,
+        "sha256": "4e921d4835a76dc5360d34837a016c0f0286a0ccf73004166d0740e82fb458f2"
+      },
+      {
+        "view": "reduce-preview",
+        "sameSubject": true,
+        "sameSize": true,
+        "pixelFileIdentical": false,
+        "poseDifferenceCm": 5.75,
+        "sha256": "c4d96d906180453213ea97039453f639011a284afa218e7d3bcf194603eb63eb"
+      },
+      {
+        "view": "reduce-details",
+        "sameSubject": true,
+        "sameSize": true,
+        "pixelFileIdentical": false,
+        "poseDifferenceCm": 5.75,
+        "sha256": "d5059eb0a7ca7d3b690e621afb89b39970eeaf1cdf71bbb34109ca32fdc56a80"
+      }
+    ],
+    "photoScope": "Both establishing views matched accepted bytes. Preview and details used the same films and dimensions but slightly different input-driven poses, not a fixed-pixel comparison. No change to the accepted plates."
+  },
+  "p03": {
+    "planDigests": {
+      "empty": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07",
+      "single": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f",
+      "short": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e",
+      "blocks": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d",
+      "restricted": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "allEditCasesAndControlsIdentical": true,
+    "photoCount": 5,
+    "mapCount": 10,
+    "descriptorInventories": 6,
+    "anchorStations": 19,
+    "cycleCount": 2,
+    "resourceCountsIdentical": true,
+    "survey": [
+      {
+        "photos": 5,
+        "maps": 7,
+        "frame": 390,
+        "scroll": 390,
+        "contexts": 0,
+        "errors": 0
+      },
+      {
+        "photos": 5,
+        "maps": 7,
+        "frame": 1440,
+        "scroll": 1440,
+        "contexts": 0,
+        "errors": 0
+      }
+    ]
+  },
+  "p02": {
+    "descriptors": 100,
+    "descriptorInventory": "28fc69c35326dd8b45cd45c3d0b0bd98b779a2ad002f36834f4b370e90f89033",
+    "jpegs": 201,
+    "sheets": 10,
+    "cycles": 2
+  },
+  "p06StaticPayload": {
+    "files": 7,
+    "directories": 1,
+    "sha256": "3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae"
+  },
+  "nonLiveP01P06BrowserTests": 24,
+  "realJellyfin": "NOT TESTED in P04. No live server started.",
+  "p04Exhibit": [
+    {
+      "width": 390,
+      "keyboardSizes": 4,
+      "decodedPhotos": 8,
+      "historyBack": true,
+      "imageFailureExplained": true,
+      "overflow": false,
+      "gl": 0,
+      "external": 0,
+      "uncaught": 0
+    },
+    {
+      "width": 1440,
+      "keyboardSizes": 4,
+      "decodedPhotos": 8,
+      "historyBack": true,
+      "imageFailureExplained": true,
+      "overflow": false,
+      "gl": 0,
+      "external": 0,
+      "uncaught": 0
+    }
+  ]
+}
