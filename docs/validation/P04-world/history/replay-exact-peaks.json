@@ -1,0 +1,233 @@
+{
+  "schema": "p04-locked-comparison-1",
+  "pass": false,
+  "checks": [
+    {
+      "what": "Both complete local suites passed",
+      "pass": true
+    },
+    {
+      "what": "Both hardware results remain unqualified",
+      "pass": true
+    },
+    {
+      "what": "Both browsers, profiles and loopback listeners closed",
+      "pass": true
+    },
+    {
+      "what": "Actual emitted files, bytes, source and build graph",
+      "pass": true,
+      "files": 32,
+      "treeSha256": "cc28e5d0f512dc05b0ed9d9db6ad2660331d49ca972e453fd810b727984a0215",
+      "source": "2fd0af699f520b8dc0d7b9d29c70090cc45926b949f8c959150ea527452f9d66"
+    },
+    {
+      "what": "Model code, input and pinned revision",
+      "pass": true,
+      "revision": "a018dd5f56f2196364923d4e64ab7795fc2cf361"
+    },
+    {
+      "what": "100: catalogue, extents, addresses, independent windows and fixed collision route",
+      "pass": true
+    },
+    {
+      "what": "100 cold 1: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "100 cold 2: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "100 cold 3: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "100: movement, drawn intervals, detail and resource counts at 6 returns",
+      "pass": true
+    },
+    {
+      "what": "100 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "100 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "100 far: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "100 far: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "1000: catalogue, extents, addresses, independent windows and fixed collision route",
+      "pass": true
+    },
+    {
+      "what": "1000 cold 1: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "1000 cold 2: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "1000 cold 3: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "1000: movement, drawn intervals, detail and resource counts at 6 returns",
+      "pass": false
+    },
+    {
+      "what": "1000 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "1000 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "1000 far: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "1000 far: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "5000: catalogue, extents, addresses, independent windows and fixed collision route",
+      "pass": true
+    },
+    {
+      "what": "5000 cold 1: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "5000 cold 2: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "5000 cold 3: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "5000: movement, drawn intervals, detail and resource counts at 6 returns",
+      "pass": true
+    },
+    {
+      "what": "5000 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "5000 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "5000 far: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "5000 far: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "20000: catalogue, extents, addresses, independent windows and fixed collision route",
+      "pass": true
+    },
+    {
+      "what": "20000 cold 1: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "20000 cold 2: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "20000 cold 3: all checks, home identities, device and empty stores",
+      "pass": true
+    },
+    {
+      "what": "20000: movement, drawn intervals, detail and resource counts at 6 returns",
+      "pass": true
+    },
+    {
+      "what": "20000 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "20000 home: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "20000 far: photo matches its receipt",
+      "pass": true
+    },
+    {
+      "what": "20000 far: photo matches its receipt",
+      "pass": true
+    }
+  ],
+  "pictures": [
+    {
+      "size": 100,
+      "stop": "home",
+      "identical": true,
+      "source": "662b8e892fd35081c5b57e1c1bbc654fc4b2a75ebead348f84c060b3e5cce289",
+      "replay": "662b8e892fd35081c5b57e1c1bbc654fc4b2a75ebead348f84c060b3e5cce289"
+    },
+    {
+      "size": 100,
+      "stop": "far",
+      "identical": true,
+      "source": "e481649984911f067d66a96db1e737b1a6ce2e6eaa55385077d3ed4b6782ab43",
+      "replay": "e481649984911f067d66a96db1e737b1a6ce2e6eaa55385077d3ed4b6782ab43"
+    },
+    {
+      "size": 1000,
+      "stop": "home",
+      "identical": true,
+      "source": "7e95e2308f9ffb4cd0370ed16809a3ce9f3c17adfec771174f8356027d530f71",
+      "replay": "7e95e2308f9ffb4cd0370ed16809a3ce9f3c17adfec771174f8356027d530f71"
+    },
+    {
+      "size": 1000,
+      "stop": "far",
+      "identical": true,
+      "source": "bfa32ac3844adc20a9eb86c3d061f9b74358bb07f44e088d1bfcc3390e81b651",
+      "replay": "bfa32ac3844adc20a9eb86c3d061f9b74358bb07f44e088d1bfcc3390e81b651"
+    },
+    {
+      "size": 5000,
+      "stop": "home",
+      "identical": true,
+      "source": "cf1d895327deb30fec21836b8258a10e85eb480e0bcf64e99708123a1032b27b",
+      "replay": "cf1d895327deb30fec21836b8258a10e85eb480e0bcf64e99708123a1032b27b"
+    },
+    {
+      "size": 5000,
+      "stop": "far",
+      "identical": true,
+      "source": "76b61d3f7f41084c67575b17f493f0044cff26c08416c34b9648b521aa0cf043",
+      "replay": "76b61d3f7f41084c67575b17f493f0044cff26c08416c34b9648b521aa0cf043"
+    },
+    {
+      "size": 20000,
+      "stop": "home",
+      "identical": true,
+      "source": "38d06aec0e121228f148d6b0edb087e8c593899248c7554931ab58847c0eca58",
+      "replay": "38d06aec0e121228f148d6b0edb087e8c593899248c7554931ab58847c0eca58"
+    },
+    {
+      "size": 20000,
+      "stop": "far",
+      "identical": true,
+      "source": "0917aa6dc5727f88000866d6e460138bbc1a5dc7ba02a3ee523e0a3bbeb4f232",
+      "replay": "0917aa6dc5727f88000866d6e460138bbc1a5dc7ba02a3ee523e0a3bbeb4f232"
+    }
+  ],
+  "note": "Compare bytes and actual route/resource identities. Do not require identical timing, process/heap observations or decoded frame counts. Photo hash equality is reported separately."
+}
