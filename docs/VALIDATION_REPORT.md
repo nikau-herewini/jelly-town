@@ -11,7 +11,7 @@
 - [P03 results](validation/P03-streets/RESULTS.md) · [street-level review](validation/P03-streets/REVIEW.md) · [run receipt](validation/P03-streets/run.json). Every synthetic entrance was reachable (250/250 full, 215/215 restricted). Spare-pair add/remove caused no unrelated relocation, but adding a ninth Crime film moved eight Romance neighbours. Rebuilding for the restricted catalogue moved 209 of 215 surviving films. Repeatability is not address permanence.
 - [P05 results](validation/P05-interaction/RESULTS.md) · [real restricted playback](validation/P05-interaction/live.json) · [review card](validation/P05-interaction/REVIEW.md). Direct and transcoded HLS retained their video and play session through fullscreen and real WebGL loss. The default keyboard directory played a non-first movie with zero Three chunks or WebGL attempts. Human input and visual review are separate.
 - [P04 results](validation/P04-world/RESULTS.md) · [street photographs](validation/P04-world/REVIEW.md) · [reference procedure](validation/P04-world/REPRODUCE.md). All 20,000 synthetic IDs resolved. The same fixed walk mounted 6 to 8 cinemas at every size; the observed peak across stations was 13. No physical GPU was available. **Eco timing is BLOCKED, not passed; Balanced was not tested.**
-- **Checkpoint:** P01, P06, P02, P03 and P05 were accepted at review (PRs #2 through #6). The P02, P03 and P05 reviews gave overall approval, not individual ratings. P04 has local evidence for review; it is not a release or Phase 4 decision.
+- **Checkpoint:** The evidence packages for all six bounded experiments were accepted at review (PRs #2 through #7). The P02, P03, P05 and P04 reviews gave overall approval, not individual ratings. Acceptance of P04's local results does not qualify Eco on hardware or authorize Phase 4.
 
 ## Progress tracker
 
@@ -22,7 +22,7 @@
 | P02 — Building Laboratory | Bounded experiment complete | 100 synthetic cases measured | Accepted overall; no plate-by-plate verdicts | Complete (see limits) |
 | P03 — Street Laboratory | Bounded experiment complete | Five synthetic snapshots and six edits; clean replay | Accepted overall; no separate cohesion or orientation findings | Complete (see limits) |
 | P05 — Media Interaction | Bounded experiment complete | Synthetic street and restricted real media measured | Integrated visual review accepted overall; human keyboard-only and screen-reader use not tested | Complete (see limits) |
-| P04 — World Benchmark | [Fixed four-size diagnostic](validation/P04-world/EXPERIMENT.md) | Synthetic model, built SwiftShader route and local fullscreen measured | Hardware qualification and review pending | PARTIAL; named integrated-GPU gate BLOCKED |
+| P04 — World Benchmark | [Fixed four-size diagnostic](validation/P04-world/EXPERIMENT.md) | Synthetic model, built SwiftShader route and local fullscreen measured | Local evidence accepted overall; no hardware verdict | PARTIAL; named integrated-GPU gate BLOCKED |
 
 The tracker describes workflow; see the criterion results for evidence. A local correctness result is not a hardware or release performance verdict. For each run record criterion ID, applicability, commit and versions, inputs, command/steps, expected vs observed, retries, evidence and follow-up. Use PASS, FAIL, PARTIAL, BLOCKED or NOT TESTED. Identify out-of-milestone checks with a reason; a partial, inapplicable or missing test is not a pass. Keep fixture, real-server, human review and physical-hardware results separate.
 

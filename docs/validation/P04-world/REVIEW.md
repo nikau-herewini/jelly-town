@@ -13,6 +13,8 @@
 
 **Agent inspection.** The four arrival photos show the same street, pavement and foreground facades despite the changing catalogue count. Each far photo shows a door, a marquee with the selected title prefix and an actual print. The 5,000-film station has a portrait-format blue print and a sign containing `旧駅`. Three other far stops use the same landscape-format source design; they are separate item addresses, not three unique poster contents. The signs abbreviate the full titles. The directory carries their complete titles and IDs. The foggy end of the arrival view is not a distant city or skyline proof.
 
-The station oracle and the GL witness verify the planned key, active identities and eye-level camera. The drawn-decal counter counts submissions, not readable pixels. The photographs close that particular gap for these far views, not for each film, each window, or a physical display. There is no visual score or individual human decision recorded for P04.
+The station oracle and the GL witness verify the planned key, active identities and eye-level camera. The drawn-decal counter counts submissions, not readable pixels. The photographs close that particular gap for these far views, not for each film, each window, or a physical display.
+
+**Human review.** The reviewer accepted the P04 evidence package at `97e4d97` with an overall "LGTM". No individual photograph ratings or physical-device measurements were supplied. The Eco reference gate remains BLOCKED; Balanced remains NOT TESTED.
 
 See [criterion results and limits](RESULTS.md), the [cold and route receipts](sample/overview.json), and the [reference laptop procedure](REPRODUCE.md). The review page displays existing evidence; opening it does not run the benchmark on a reviewer's device.

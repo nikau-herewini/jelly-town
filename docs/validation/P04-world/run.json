@@ -107,7 +107,12 @@
   "photographsIdentical": 8,
   "earlierTrials": "HISTORY.md",
   "agentPhotoInspection": "REVIEW.md",
-  "humanReview": "NOT TESTED",
+  "humanReview": {
+    "overall": "Accepted",
+    "response": "LGTM",
+    "reviewedCommit": "97e4d97127198d9bb479724067f46a034f830076",
+    "scope": "Overall review of the P04 evidence package. No individual photo ratings or hardware qualification."
+  },
   "releaseOrPhase4Decision": "not made",
   "receipts": {
     "sample/frames-100.json": "ee8e457ac73578725a1dc63a3560cc519d00ed372dfd7a76cf2e2fd2e13b798c",
