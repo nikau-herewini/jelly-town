@@ -1,0 +1,3304 @@
+{
+  "schema": 1,
+  "run": 1,
+  "status": "PASS",
+  "suite": "P05 synthetic built browser",
+  "coverage": {
+    "mode": "FULL"
+  },
+  "fixture": {
+    "server": "p05-studio",
+    "rows": [
+      {
+        "id": "matinee-01",
+        "title": "The Copper Ticket",
+        "art": true
+      },
+      {
+        "id": "matinee-02",
+        "title": "Night at the Rialto",
+        "art": false
+      },
+      {
+        "id": "matinee-03",
+        "title": "Paper Moon Parade",
+        "art": true
+      }
+    ],
+    "year": 2026,
+    "genre": "Crime",
+    "rule": "lantern-lane-1",
+    "thresholds": {
+      "matinee-01": [
+        -328,
+        119,
+        -916
+      ],
+      "matinee-02": [
+        -100,
+        119,
+        916
+      ],
+      "matinee-03": [
+        1592,
+        119,
+        -916
+      ]
+    },
+    "pavement": -510,
+    "posters": {
+      "matinee-01": {
+        "width": 320,
+        "height": 480,
+        "contentType": "image/png",
+        "bytes": 21579,
+        "sha256": "13edaf28ce5b631549e06eefa0da754f90618de31d7f4fa783970c01f3d6521f"
+      },
+      "matinee-03": {
+        "width": 320,
+        "height": 480,
+        "contentType": "image/png",
+        "bytes": 21203,
+        "sha256": "3bb8fa0ba856dc1ff093f9978d4767a17ecf64e6681337d2c735529a9bf32d69"
+      }
+    }
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 800,
+    "dpr": 1
+  },
+  "cases": {
+    "I1-passive-browser-replay": {
+      "status": "PASS",
+      "replay": {
+        "targetPasses": 20,
+        "physicalPasses": 20,
+        "crossings": [
+          {
+            "pass": 1,
+            "direction": "east",
+            "fromCm": [
+              -780.1898394563752,
+              -505.9598559641403
+            ],
+            "toCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ]
+          },
+          {
+            "pass": 2,
+            "direction": "west",
+            "fromCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ],
+            "toCm": [
+              -356.20623231378954,
+              -506.55184914638687
+            ]
+          },
+          {
+            "pass": 3,
+            "direction": "east",
+            "fromCm": [
+              -356.20623231378954,
+              -506.55184914638687
+            ],
+            "toCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ]
+          },
+          {
+            "pass": 4,
+            "direction": "west",
+            "fromCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ],
+            "toCm": [
+              -360.19022805956695,
+              -506.5462864352823
+            ]
+          },
+          {
+            "pass": 5,
+            "direction": "east",
+            "fromCm": [
+              -360.19022805956695,
+              -506.5462864352823
+            ],
+            "toCm": [
+              1623.6957711262448,
+              -509.31631566775144
+            ]
+          },
+          {
+            "pass": 6,
+            "direction": "west",
+            "fromCm": [
+              1623.6957711262448,
+              -509.31631566775144
+            ],
+            "toCm": [
+              -356.2302522395238,
+              -506.55181560822166
+            ]
+          },
+          {
+            "pass": 7,
+            "direction": "east",
+            "fromCm": [
+              -356.2302522395238,
+              -506.55181560822166
+            ],
+            "toCm": [
+              1623.6477800896314,
+              -509.3162486595794
+            ]
+          },
+          {
+            "pass": 8,
+            "direction": "west",
+            "fromCm": [
+              1623.6477800896314,
+              -509.3162486595794
+            ],
+            "toCm": [
+              -356.27824369191757,
+              -506.55174859946914
+            ]
+          },
+          {
+            "pass": 9,
+            "direction": "east",
+            "fromCm": [
+              -356.27824369191757,
+              -506.55174859946914
+            ],
+            "toCm": [
+              1623.6477800896314,
+              -509.3162486595794
+            ]
+          },
+          {
+            "pass": 10,
+            "direction": "west",
+            "fromCm": [
+              1623.6477800896314,
+              -509.3162486595794
+            ],
+            "toCm": [
+              -356.25424754994015,
+              -506.5517821044259
+            ]
+          },
+          {
+            "pass": 11,
+            "direction": "east",
+            "fromCm": [
+              -356.25424754994015,
+              -506.5517821044259
+            ],
+            "toCm": [
+              1627.6798144395357,
+              -509.3218784452727
+            ]
+          },
+          {
+            "pass": 12,
+            "direction": "west",
+            "fromCm": [
+              1627.6798144395357,
+              -509.3218784452727
+            ],
+            "toCm": [
+              -356.2302522395238,
+              -506.55181560822166
+            ]
+          },
+          {
+            "pass": 13,
+            "direction": "east",
+            "fromCm": [
+              -356.2302522395238,
+              -506.55181560822166
+            ],
+            "toCm": [
+              1627.703715030705,
+              -509.3219118168154
+            ]
+          },
+          {
+            "pass": 14,
+            "direction": "west",
+            "fromCm": [
+              1627.703715030705,
+              -509.3219118168154
+            ],
+            "toCm": [
+              -356.20623231378954,
+              -506.55184914638687
+            ]
+          },
+          {
+            "pass": 15,
+            "direction": "east",
+            "fromCm": [
+              -356.20623231378954,
+              -506.55184914638687
+            ],
+            "toCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ]
+          },
+          {
+            "pass": 16,
+            "direction": "west",
+            "fromCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ],
+            "toCm": [
+              -356.1822370033732,
+              -506.5518826501827
+            ]
+          },
+          {
+            "pass": 17,
+            "direction": "east",
+            "fromCm": [
+              -356.1822370033732,
+              -506.5518826501827
+            ],
+            "toCm": [
+              1627.7517060673188,
+              -509.32197882498735
+            ]
+          },
+          {
+            "pass": 18,
+            "direction": "west",
+            "fromCm": [
+              1627.7517060673188,
+              -509.32197882498735
+            ],
+            "toCm": [
+              -356.1822370033732,
+              -506.5518826501827
+            ]
+          },
+          {
+            "pass": 19,
+            "direction": "east",
+            "fromCm": [
+              -356.1822370033732,
+              -506.5518826501827
+            ],
+            "toCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ]
+          },
+          {
+            "pass": 20,
+            "direction": "west",
+            "fromCm": [
+              1623.719861987469,
+              -509.3163493049613
+            ],
+            "toCm": [
+              -364.1982428995175,
+              -506.5406901871736
+            ]
+          }
+        ],
+        "sampleCount": 4535,
+        "fullDetails": 0,
+        "fullWatch": 0,
+        "nativePlayEvents": 0,
+        "nativePlayingEvents": 0,
+        "negotiations": 0,
+        "playStarts": 0
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 425090,
+        "uploads": 16,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -3.641982428995175,
+          "y": 1.6500000087411932,
+          "z": -5.065406901871736,
+          "fx": 0.9975630640983582,
+          "fz": -0.0013928617117926478,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I1-deliberate-doors": {
+      "status": "PASS",
+      "doors": {
+        "matinee-01": {
+          "samples": 36,
+          "previewAppearances": 1,
+          "detailsTransitions": 0,
+          "focusStayedOnStreet": true,
+          "wrongTitles": 0,
+          "earliestDwellMs": 443,
+          "latestDwellMs": 514,
+          "detailsAX": {
+            "role": "heading",
+            "name": "The Copper Ticket",
+            "ignored": false,
+            "focused": true,
+            "live": null,
+            "focus": true,
+            "visible": true,
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        },
+        "matinee-03": {
+          "samples": 37,
+          "previewAppearances": 1,
+          "detailsTransitions": 0,
+          "focusStayedOnStreet": true,
+          "wrongTitles": 0,
+          "earliestDwellMs": 444,
+          "latestDwellMs": 499,
+          "retreatRangeCm": 594.0159912762523,
+          "detailsAX": {
+            "role": "heading",
+            "name": "Paper Moon Parade",
+            "ignored": false,
+            "focused": true,
+            "live": null,
+            "focus": true,
+            "visible": true,
+            "focusVisible": true,
+            "outline": true,
+            "shadow": false
+          }
+        }
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 40471,
+        "uploads": 17,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 1,
+        "injectedDenials": 0,
+        "lockTransitions": [
+          {
+            "locked": true,
+            "trusted": true
+          },
+          {
+            "locked": false,
+            "trusted": true
+          }
+        ],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "capture",
+          "street",
+          "details",
+          "street",
+          "details",
+          "street"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          },
+          {
+            "trusted": true
+          },
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": 15.878017261743638,
+          "y": 1.64999985085932,
+          "z": -5.077733284444992,
+          "fx": 0.010787233710289001,
+          "fz": -0.9936313033103943,
+          "fy": -0.11216268688440323
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I2-native-lock-unlock-blur": {
+      "status": "PASS",
+      "canvasReturnJumpCm": 0,
+      "injectedWindowBlur": {
+        "trusted": false,
+        "drawCalls": 0,
+        "uploads": 0
+      },
+      "windowReturnJumpCm": 0,
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 2616,
+        "uploads": 16,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 1,
+        "injectedDenials": 0,
+        "lockTransitions": [
+          {
+            "locked": true,
+            "trusted": true
+          },
+          {
+            "locked": false,
+            "trusted": true
+          }
+        ],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "capture",
+          "street",
+          "directory",
+          "street"
+        ],
+        "blurs": [
+          {
+            "trusted": false,
+            "hasFocus": true
+          }
+        ],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          },
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -7.188892038041114,
+          "y": 1.65000002190504,
+          "z": -3.998057451954769,
+          "fx": 0.8966046571731567,
+          "fz": -0.4373033046722412,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I2-capture-refusal-drag-normal": {
+      "status": "PASS",
+      "look": {
+        "before": {
+          "x": -780.000003047836,
+          "y": 165.00000558964877,
+          "z": -370.0000172724984,
+          "yaw": 64.00000029378718,
+          "pitch": 3.9999998206000176
+        },
+        "afterDragAndTurn": {
+          "x": -780.0000086483409,
+          "y": 164.99999997126054,
+          "z": -369.9999953780801,
+          "yaw": 56.51199950197101,
+          "pitch": 3.9999998206000176
+        }
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 2187,
+        "uploads": 16,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 1,
+        "injectedDenials": 1,
+        "lockTransitions": [],
+        "lockErrors": 1,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "capture",
+          "street"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -7.800000086483409,
+          "y": 1.6499999997126054,
+          "z": -3.699999953780801,
+          "fx": 0.8319697976112366,
+          "fz": -0.5504182577133179,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I2-capture-refusal-drag-reduce": {
+      "status": "PASS",
+      "look": {
+        "before": {
+          "x": -780.000003047836,
+          "y": 165.00000558964877,
+          "z": -370.0000172724984,
+          "yaw": 64.00000029378718,
+          "pitch": 3.9999998206000176
+        },
+        "afterDragAndTurn": {
+          "x": -779.9999928672015,
+          "y": 165.00000527828684,
+          "z": -369.99999308378335,
+          "yaw": 61.00299918411106,
+          "pitch": 3.9999998206000176
+        }
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 1986,
+        "uploads": 16,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 1,
+        "injectedDenials": 1,
+        "lockTransitions": [],
+        "lockErrors": 1,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "capture",
+          "street"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -7.799999928672015,
+          "y": 1.6500000527828682,
+          "z": -3.6999999308378335,
+          "fx": 0.8725144863128662,
+          "fz": -0.4835829734802246,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": true,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I3-injected-playback-403": {
+      "status": "PASS",
+      "alert": {
+        "role": "alert",
+        "name": "",
+        "ignored": false,
+        "focused": false,
+        "live": "assertive",
+        "focus": false,
+        "visible": true,
+        "focusVisible": false,
+        "outline": false,
+        "shadow": false
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "playback-info",
+          "status": 403,
+          "movie": "matinee-02"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 0,
+        "graphicsContexts": 0,
+        "drawCalls": 0,
+        "uploads": 0,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "row-matinee-02",
+          "details",
+          "play",
+          "H1",
+          "details",
+          "row-matinee-02",
+          "row-matinee-03",
+          "details",
+          "row-matinee-03"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": null,
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": null,
+        "glBackend": null,
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I3-native-context-loss": {
+      "status": "PASS",
+      "extensionInvoked": true,
+      "alert": {
+        "role": "alert",
+        "name": "",
+        "ignored": false,
+        "focused": false,
+        "live": "assertive",
+        "focus": false,
+        "visible": true,
+        "focusVisible": false,
+        "outline": false,
+        "shadow": false
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 227,
+        "uploads": 14,
+        "lost": 1,
+        "realLoss": 1,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "search",
+          "row-matinee-02",
+          "details"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -7.80000003047836,
+          "y": 1.6500000558964878,
+          "z": -3.700000172724984,
+          "fx": 0.8966046571731567,
+          "fz": -0.4373033046722412,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": null,
+        "glBackend": null,
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I3-context-loss-filtered-back": {
+      "status": "PASS",
+      "back": {
+        "focus": "search",
+        "originRowVisible": false
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 14341,
+        "uploads": 17,
+        "lost": 1,
+        "realLoss": 1,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "details",
+          "search"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -3.3210357667100414,
+          "y": 1.6499998742741688,
+          "z": -5.102192908342049,
+          "fx": 0.008914264850318432,
+          "fz": -0.9936498999595642,
+          "fy": -0.11216268688440323
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": null,
+        "glBackend": null,
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I3-stale-three-import-logout": {
+      "status": "PASS",
+      "invalidation": {
+        "commits": 2,
+        "oldRow": 0,
+        "oldDetails": 0,
+        "oldFocus": 0,
+        "oldStreet": 0
+      },
+      "heldRequests": 1,
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "POST",
+          "label": "logout",
+          "status": 204
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 0,
+        "graphicsContexts": 0,
+        "drawCalls": 0,
+        "uploads": 0,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "logout",
+          "username",
+          "password",
+          "login",
+          "search"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": null,
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": null,
+        "glBackend": null,
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I3-stale-poster-http-logout": {
+      "status": "PASS",
+      "invalidation": {
+        "commits": 2,
+        "oldRow": 0,
+        "oldDetails": 0,
+        "oldFocus": 0,
+        "oldStreet": 0
+      },
+      "heldRequests": 1,
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "POST",
+          "label": "logout",
+          "status": 204
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 227,
+        "uploads": 14,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "logout",
+          "username",
+          "password",
+          "login",
+          "search"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -7.80000003047836,
+          "y": 1.6500000558964878,
+          "z": -3.700000172724984,
+          "fx": 0.8966046571731567,
+          "fz": -0.4373033046722412,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I3-expired-session-from-world-poster": {
+      "status": "PASS",
+      "invalidation": {
+        "commits": 2,
+        "oldRow": 0,
+        "oldDetails": 0,
+        "oldFocus": 0,
+        "oldStreet": 0
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 401,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 227,
+        "uploads": 14,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "username",
+          "password",
+          "login",
+          "search"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -7.80000003047836,
+          "y": 1.6500000558964878,
+          "z": -3.700000172724984,
+          "fx": 0.8966046571731567,
+          "fz": -0.4373033046722412,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I3-stale-decoded-poster-logout": {
+      "status": "PASS",
+      "invalidation": {
+        "commits": 2,
+        "oldRow": 0,
+        "oldDetails": 0,
+        "oldFocus": 0,
+        "oldStreet": 0
+      },
+      "release": {
+        "held": 1,
+        "released": 1,
+        "lateDrawCalls": 0,
+        "lateUploads": 0
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "POST",
+          "label": "logout",
+          "status": 204
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 227,
+        "uploads": 14,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "logout",
+          "username",
+          "password",
+          "login",
+          "search"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 1,
+        "bitmapHeld": 1,
+        "bitmapReleased": 1,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -7.80000003047836,
+          "y": 1.6500000558964878,
+          "z": -3.700000172724984,
+          "fx": 0.8966046571731567,
+          "fz": -0.4373033046722412,
+          "fy": 0.06975647062063217
+        },
+        "blocked": false,
+        "bitmapGate": true,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I4-default-keyboard-no-graphics": {
+      "status": "PASS",
+      "ax": {
+        "username": {
+          "role": "textbox",
+          "name": "Username",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "password": {
+          "role": "textbox",
+          "name": "Password",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "login": {
+          "role": "button",
+          "name": "Sign in",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "search": {
+          "role": "searchbox",
+          "name": "FIND A FILM",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "directoryStatus": {
+          "role": "status",
+          "name": "",
+          "ignored": false,
+          "focused": false,
+          "live": "polite",
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "row": {
+          "role": "button",
+          "name": "Night at the Rialto 2026 · Crime · 6 min",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "details": {
+          "role": "heading",
+          "name": "Night at the Rialto",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "back": {
+          "role": "button",
+          "name": "Back to directory",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "play": {
+          "role": "button",
+          "name": "Play film",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "failedMedia": {
+          "role": "alert",
+          "name": "",
+          "ignored": false,
+          "focused": false,
+          "live": "assertive",
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "restored": {
+          "role": "button",
+          "name": "Night at the Rialto 2026 · Crime · 6 min",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        }
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "playback-info",
+          "status": 200,
+          "movie": "matinee-02"
+        },
+        {
+          "method": "GET",
+          "label": "stream-unavailable",
+          "status": 415,
+          "movie": "matinee-02"
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 0,
+        "graphicsContexts": 0,
+        "drawCalls": 0,
+        "uploads": 0,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "row-matinee-01",
+          "row-matinee-02",
+          "row-matinee-01",
+          "row-matinee-02",
+          "details",
+          "play",
+          "H1",
+          "details",
+          "row-matinee-02"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": null,
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": null,
+        "glBackend": null,
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I4-opt-in-keyboard-renderer-failure": {
+      "status": "PASS",
+      "ax": {
+        "username": {
+          "role": "textbox",
+          "name": "Username",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "password": {
+          "role": "textbox",
+          "name": "Password",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "login": {
+          "role": "button",
+          "name": "Sign in",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "search": {
+          "role": "searchbox",
+          "name": "FIND A FILM",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "directoryStatus": {
+          "role": "status",
+          "name": "",
+          "ignored": false,
+          "focused": false,
+          "live": "polite",
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "rendererFailure": {
+          "role": "alert",
+          "name": "",
+          "ignored": false,
+          "focused": false,
+          "live": "assertive",
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "row": {
+          "role": "button",
+          "name": "Night at the Rialto 2026 · Crime · 6 min",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "details": {
+          "role": "heading",
+          "name": "Night at the Rialto",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        },
+        "back": {
+          "role": "button",
+          "name": "Back to directory",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "play": {
+          "role": "button",
+          "name": "Play film",
+          "ignored": false,
+          "focused": false,
+          "live": null,
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "failedMedia": {
+          "role": "alert",
+          "name": "",
+          "ignored": false,
+          "focused": false,
+          "live": "assertive",
+          "focus": false,
+          "visible": true,
+          "focusVisible": false,
+          "outline": false,
+          "shadow": false
+        },
+        "restored": {
+          "role": "button",
+          "name": "Night at the Rialto 2026 · Crime · 6 min",
+          "ignored": false,
+          "focused": true,
+          "live": null,
+          "focus": true,
+          "visible": true,
+          "focusVisible": true,
+          "outline": true,
+          "shadow": false
+        }
+      },
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "POST",
+          "label": "playback-info",
+          "status": 200,
+          "movie": "matinee-02"
+        },
+        {
+          "method": "GET",
+          "label": "stream-unavailable",
+          "status": 415,
+          "movie": "matinee-02"
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 0,
+        "drawCalls": 0,
+        "uploads": 0,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "row-matinee-01",
+          "row-matinee-02",
+          "row-matinee-03",
+          "logout",
+          "explore",
+          "search",
+          "row-matinee-01",
+          "row-matinee-02",
+          "row-matinee-01",
+          "row-matinee-02",
+          "details",
+          "play",
+          "H1",
+          "details",
+          "row-matinee-02"
+        ],
+        "blurs": [
+          {
+            "trusted": true,
+            "hasFocus": false
+          }
+        ],
+        "surfaceBlurs": [],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": null,
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": null,
+        "glBackend": null,
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I5-normal": {
+      "status": "PASS",
+      "count": 3,
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 14369,
+        "uploads": 16,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "details"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -3.3590972234630496,
+          "y": 1.6499999679583937,
+          "z": -5.096812521356803,
+          "fx": 0.02061953768134117,
+          "fz": -0.9934759140014648,
+          "fy": -0.11216268688440323
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": false,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    },
+    "I5-reduce": {
+      "status": "PASS",
+      "count": 3,
+      "storage": {
+        "local": 0,
+        "session": 0,
+        "indexedDB": 0,
+        "cache": 0,
+        "cookies": false,
+        "browserCookies": 0
+      },
+      "requests": [
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05.html"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-Bn_2hHPu.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/rolldown-runtime-DRW34idl.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/sdk-transport-BGEQev7M.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/p05-DRciEeUg.css"
+        },
+        {
+          "method": "GET",
+          "label": "probe",
+          "status": 200
+        },
+        {
+          "method": "POST",
+          "label": "login",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "current-user",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "items",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/world-DVLa0GWr.js"
+        },
+        {
+          "method": "GET",
+          "label": "build",
+          "status": 200,
+          "file": "p05-assets/three-world-B8u5CYFW.js"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-03"
+        },
+        {
+          "method": "GET",
+          "label": "poster",
+          "status": 200,
+          "movie": "matinee-01"
+        }
+      ],
+      "foreignRequestsBlocked": 0,
+      "browser": {
+        "graphicsAttempts": 1,
+        "graphicsContexts": 1,
+        "drawCalls": 14495,
+        "uploads": 16,
+        "lost": 0,
+        "realLoss": 0,
+        "lockRequests": 0,
+        "injectedDenials": 0,
+        "lockTransitions": [],
+        "lockErrors": 0,
+        "focused": [
+          "username",
+          "password",
+          "login",
+          "search",
+          "explore",
+          "street",
+          "details"
+        ],
+        "blurs": [],
+        "surfaceBlurs": [
+          {
+            "trusted": true
+          }
+        ],
+        "bitmapNative": 0,
+        "bitmapHeld": 0,
+        "bitmapReleased": 0,
+        "errors": 0,
+        "unhandled": 0,
+        "pose": {
+          "x": -3.3993965357226106,
+          "y": 1.650000022578002,
+          "z": -5.097529417651767,
+          "fx": 0.029669735580682755,
+          "fz": -0.9932467937469482,
+          "fy": -0.11216268688440323
+        },
+        "blocked": false,
+        "bitmapGate": false,
+        "locked": false,
+        "glVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "glBackend": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "reduced": true,
+        "viewport": [
+          1280,
+          800
+        ],
+        "dpr": 1
+      }
+    }
+  },
+  "images": {
+    "normal-establishing": {
+      "file": "normal-establishing.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 108489,
+      "sha256": "4e921d4835a76dc5360d34837a016c0f0286a0ccf73004166d0740e82fb458f2",
+      "view": "establishing",
+      "motion": "normal",
+      "poseCm": {
+        "x": -780.000003047836,
+        "y": 165.00000558964877,
+        "z": -370.0000172724984,
+        "yaw": 64.00000029378718,
+        "pitch": 3.9999998206000176
+      }
+    },
+    "normal-preview": {
+      "file": "normal-preview.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 98220,
+      "sha256": "a1da6914e5e44cfb840a0b173cf580129d00b51e405dd61a2a35be7d6af5748d",
+      "view": "preview",
+      "motion": "normal",
+      "movie": "matinee-01",
+      "poseCm": {
+        "x": -335.909722346305,
+        "y": 164.99999679583937,
+        "z": -509.6812521356803,
+        "yaw": 1.1890000287982914,
+        "pitch": -6.440000058301624
+      }
+    },
+    "normal-details": {
+      "file": "normal-details.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 103972,
+      "sha256": "7d2ebe30c40fb119c838247109aa17fb1b3cf7f56458f888389aad28672a2a1c",
+      "view": "details",
+      "motion": "normal",
+      "movie": "matinee-01",
+      "poseCm": {
+        "x": -335.909722346305,
+        "y": 164.99999679583937,
+        "z": -509.6812521356803,
+        "yaw": 1.1890000287982914,
+        "pitch": -6.440000058301624
+      }
+    },
+    "reduce-establishing": {
+      "file": "reduce-establishing.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 108489,
+      "sha256": "4e921d4835a76dc5360d34837a016c0f0286a0ccf73004166d0740e82fb458f2",
+      "view": "establishing",
+      "motion": "reduce",
+      "poseCm": {
+        "x": -780.000003047836,
+        "y": 165.00000558964877,
+        "z": -370.0000172724984,
+        "yaw": 64.00000029378718,
+        "pitch": 3.9999998206000176
+      }
+    },
+    "reduce-preview": {
+      "file": "reduce-preview.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 98312,
+      "sha256": "b21d080b38b7097b2887c7ad1420f6c03ac1020f4d2458eb00f3e7c99a7785bb",
+      "view": "preview",
+      "motion": "reduce",
+      "movie": "matinee-01",
+      "poseCm": {
+        "x": -339.9396535722611,
+        "y": 165.0000022578002,
+        "z": -509.75294176517673,
+        "yaw": 1.711000010095194,
+        "pitch": -6.440000058301624
+      }
+    },
+    "reduce-details": {
+      "file": "reduce-details.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 104485,
+      "sha256": "c5aacbda9283a987e23706caa64a7ae1ffca71e15a18ea397997808c95087830",
+      "view": "details",
+      "motion": "reduce",
+      "movie": "matinee-01",
+      "poseCm": {
+        "x": -339.9396535722611,
+        "y": 165.0000022578002,
+        "z": -509.75294176517673,
+        "yaw": 1.711000010095194,
+        "pitch": -6.440000058301624
+      }
+    }
+  },
+  "failures": [],
+  "priorFailures": [],
+  "scope": {
+    "I1": "Built selection, 20 actual-input pavement crossings, focus and explicit action. The walk suite separately exercises deterministic frame rates.",
+    "I2": "Desktop keyboard/mouse automation, native headless Chromium pointer lock and canvas focus events. Controlled denial and window blur/return are injected.",
+    "I3": "Synthetic HTTP negotiation failure, media HTTP failure, GL loss, and stale async work. No decoded video, real lab playback, or saved position measured.",
+    "I4": "Keyboard automation and browser AX tree. Human keyboard-only: NOT TESTED. Named screen reader/browser: NOT TESTED. Human accessibility verdict open.",
+    "I5": "Portable JPEGs of the built viewport; human visual ratings: NOT TESTED.",
+    "limits": "No physical display, power measurement, physical alt-tab, speech, motion comfort, hardware benchmark, or real Jellyfin verification."
+  },
+  "source": {
+    "head": "f8b7265b0cce3ea0452bd64aedcfff4ca9de781e",
+    "dirty": false,
+    "sha256": "9a6caf2fe7680c2e9beca74272cabe2f984331a2abdbf318e6f26b3f32ac92d3",
+    "builtSha256": "9a6caf2fe7680c2e9beca74272cabe2f984331a2abdbf318e6f26b3f32ac92d3"
+  },
+  "environment": {
+    "arch": "x64",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "versions": {
+      "@jellyfin/sdk": "1.0.2",
+      "three": "0.187.0",
+      "@playwright/test": "1.65.1"
+    },
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics",
+    "cpuCount": 16,
+    "ramMiB": 61187,
+    "display": "headless, no physical display assumed",
+    "chromium": "156.0.8078.108",
+    "chromiumBuild": "Chromium 156.0.8078.108 built on Debian GNU/Linux 12 (bookworm)",
+    "chromiumHeadless": true
+  },
+  "build": {
+    "manifestSha256": "ef5f0ddb52ca2953cc5dbbe82d6695de69a385a03245e3fd9409678291cc2b55",
+    "files": [
+      {
+        "file": "p05-assets/hls-CCsf8DEd.js",
+        "bytes": 579037,
+        "sha256": "9f3809916e5ae83264613dd5c914baaaa59c41aab75877c95b803dcb5046f88a",
+        "three": false,
+        "rendererCode": false
+      },
+      {
+        "file": "p05-assets/p05-Bn_2hHPu.js",
+        "bytes": 264262,
+        "sha256": "86b6885a25e817940e27cb73099dc3e614377b8c1db26b345883f1a36f5bd076",
+        "three": false,
+        "rendererCode": false
+      },
+      {
+        "file": "p05-assets/p05-DRciEeUg.css",
+        "bytes": 9392,
+        "sha256": "1f9466d26a319a8eacb7f7d6e56517d7280d5efb1d3302772beb65a3546f3754",
+        "three": false,
+        "rendererCode": false
+      },
+      {
+        "file": "p05-assets/rolldown-runtime-DRW34idl.js",
+        "bytes": 299,
+        "sha256": "8739228c365a1e470365d6f0c662977553b7b5c500f8c08a7d4bf34457510027",
+        "three": false,
+        "rendererCode": false
+      },
+      {
+        "file": "p05-assets/sdk-transport-BGEQev7M.js",
+        "bytes": 208719,
+        "sha256": "88a851e825641fd3789ad54d77b623aa54c133fae77d0c07a22c853980a56025",
+        "three": false,
+        "rendererCode": false
+      },
+      {
+        "file": "p05-assets/three-world-B8u5CYFW.js",
+        "bytes": 529614,
+        "sha256": "c350155c3baa4d06d5cf41d424a5af3734bdb745d3a98e44fde6df05401698bd",
+        "three": true,
+        "rendererCode": true
+      },
+      {
+        "file": "p05-assets/world-DVLa0GWr.js",
+        "bytes": 49584,
+        "sha256": "2d0db155faacfcae44c42823db164019ebe454ac2f0ab8740d8158152d8f8018",
+        "three": false,
+        "rendererCode": false
+      },
+      {
+        "file": "p05.html",
+        "bytes": 780,
+        "sha256": "2faaadfe8b6ca726b4dba28dd5ee38ff6fbdffe789a3aea586baf86d856deb3f",
+        "three": false,
+        "rendererCode": false
+      }
+    ]
+  },
+  "listenerClosed": true
+}

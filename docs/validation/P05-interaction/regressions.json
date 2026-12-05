@@ -1,0 +1,60 @@
+{
+  "source": "f8b7265b0cce3ea0452bd64aedcfff4ca9de781e",
+  "commands": [
+    "npm run test:p03",
+    "npm run test:p03:survey",
+    "npm run test:p03:regressions"
+  ],
+  "status": "PASS",
+  "nonliveP01P06BrowserTests": 24,
+  "p03": {
+    "passed": true,
+    "plans": 5,
+    "planDigests": {
+      "empty": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07",
+      "single": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f",
+      "short": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e",
+      "blocks": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d",
+      "restricted": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "nodeCasesAndEditRecordsIdentical": true,
+    "browserDescriptorSets": 6,
+    "photos": 5,
+    "svgMaps": 10,
+    "mountedAnchorStations": 19,
+    "resourceCycles": 2,
+    "countsIdenticalPerStation": true,
+    "survey": [
+      {
+        "photos": 5,
+        "maps": 7,
+        "frame": 390,
+        "scroll": 390,
+        "contexts": 0,
+        "errors": 0
+      },
+      {
+        "photos": 5,
+        "maps": 7,
+        "frame": 1440,
+        "scroll": 1440,
+        "contexts": 0,
+        "errors": 0
+      }
+    ],
+    "comparison": "Compared with the accepted P03 receipts, including output file hashes and resource counts, not wall-clock timings."
+  },
+  "p02": {
+    "descriptors": 100,
+    "descriptorInventory": "28fc69c35326dd8b45cd45c3d0b0bd98b779a2ad002f36834f4b370e90f89033",
+    "jpegs": 201,
+    "sheets": 10,
+    "cycles": 2
+  },
+  "p06StaticPayload": {
+    "files": 7,
+    "directories": 1,
+    "sha256": "3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae"
+  },
+  "errors": []
+}

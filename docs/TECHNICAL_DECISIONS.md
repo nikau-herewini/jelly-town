@@ -10,6 +10,8 @@ T01-T20 were confirmed on 2026-11-30. See the [architecture](ARCHITECTURE.md) fo
 
 **P06 evidence update ([installed matrix and limits](validation/P06-deployment/RESULTS.md)):** the existing server served the static client under both tested mounts. The matching stock web tree worked intact below `official/`, including an independently authenticated dashboard, lazy libraries page and refresh. Its session survives a Jelly Town account switch. T03/T13 have restricted HLS and auth-restore evidence at the tested prefix; T01/T02/T17/T18 have payload, build-boundary and installed-browser evidence, not a Demo Town or Workshop implementation. See the separate rollback, upgrade and redistribution dispositions; do not infer a supported version range.
 
+**P05 evidence update ([measured handoff and limits](validation/P05-interaction/RESULTS.md)):** on the restricted 12.4.0/Chromium pairing, retaining one session-owned video across presentation changes worked for Direct and HLS, including genuine loss of the optional renderer. The default DOM path fetched no Three chunk; the opt-in failure path fetched it, recovered focus and still played. This supports the ownership split in T04/T05/T11-T14, not general hardware performance or a human accessibility verdict.
+
 ## T01 - Frontend technology stack
 
 **Status:** Accepted (2026-11-30). Deployment, playback and performance claims still require validation.
@@ -83,7 +85,7 @@ T01-T20 were confirmed on 2026-11-30. See the [architecture](ARCHITECTURE.md) fo
 
 **Technical references.** Vite [HTML build entries](https://vite.dev/guide/build.html#multi-page-app), [public directory behaviour](https://vite.dev/config/shared-options.html#publicdir) and [output directory](https://vite.dev/config/build-options.html#build-outdir); [npm workspaces](https://docs.npmjs.com/cli/using-npm/workspaces/).
 
-**Validation.** [P02](validation/P02-buildings/RESULTS.md) measured 100 matching headless, movie-projection and Workshop descriptors. The separate build produced a Workshop with no media client, and the P06 candidate tree remained byte-identical. Keep the import and emitted-bundle checks in subsequent builds; a future production town still needs integration evidence. P05 should observe zero renderer chunk requests during non-3D browse-to-play. In P06 the client output is the sole Jelly Town payload; the separately retained official client is covered by T19. Verify both on an unmodified Jellyfin server under the candidate base paths. Do not infer those results from the folder layout.
+**Validation.** [P02](validation/P02-buildings/RESULTS.md) measured 100 matching headless, movie-projection and Workshop descriptors. The separate build produced a Workshop with no media client, and the P06 candidate tree remained byte-identical. Keep the import and emitted-bundle checks in subsequent builds; a future production town still needs integration evidence. In [P05](validation/P05-interaction/RESULTS.md) the default non-3D browse-to-play route requested no Three chunk and attempted no WebGL context; failed opt-in did request the lazy renderer before returning to the same DOM path. In P06 the client output is the sole Jelly Town payload; the separately retained official client is covered by T19. Verify both on an unmodified Jellyfin server under the candidate base paths. Do not infer those results from the folder layout.
 
 ## T03 - Jellyfin API integration and authentication
 
