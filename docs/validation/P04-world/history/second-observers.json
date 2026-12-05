@@ -1,0 +1,297 @@
+{
+  "revision": "8b31927bc47184e22719dbfdf2bf7d751d416883",
+  "input": "a4f241b792dff7530b6616c54aec8825979d4367537190284ecbaffd0eefab93",
+  "state": "FAIL",
+  "cases": [
+    {
+      "size": 100,
+      "cold": 1,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 100,
+      "cold": 2,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 100,
+      "cold": 3,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera",
+        "far JPEG: eye height and GL camera",
+        "warmup: mid: eye height and GL camera",
+        "warmup: far: eye height and GL camera",
+        "warmup: return: eye height and GL camera",
+        "repeat-1: mid: eye height and GL camera",
+        "repeat-1: far: eye height and GL camera",
+        "repeat-1: return: eye height and GL camera",
+        "repeat-2: mid: eye height and GL camera",
+        "repeat-2: far: eye height and GL camera",
+        "repeat-2: return: eye height and GL camera",
+        "repeat-3: mid: eye height and GL camera",
+        "repeat-3: far: eye height and GL camera",
+        "repeat-3: return: eye height and GL camera",
+        "repeat-4: mid: eye height and GL camera",
+        "repeat-4: far: eye height and GL camera",
+        "repeat-4: return: eye height and GL camera",
+        "repeat-5: mid: eye height and GL camera",
+        "repeat-5: far: eye height and GL camera",
+        "repeat-5: return: eye height and GL camera",
+        "origin-only static transport and empty browser cache"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 7,
+      "completeRoutes": 6,
+      "actualStops": [
+        [
+          "mid",
+          12
+        ],
+        [
+          "far",
+          4
+        ],
+        [
+          "return",
+          6
+        ]
+      ],
+      "staleBadge": 6
+    },
+    {
+      "size": 1000,
+      "cold": 1,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 1000,
+      "cold": 2,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 1000,
+      "cold": 3,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera",
+        "far JPEG: eye height and GL camera",
+        "warmup: mid: eye height and GL camera",
+        "warmup: far: eye height and GL camera",
+        "warmup: return: eye height and GL camera",
+        "repeat-1: mid: eye height and GL camera",
+        "repeat-1: far: eye height and GL camera",
+        "repeat-1: return: eye height and GL camera",
+        "repeat-2: mid: eye height and GL camera",
+        "repeat-2: far: eye height and GL camera",
+        "repeat-2: return: eye height and GL camera",
+        "repeat-3: mid: eye height and GL camera",
+        "repeat-3: far: eye height and GL camera",
+        "repeat-3: return: eye height and GL camera",
+        "repeat-4: mid: eye height and GL camera",
+        "repeat-4: far: eye height and GL camera",
+        "repeat-4: return: eye height and GL camera",
+        "repeat-5: mid: eye height and GL camera",
+        "repeat-5: far: eye height and GL camera",
+        "repeat-5: return: eye height and GL camera",
+        "origin-only static transport and empty browser cache"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 7,
+      "completeRoutes": 6,
+      "actualStops": [
+        [
+          "mid",
+          12
+        ],
+        [
+          "far",
+          8
+        ],
+        [
+          "return",
+          6
+        ]
+      ],
+      "staleBadge": 6
+    },
+    {
+      "size": 5000,
+      "cold": 1,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 5000,
+      "cold": 2,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 5000,
+      "cold": 3,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera",
+        "far JPEG: eye height and GL camera",
+        "warmup: mid: eye height and GL camera",
+        "warmup: far: eye height and GL camera",
+        "warmup: return: eye height and GL camera",
+        "repeat-1: mid: eye height and GL camera",
+        "repeat-1: far: eye height and GL camera",
+        "repeat-1: return: eye height and GL camera",
+        "repeat-2: mid: eye height and GL camera",
+        "repeat-2: far: eye height and GL camera",
+        "repeat-2: return: eye height and GL camera",
+        "repeat-3: mid: eye height and GL camera",
+        "repeat-3: far: eye height and GL camera",
+        "repeat-3: return: eye height and GL camera",
+        "repeat-4: mid: eye height and GL camera",
+        "repeat-4: far: eye height and GL camera",
+        "repeat-4: return: eye height and GL camera",
+        "repeat-5: mid: eye height and GL camera",
+        "repeat-5: far: eye height and GL camera",
+        "repeat-5: return: eye height and GL camera",
+        "origin-only static transport and empty browser cache"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 7,
+      "completeRoutes": 6,
+      "actualStops": [
+        [
+          "mid",
+          13
+        ],
+        [
+          "far",
+          8
+        ],
+        [
+          "return",
+          6
+        ]
+      ],
+      "staleBadge": 6
+    },
+    {
+      "size": 20000,
+      "cold": 1,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 20000,
+      "cold": 2,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 0,
+      "completeRoutes": 0,
+      "staleBadge": 6
+    },
+    {
+      "size": 20000,
+      "cold": 3,
+      "state": "FAIL",
+      "failed": [
+        "initial arrival: eye height and GL camera",
+        "far JPEG: eye height and GL camera",
+        "warmup: mid: eye height and GL camera",
+        "warmup: far: eye height and GL camera",
+        "warmup: return: eye height and GL camera",
+        "repeat-1: mid: eye height and GL camera",
+        "repeat-1: far: eye height and GL camera",
+        "repeat-1: return: eye height and GL camera",
+        "repeat-2: mid: eye height and GL camera",
+        "repeat-2: far: eye height and GL camera",
+        "repeat-2: return: eye height and GL camera",
+        "repeat-3: mid: eye height and GL camera",
+        "repeat-3: far: eye height and GL camera",
+        "repeat-3: return: eye height and GL camera",
+        "repeat-4: mid: eye height and GL camera",
+        "repeat-4: far: eye height and GL camera",
+        "repeat-4: return: eye height and GL camera",
+        "repeat-5: mid: eye height and GL camera",
+        "repeat-5: far: eye height and GL camera",
+        "repeat-5: return: eye height and GL camera",
+        "origin-only static transport and empty browser cache"
+      ],
+      "camera": null,
+      "networkCacheOrInternalNotSeparated": 7,
+      "completeRoutes": 6,
+      "actualStops": [
+        [
+          "mid",
+          12
+        ],
+        [
+          "far",
+          6
+        ],
+        [
+          "return",
+          6
+        ]
+      ],
+      "staleBadge": 6
+    }
+  ],
+  "closeout": {
+    "browser": {
+      "browserClosed": true,
+      "privateHomeRemoved": true
+    },
+    "server": {
+      "listenerClosed": true
+    }
+  },
+  "observed": "The GL witness could not see a viewMatrix uniform (optimized out). CDP counted cache events without identifying the request class. The far photo badge showed the arrival count, not the far count. All 12 original cold cases failed; do not treat these camera or cache observations as passing."
+}
