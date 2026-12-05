@@ -7,6 +7,12 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build:client": "vite build",
+    "build:p05": "vite build --config vite.interaction.config.ts",
+    "test:p05:fixture": "node tools/p05/fixture.mjs",
+    "build:p05:review": "vite build --config vite.interaction-review.config.ts",
+    "test:p05:review": "npm run build:p05:review && node tools/p05/review-check.mjs",
+    "test:p05:live": "node tools/p05/live.mjs",
+    "test:p05": "vitest run --config vitest.config.ts tests/unit/p05-walk.test.ts && npm run build:p05 && npm run test:p05:fixture",
     "build:street-workshop": "vite build --config vite.street.config.ts",
     "test:p03:node": "node tools/p03/batch.ts",
     "test:p03:browser": "node tools/p03/capture.mjs",

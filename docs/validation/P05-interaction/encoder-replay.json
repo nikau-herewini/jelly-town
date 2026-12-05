@@ -1,0 +1,16 @@
+{
+  "scope": "Fresh encoder records created during the clean locked real replay, counted against the private pre-run file inventory. Aggregate diagnostic only; no file names, paths, URLs, IDs, raw logs or commands.",
+  "revision": "f8b7265b0cce3ea0452bd64aedcfff4ca9de781e",
+  "beforeCount": 14,
+  "newRecords": 5,
+  "counts": {
+    "film": 5,
+    "input": 5,
+    "output": 5,
+    "conversion": 5,
+    "container": 5
+  },
+  "input": "MPEG-2 video",
+  "output": "H.264 (libx264)",
+  "container": "HLS"
+}

@@ -1,0 +1,88 @@
+{
+  "scope": "Original adverse stations measured by the independent unit oracle; centimetres. The illegal start is a required rejection, not a valid occlusion test.",
+  "command": "P05_WALK_REPORT=1 npm exec --offline -- vitest run --config vitest.config.ts tests/unit/p05-walk.test.ts",
+  "revision": "d4e900cb420c3e62730ac6a514ba5b2fe1c4915d",
+  "testsPassed": 28,
+  "records": [
+    {
+      "caseId": "I1-corner-ray-original@16.67",
+      "feet": [
+        -58,
+        0,
+        -871
+      ],
+      "minCm": 25.317977802344327,
+      "start": "refused"
+    },
+    {
+      "caseId": "I2-corner-straight-original@16.67",
+      "minCm": 30,
+      "contact": [
+        -681.9373774505092,
+        0,
+        -894.0626225494908
+      ],
+      "contactCm": 29.99999999999996,
+      "end": [
+        -690,
+        0,
+        -1088.029108869362
+      ]
+    },
+    {
+      "caseId": "I2-corner-diagonal-original@16.67",
+      "minCm": 30,
+      "contact": [
+        -681.9373774505092,
+        0,
+        -894.0626225494908
+      ],
+      "contactCm": 29.99999999999996,
+      "end": [
+        -690,
+        0,
+        -1088.029108869361
+      ]
+    },
+    {
+      "caseId": "I1-corner-ray-original@100",
+      "feet": [
+        -58,
+        0,
+        -871
+      ],
+      "minCm": 25.317977802344327,
+      "start": "refused"
+    },
+    {
+      "caseId": "I2-corner-straight-original@100",
+      "minCm": 30,
+      "contact": [
+        -681.9373774505092,
+        0,
+        -894.0626225494908
+      ],
+      "contactCm": 29.99999999999996,
+      "end": [
+        -690,
+        0,
+        -1089.5819242035552
+      ]
+    },
+    {
+      "caseId": "I2-corner-diagonal-original@100",
+      "minCm": 30,
+      "contact": [
+        -681.9373774505092,
+        0,
+        -894.0626225494908
+      ],
+      "contactCm": 29.99999999999996,
+      "end": [
+        -690,
+        0,
+        -1089.5819242035552
+      ]
+    }
+  ]
+}

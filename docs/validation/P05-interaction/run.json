@@ -1,0 +1,300 @@
+{
+  "experiment": "P05",
+  "overall": "PARTIAL",
+  "reason": "Technical gates passed on the declared pairing. The integrated interface was accepted at visual review. A human keyboard-only task and a named screen reader/browser remain untested.",
+  "protocolCommit": "9719f1e23d552590fe955ff2f790d678160cf0b5",
+  "cameraAndFixtureCommit": "f8b7265b0cce3ea0452bd64aedcfff4ca9de781e",
+  "finalRealObserverCommit": "d4e900cb420c3e62730ac6a514ba5b2fe1c4915d",
+  "scope": {
+    "release": false,
+    "use": "Bounded static diagnostic, not a P06 replacement.",
+    "source": "Fixed one-block p05-studio for synthetic input and images; stock-correlated restricted Reader B for real media.",
+    "playbackPairing": "Jellyfin server and web 12.4.0; FFmpeg 8.1.3-Jellyfin (software); Chromium 156.0.8078.108 / SwiftShader.",
+    "state": "Memory-only auth; no application-owned persistent placement, media or player state.",
+    "hardware": "Physical display, integrated-GPU performance, power, physical alt-tab and loudness NOT TESTED."
+  },
+  "build": {
+    "revision": "d4e900cb420c3e62730ac6a514ba5b2fe1c4915d",
+    "sourceSha256": "9a6caf2fe7680c2e9beca74272cabe2f984331a2abdbf318e6f26b3f32ac92d3",
+    "payloadSha256": "1ab586f9b51b240464422670cbeff9348c92735571ffd1d4af217639968353e2",
+    "inventorySha256": "ef5f0ddb52ca2953cc5dbbe82d6695de69a385a03245e3fd9409678291cc2b55",
+    "lockSha256": "4cba57464c7ddc02140896a91781c01a939abf91d63e1a13265a305068fd7e29",
+    "sdk": "1.0.2",
+    "three": "0.187.0",
+    "playwright": "1.65.1",
+    "files": 9,
+    "javascript": 6,
+    "threeChunks": 1
+  },
+  "toolVersions": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "gates": {
+    "I1": "PASS: timed/ranged/occluded selection and zero unattended opens on the fixed routes.",
+    "I2": "PASS on the tested model and browser inputs; actual OS window switching NOT TESTED.",
+    "I3": "PASS for Direct and HLS on the restricted pairing, including post-resume UI handoff.",
+    "I4": {
+      "automatedKeyboard": "PASS",
+      "checkedAXRolesNamesFocusAndLiveSemantics": "PASS",
+      "humanKeyboardOnly": "NOT TESTED",
+      "namedReaderBrowser": "NOT TESTED",
+      "overall": "PARTIAL"
+    },
+    "I5": {
+      "sixCapturesAndReviewAid": "PASS",
+      "humanVisualReview": "PASS",
+      "overall": "PASS"
+    }
+  },
+  "measuredCommands": [
+    {
+      "commands": [
+        "npm ci --no-audit --no-fund",
+        "npm run typecheck",
+        "npm test"
+      ],
+      "status": "PASS",
+      "unitTests": 189,
+      "p05WalkTestsIncluded": 28
+    },
+    {
+      "commands": [
+        "npm run build:p05",
+        "npm run test:p05:fixture",
+        "npm run test:p05:review",
+        "npm run test:p05"
+      ],
+      "status": "PASS",
+      "scope": "Locked fixture and review, and a second whole fixture via the aggregate test:p05 command. Nine static entry files byte-identical in the two builds."
+    },
+    {
+      "commands": [
+        "tools/p01/lab/check.sh",
+        "node tools/p05/lab.mjs install",
+        "npm run test:p05:live"
+      ],
+      "status": "PASS",
+      "scope": "Qualified loopback server only; two final runs with tightened observer."
+    },
+    {
+      "commands": [
+        "npm run test:p03",
+        "npm run test:p03:survey",
+        "npm run test:p03:regressions"
+      ],
+      "status": "PASS",
+      "details": "regressions.json"
+    }
+  ],
+  "syntheticBrowser": {
+    "locked": {
+      "caseStatuses": {
+        "I1-passive-browser-replay": "PASS",
+        "I1-deliberate-doors": "PASS",
+        "I2-native-lock-unlock-blur": "PASS",
+        "I2-capture-refusal-drag-normal": "PASS",
+        "I2-capture-refusal-drag-reduce": "PASS",
+        "I3-injected-playback-403": "PASS",
+        "I3-native-context-loss": "PASS",
+        "I3-context-loss-filtered-back": "PASS",
+        "I3-stale-three-import-logout": "PASS",
+        "I3-stale-poster-http-logout": "PASS",
+        "I3-expired-session-from-world-poster": "PASS",
+        "I3-stale-decoded-poster-logout": "PASS",
+        "I4-default-keyboard-no-graphics": "PASS",
+        "I4-opt-in-keyboard-renderer-failure": "PASS",
+        "I5-normal": "PASS",
+        "I5-reduce": "PASS"
+      },
+      "poses": 4535,
+      "crossings": 20,
+      "details": 0,
+      "watch": 0,
+      "playEvents": 0,
+      "playingEvents": 0,
+      "negotiations": 0,
+      "playStarts": 0,
+      "filteredBack": {
+        "focus": "search",
+        "originRowVisible": false
+      },
+      "images": 6,
+      "listenerClosed": true
+    },
+    "repeat": {
+      "poses": 4567,
+      "crossings": 20,
+      "details": 0,
+      "watch": 0,
+      "playEvents": 0,
+      "playingEvents": 0,
+      "negotiations": 0,
+      "playStarts": 0,
+      "filteredBack": {
+        "focus": "search",
+        "originRowVisible": false
+      },
+      "images": 6,
+      "listenerClosed": true
+    },
+    "repeatHead": "f8b7265b0cce3ea0452bd64aedcfff4ca9de781e",
+    "repeatDirty": true,
+    "sourceMatches": true,
+    "staticEstablishingFramesIdentical": true,
+    "comparison": "All case statuses, directional crossings, selected targets, zero unwanted actions and image roles agree. Exact camera timings and frame hashes on a walk are not gates."
+  },
+  "realRestricted": {
+    "measured": {
+      "casesPassed": 10,
+      "cleanupWarnings": 0,
+      "clips": {
+        "i3-direct": {
+          "method": "DirectPlay",
+          "spatial": true,
+          "initial": {
+            "seconds": 5.025,
+            "frames": 121
+          },
+          "afterLoss": {
+            "seconds": 2.011,
+            "frames": 48
+          },
+          "settledFullscreen": {
+            "milliseconds": 1105,
+            "callbacks": 0,
+            "draws": 0,
+            "uploads": 0
+          },
+          "saved": {
+            "stockDetailsSeconds": 93.746,
+            "reopenedVideoSeconds": 93.755,
+            "deltaSeconds": 0.009,
+            "frames": 50
+          },
+          "negotiations": 1,
+          "resumedStopReturned": true
+        },
+        "i3-encode": {
+          "method": "Transcode",
+          "spatial": true,
+          "initial": {
+            "seconds": 5.015,
+            "frames": 120
+          },
+          "afterLoss": {
+            "seconds": 2.038,
+            "frames": 49
+          },
+          "settledFullscreen": {
+            "milliseconds": 1104,
+            "callbacks": 0,
+            "draws": 0,
+            "uploads": 0
+          },
+          "saved": {
+            "stockDetailsSeconds": 93.476,
+            "reopenedVideoSeconds": 93.489,
+            "deltaSeconds": 0.013,
+            "frames": 49
+          },
+          "negotiations": 1,
+          "resumedStopReturned": true
+        }
+      },
+      "privacyContexts": 7
+    },
+    "locked": {
+      "casesPassed": 10,
+      "cleanupWarnings": 0,
+      "clips": {
+        "i3-direct": {
+          "method": "DirectPlay",
+          "spatial": true,
+          "initial": {
+            "seconds": 5.017,
+            "frames": 121
+          },
+          "afterLoss": {
+            "seconds": 2.004,
+            "frames": 48
+          },
+          "settledFullscreen": {
+            "milliseconds": 1106,
+            "callbacks": 0,
+            "draws": 0,
+            "uploads": 0
+          },
+          "saved": {
+            "stockDetailsSeconds": 93.748,
+            "reopenedVideoSeconds": 93.756,
+            "deltaSeconds": 0.007,
+            "frames": 50
+          },
+          "negotiations": 1,
+          "resumedStopReturned": true
+        },
+        "i3-encode": {
+          "method": "Transcode",
+          "spatial": true,
+          "initial": {
+            "seconds": 5.007,
+            "frames": 119
+          },
+          "afterLoss": {
+            "seconds": 2.039,
+            "frames": 49
+          },
+          "settledFullscreen": {
+            "milliseconds": 1104,
+            "callbacks": 0,
+            "draws": 0,
+            "uploads": 0
+          },
+          "saved": {
+            "stockDetailsSeconds": 93.478,
+            "reopenedVideoSeconds": 93.487,
+            "deltaSeconds": 0.01,
+            "frames": 49
+          },
+          "negotiations": 1,
+          "resumedStopReturned": true
+        }
+      },
+      "privacyContexts": 7
+    },
+    "sameBuild": true,
+    "scope": "Independent contexts on the same fresh, qualified lab. Scoped stock-verified baseline reset before each trial; not independent server installations."
+  },
+  "review": {
+    "artifact": "p05-at-the-cinema-door",
+    "humanVerdict": "LGTM",
+    "verdictScope": "Overall visual approval of the combined street and film panel; no separate ratings or human input observations.",
+    "images": "plates/",
+    "scope": "Static contact sheet and optional isolated keyboard rehearsal with an original local leader. No real server or human verdict in the rehearsal test."
+  },
+  "closure": {
+    "fixtureListenerClosed": true,
+    "guardedServerStopped": true,
+    "stockEntryReverifiedAfterRun": true,
+    "noTCP4OrTCP6LabListener": true,
+    "loopbackProbe": "ECONNREFUSED"
+  },
+  "evidence": [
+    "EXPERIMENT.md",
+    "RESULTS.md",
+    "REPRODUCE.md",
+    "REVIEW.md",
+    "HISTORY.md",
+    "fixture.json",
+    "live.json",
+    "live-replay.json",
+    "encoder-replay.json",
+    "regressions.json",
+    "build-inventory.json",
+    "history/walk-stations.json"
+  ]
+}

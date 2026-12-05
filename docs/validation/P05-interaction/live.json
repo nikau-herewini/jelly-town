@@ -1,0 +1,1188 @@
+{
+  "protocol": "P05",
+  "pairing": "real-lab",
+  "utc": "2026-12-05T03:42:54.350Z",
+  "cases": {
+    "preflight": {
+      "status": "PASS"
+    },
+    "stock-b": {
+      "status": "PASS",
+      "permittedAliases": [
+        "Direct",
+        "Encode",
+        "No Poster"
+      ],
+      "independentStockMembership": true,
+      "setupOnlyPlaybackReset": {
+        "operation": "P01 standard unplayed reset",
+        "scope": "Reader B Direct and Encode only",
+        "movies": [
+          {
+            "alias": "Direct",
+            "needed": false,
+            "resetAccepted": false,
+            "stockZeroConfirmed": true
+          },
+          {
+            "alias": "Encode",
+            "needed": false,
+            "resetAccepted": false,
+            "stockZeroConfirmed": true
+          }
+        ]
+      }
+    },
+    "i3-direct": {
+      "status": "PASS",
+      "reducedMotion": false,
+      "entry": {
+        "via": "spatial-preview",
+        "action": "E",
+        "matched": true
+      },
+      "initial": {
+        "seconds": 5.025,
+        "frames": 121
+      },
+      "worldBaseline": {
+        "backend": "SwiftShader",
+        "callbacks": 312,
+        "draws": 29300,
+        "uploads": 39
+      },
+      "fullscreenEvents": {
+        "fullscreenEnter": 1,
+        "fullscreenExit": 1
+      },
+      "settledFullscreen": {
+        "milliseconds": 1105,
+        "callbacks": 0,
+        "draws": 0,
+        "uploads": 0
+      },
+      "seek": {
+        "targetSeconds": 90,
+        "observedSeconds": 90
+      },
+      "afterLoss": {
+        "seconds": 2.011,
+        "frames": 48
+      },
+      "firstMediaCorrelation": {
+        "direct": {
+          "successful": 2,
+          "exactItem": 2,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 2,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 2,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 2
+        },
+        "playlist": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        },
+        "segment": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        }
+      },
+      "firstPlayback": {
+        "method": "DirectPlay",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 0,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 5.201,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 90,
+            "paused": true,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 90,
+            "paused": true,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 93.633,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 93.746,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 2,
+        "playlistResponses": 0,
+        "uniqueSegments": 0,
+        "stopSeconds": 93.746,
+        "rendererAtStop": "SwiftShader"
+      },
+      "returnedAfterLoss": true,
+      "saved": {
+        "stockDetailsSeconds": 93.746,
+        "reopenedVideoSeconds": 93.755,
+        "deltaSeconds": 0.009,
+        "frames": 50
+      },
+      "resumedMediaCorrelation": {
+        "direct": {
+          "successful": 2,
+          "exactItem": 2,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 2,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 2,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 2
+        },
+        "playlist": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        },
+        "segment": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        }
+      },
+      "resumedPlayback": {
+        "method": "DirectPlay",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 93.746,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 95.821,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 2,
+        "playlistResponses": 0,
+        "uniqueSegments": 0,
+        "stopSeconds": 95.821,
+        "rendererAtStop": "unobserved"
+      },
+      "resumedStopReturned": true
+    },
+    "i3-encode": {
+      "status": "PASS",
+      "reducedMotion": true,
+      "entry": {
+        "via": "spatial-preview",
+        "action": "E",
+        "matched": true
+      },
+      "initial": {
+        "seconds": 5.015,
+        "frames": 120
+      },
+      "worldBaseline": {
+        "backend": "SwiftShader",
+        "callbacks": 93,
+        "draws": 9072,
+        "uploads": 39
+      },
+      "fullscreenEvents": {
+        "fullscreenEnter": 1,
+        "fullscreenExit": 1
+      },
+      "settledFullscreen": {
+        "milliseconds": 1104,
+        "callbacks": 0,
+        "draws": 0,
+        "uploads": 0
+      },
+      "seek": {
+        "targetSeconds": 90,
+        "observedSeconds": 90
+      },
+      "afterLoss": {
+        "seconds": 2.038,
+        "frames": 49
+      },
+      "firstMediaCorrelation": {
+        "direct": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        },
+        "playlist": {
+          "successful": 2,
+          "exactItem": 0,
+          "uuidFormatOnly": 2,
+          "itemMismatch": 0,
+          "sourceExact": 2,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 2,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 2,
+          "urlKey": 0
+        },
+        "segment": {
+          "successful": 80,
+          "exactItem": 0,
+          "uuidFormatOnly": 80,
+          "itemMismatch": 0,
+          "sourceExact": 80,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 80,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 80,
+          "urlKey": 0
+        }
+      },
+      "firstPlayback": {
+        "method": "Transcode",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 0,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 4.948,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 90,
+            "paused": true,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 90,
+            "paused": true,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 93.374,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 93.476,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 0,
+        "playlistResponses": 2,
+        "uniqueSegments": 80,
+        "stopSeconds": 93.476,
+        "rendererAtStop": "SwiftShader"
+      },
+      "returnedAfterLoss": true,
+      "saved": {
+        "stockDetailsSeconds": 93.476,
+        "reopenedVideoSeconds": 93.489,
+        "deltaSeconds": 0.013,
+        "frames": 49
+      },
+      "resumedMediaCorrelation": {
+        "direct": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        },
+        "playlist": {
+          "successful": 2,
+          "exactItem": 0,
+          "uuidFormatOnly": 2,
+          "itemMismatch": 0,
+          "sourceExact": 2,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 2,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 2,
+          "urlKey": 0
+        },
+        "segment": {
+          "successful": 50,
+          "exactItem": 0,
+          "uuidFormatOnly": 50,
+          "itemMismatch": 0,
+          "sourceExact": 50,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 50,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 50,
+          "urlKey": 0
+        }
+      },
+      "resumedPlayback": {
+        "method": "Transcode",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 93.476,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 95.535,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 0,
+        "playlistResponses": 2,
+        "uniqueSegments": 50,
+        "stopSeconds": 95.535,
+        "rendererAtStop": "unobserved"
+      },
+      "resumedStopReturned": true
+    },
+    "i3-direct-healthy-return": {
+      "status": "PASS",
+      "entry": {
+        "via": "spatial-preview",
+        "action": "E",
+        "matched": true
+      },
+      "initial": {
+        "seconds": 3.045,
+        "frames": 74
+      },
+      "fullscreenEvents": {
+        "fullscreenEnter": 1,
+        "fullscreenExit": 1
+      },
+      "inFullscreen": {
+        "seconds": 1.053,
+        "frames": 25
+      },
+      "nativeVolume": {
+        "original": 1,
+        "decreased": 0.95,
+        "restored": true,
+        "audioOutputMeasured": false
+      },
+      "afterFullscreen": {
+        "seconds": 1.053,
+        "frames": 25
+      },
+      "fullscreenKeptVideoAndSource": true,
+      "streetReturn": {
+        "sameCanvas": true,
+        "focusRestored": true,
+        "sameContext": true,
+        "heldMovementCanceled": true,
+        "displacementCm": 0,
+        "automaticLockEntries": 0,
+        "turnDegrees": 7.51
+      },
+      "mediaCorrelation": {
+        "direct": {
+          "successful": 1,
+          "exactItem": 1,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 1,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 1,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 1
+        },
+        "playlist": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        },
+        "segment": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        }
+      },
+      "playback": {
+        "method": "DirectPlay",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 0,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "progress",
+            "seconds": 4.946,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 5.439,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 1,
+        "playlistResponses": 0,
+        "uniqueSegments": 0,
+        "stopSeconds": 5.439,
+        "rendererAtStop": "SwiftShader"
+      }
+    },
+    "i3-denied": {
+      "status": "PASS",
+      "injection": {
+        "intentionalHTTPStatus": 403,
+        "decodedAfterDenial": 0,
+        "directoryReturn": true
+      },
+      "recovery": {
+        "seconds": 2.028,
+        "frames": 49
+      },
+      "realPlaybackAfterDenial": {
+        "method": "DirectPlay",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 0,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 2.052,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 1,
+        "playlistResponses": 0,
+        "uniqueSegments": 0,
+        "stopSeconds": 2.052,
+        "rendererAtStop": "unobserved"
+      }
+    },
+    "i3-stale-world": {
+      "status": "PASS",
+      "logout": {
+        "accepted": 204,
+        "oldSession": 401,
+        "heldRealPoster": true,
+        "staleUpdates": 0
+      }
+    },
+    "i4-clean": {
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "username",
+          "role": "textbox",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "password",
+          "role": "textbox",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "sign-in",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "directory-search",
+          "role": "searchbox",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "non-first-row",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "movie-heading",
+          "role": "heading",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "play-movie",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "player-heading",
+          "role": "heading",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "heading-after-player-back",
+          "role": "heading",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "back-from-details",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "restored-row",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        }
+      ],
+      "directoryStatus": {
+        "role": "status",
+        "exposed": true,
+        "occupied": true,
+        "politeness": "polite"
+      },
+      "playing": {
+        "seconds": 2.021,
+        "frames": 48
+      },
+      "playbackStatus": {
+        "role": "status",
+        "exposed": true,
+        "occupied": true,
+        "politeness": "polite"
+      },
+      "mediaCorrelation": {
+        "direct": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        },
+        "playlist": {
+          "successful": 2,
+          "exactItem": 0,
+          "uuidFormatOnly": 2,
+          "itemMismatch": 0,
+          "sourceExact": 2,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 2,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 2,
+          "urlKey": 0
+        },
+        "segment": {
+          "successful": 49,
+          "exactItem": 0,
+          "uuidFormatOnly": 49,
+          "itemMismatch": 0,
+          "sourceExact": 49,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 49,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 49,
+          "urlKey": 0
+        }
+      },
+      "delivery": {
+        "method": "Transcode",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 0,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 2.052,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 0,
+        "playlistResponses": 2,
+        "uniqueSegments": 49,
+        "stopSeconds": 2.052,
+        "rendererAtStop": "unobserved"
+      },
+      "input": {
+        "trustedKeyDown": 60,
+        "trustedPointerDown": 0
+      },
+      "inventory": {
+        "requested": 4,
+        "three": 0,
+        "unknown": 0
+      },
+      "graphics": {
+        "attempted": 0,
+        "failed": 0,
+        "created": 0,
+        "remainingCanvas": 0
+      },
+      "keyboardAutomation": "PASS",
+      "accessibilityTree": "PASS for checked semantics"
+    },
+    "i4-create-failure": {
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "username",
+          "role": "textbox",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "password",
+          "role": "textbox",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "sign-in",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "directory-search",
+          "role": "searchbox",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "opt-in",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "recovery-search",
+          "role": "searchbox",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "non-first-row",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "movie-heading",
+          "role": "heading",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "play-movie",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "player-heading",
+          "role": "heading",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "heading-after-player-back",
+          "role": "heading",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "back-from-details",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        },
+        {
+          "step": "restored-row",
+          "role": "button",
+          "named": true,
+          "visible": true,
+          "focusVisible": true,
+          "indicator": true
+        }
+      ],
+      "directoryStatus": {
+        "role": "status",
+        "exposed": true,
+        "occupied": true,
+        "politeness": "polite"
+      },
+      "recoveryAlert": {
+        "role": "alert",
+        "exposed": true,
+        "occupied": true,
+        "politeness": "assertive"
+      },
+      "playing": {
+        "seconds": 2.011,
+        "frames": 47
+      },
+      "playbackStatus": {
+        "role": "status",
+        "exposed": true,
+        "occupied": true,
+        "politeness": "polite"
+      },
+      "mediaCorrelation": {
+        "direct": {
+          "successful": 0,
+          "exactItem": 0,
+          "uuidFormatOnly": 0,
+          "itemMismatch": 0,
+          "sourceExact": 0,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 0,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 0,
+          "urlKey": 0
+        },
+        "playlist": {
+          "successful": 2,
+          "exactItem": 0,
+          "uuidFormatOnly": 2,
+          "itemMismatch": 0,
+          "sourceExact": 2,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 2,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 2,
+          "urlKey": 0
+        },
+        "segment": {
+          "successful": 49,
+          "exactItem": 0,
+          "uuidFormatOnly": 49,
+          "itemMismatch": 0,
+          "sourceExact": 49,
+          "sourceAbsent": 0,
+          "sourceMismatch": 0,
+          "sessionExact": 49,
+          "sessionAbsent": 0,
+          "sessionMismatch": 0,
+          "headerAuth": 49,
+          "urlKey": 0
+        }
+      },
+      "delivery": {
+        "method": "Transcode",
+        "tupleMatched": true,
+        "negotiations": 1,
+        "reports": [
+          {
+            "kind": "start",
+            "seconds": 0,
+            "paused": false,
+            "status": 204
+          },
+          {
+            "kind": "stop",
+            "seconds": 2.039,
+            "paused": null,
+            "status": 204
+          }
+        ],
+        "directResponses": 0,
+        "playlistResponses": 2,
+        "uniqueSegments": 49,
+        "stopSeconds": 2.039,
+        "rendererAtStop": "unobserved"
+      },
+      "input": {
+        "trustedKeyDown": 66,
+        "trustedPointerDown": 0
+      },
+      "inventory": {
+        "requested": 6,
+        "three": 1,
+        "unknown": 0
+      },
+      "graphics": {
+        "attempted": 1,
+        "failed": 1,
+        "created": 0,
+        "remainingCanvas": 0
+      },
+      "keyboardAutomation": "PASS",
+      "accessibilityTree": "PASS for checked semantics"
+    },
+    "privacy": {
+      "status": "PASS",
+      "verifiedAppContexts": 7
+    }
+  },
+  "humanKeyboardOnly": "NOT TESTED",
+  "screenReaderBrowser": "NOT TESTED",
+  "accessibilityVerdict": "OPEN",
+  "audits": [
+    {
+      "case": "i3-direct",
+      "external": 0,
+      "blockedWrites": 0,
+      "credentialDiagnostics": 0,
+      "inventoriedScripts": 5,
+      "threeScripts": 1,
+      "successfulThreeScripts": 1,
+      "unknownScripts": 0,
+      "persistentKeys": 0,
+      "storesClear": true,
+      "storageAccess": {
+        "reads": {},
+        "mutationsOrOpens": {},
+        "unclassified": 0
+      },
+      "otherDiagnostics": 0
+    },
+    {
+      "case": "i3-encode",
+      "external": 0,
+      "blockedWrites": 0,
+      "credentialDiagnostics": 0,
+      "inventoriedScripts": 6,
+      "threeScripts": 1,
+      "successfulThreeScripts": 1,
+      "unknownScripts": 0,
+      "persistentKeys": 0,
+      "storesClear": true,
+      "storageAccess": {
+        "reads": {},
+        "mutationsOrOpens": {},
+        "unclassified": 0
+      },
+      "otherDiagnostics": 0
+    },
+    {
+      "case": "i3-direct-healthy-return",
+      "external": 0,
+      "blockedWrites": 0,
+      "credentialDiagnostics": 0,
+      "inventoriedScripts": 5,
+      "threeScripts": 1,
+      "successfulThreeScripts": 1,
+      "unknownScripts": 0,
+      "persistentKeys": 0,
+      "storesClear": true,
+      "storageAccess": {
+        "reads": {},
+        "mutationsOrOpens": {},
+        "unclassified": 0
+      },
+      "otherDiagnostics": 0
+    },
+    {
+      "case": "i3-denied",
+      "external": 0,
+      "blockedWrites": 0,
+      "credentialDiagnostics": 0,
+      "inventoriedScripts": 3,
+      "threeScripts": 0,
+      "successfulThreeScripts": 0,
+      "unknownScripts": 0,
+      "persistentKeys": 0,
+      "storesClear": true,
+      "storageAccess": {
+        "reads": {},
+        "mutationsOrOpens": {},
+        "unclassified": 0
+      },
+      "otherDiagnostics": 0
+    },
+    {
+      "case": "i3-stale-world",
+      "external": 0,
+      "blockedWrites": 0,
+      "credentialDiagnostics": 0,
+      "inventoriedScripts": 5,
+      "threeScripts": 1,
+      "successfulThreeScripts": 1,
+      "unknownScripts": 0,
+      "persistentKeys": 0,
+      "storesClear": true,
+      "storageAccess": {
+        "reads": {},
+        "mutationsOrOpens": {},
+        "unclassified": 0
+      },
+      "otherDiagnostics": 0
+    },
+    {
+      "case": "i4-clean",
+      "external": 0,
+      "blockedWrites": 0,
+      "credentialDiagnostics": 0,
+      "inventoriedScripts": 4,
+      "threeScripts": 0,
+      "successfulThreeScripts": 0,
+      "unknownScripts": 0,
+      "persistentKeys": 0,
+      "storesClear": true,
+      "storageAccess": {
+        "reads": {},
+        "mutationsOrOpens": {},
+        "unclassified": 0
+      },
+      "otherDiagnostics": 0
+    },
+    {
+      "case": "i4-create-failure",
+      "external": 0,
+      "blockedWrites": 0,
+      "credentialDiagnostics": 0,
+      "inventoriedScripts": 6,
+      "threeScripts": 1,
+      "successfulThreeScripts": 1,
+      "unknownScripts": 0,
+      "persistentKeys": 0,
+      "storesClear": true,
+      "storageAccess": {
+        "reads": {},
+        "mutationsOrOpens": {},
+        "unclassified": 0
+      },
+      "otherDiagnostics": 0
+    }
+  ],
+  "lab": {
+    "freshWizardAttested": true,
+    "ownedLoopback": true,
+    "server": "12.4.0",
+    "stockWeb": "12.4.0",
+    "pinnedManifestSha256": "c7a836773a019bf7c839d52beccbe69f388dab56c7734360c5548e12bce8c489",
+    "originalSignals": true
+  },
+  "build": {
+    "revision": "d4e900cb420c3e62730ac6a514ba5b2fe1c4915d",
+    "sourceSha256": "9a6caf2fe7680c2e9beca74272cabe2f984331a2abdbf318e6f26b3f32ac92d3",
+    "payloadSha256": "1ab586f9b51b240464422670cbeff9348c92735571ffd1d4af217639968353e2",
+    "inventorySha256": "ef5f0ddb52ca2953cc5dbbe82d6695de69a385a03245e3fd9409678291cc2b55",
+    "lockSha256": "4cba57464c7ddc02140896a91781c01a939abf91d63e1a13265a305068fd7e29",
+    "sdk": "1.0.2",
+    "three": "0.187.0",
+    "playwright": "1.65.1",
+    "files": 9,
+    "javascript": 6,
+    "threeChunks": 1
+  },
+  "environment": {
+    "node": "24.22.3",
+    "chromium": "156.0.8078.108",
+    "architecture": "x64",
+    "kernel": "6.12.115",
+    "logicalCPUs": 16,
+    "ramGiB": 60,
+    "viewport": [
+      1280,
+      800
+    ],
+    "deviceScaleFactor": 1,
+    "physicalDisplay": "NOT TESTED",
+    "power": "NOT TESTED",
+    "controls": "Chromium automation"
+  }
+}

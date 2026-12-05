@@ -1,0 +1,60 @@
+[
+  {
+    "file": "p05-assets/p05-Bn_2hHPu.js",
+    "sha256": "86b6885a25e817940e27cb73099dc3e614377b8c1db26b345883f1a36f5bd076",
+    "bytes": 264262,
+    "imports": [
+      "p05-assets/rolldown-runtime-DRW34idl.js",
+      "p05-assets/sdk-transport-BGEQev7M.js"
+    ],
+    "lazy": [
+      "p05-assets/hls-CCsf8DEd.js",
+      "p05-assets/world-DVLa0GWr.js"
+    ],
+    "three": false
+  },
+  {
+    "file": "p05-assets/hls-CCsf8DEd.js",
+    "sha256": "9f3809916e5ae83264613dd5c914baaaa59c41aab75877c95b803dcb5046f88a",
+    "bytes": 579037,
+    "imports": [],
+    "lazy": [],
+    "three": false
+  },
+  {
+    "file": "p05-assets/rolldown-runtime-DRW34idl.js",
+    "sha256": "8739228c365a1e470365d6f0c662977553b7b5c500f8c08a7d4bf34457510027",
+    "bytes": 299,
+    "imports": [],
+    "lazy": [],
+    "three": false
+  },
+  {
+    "file": "p05-assets/sdk-transport-BGEQev7M.js",
+    "sha256": "88a851e825641fd3789ad54d77b623aa54c133fae77d0c07a22c853980a56025",
+    "bytes": 208719,
+    "imports": [
+      "p05-assets/rolldown-runtime-DRW34idl.js"
+    ],
+    "lazy": [],
+    "three": false
+  },
+  {
+    "file": "p05-assets/three-world-B8u5CYFW.js",
+    "sha256": "c350155c3baa4d06d5cf41d424a5af3734bdb745d3a98e44fde6df05401698bd",
+    "bytes": 529614,
+    "imports": [],
+    "lazy": [],
+    "three": true
+  },
+  {
+    "file": "p05-assets/world-DVLa0GWr.js",
+    "sha256": "2d0db155faacfcae44c42823db164019ebe454ac2f0ab8740d8158152d8f8018",
+    "bytes": 49584,
+    "imports": [
+      "p05-assets/three-world-B8u5CYFW.js"
+    ],
+    "lazy": [],
+    "three": false
+  }
+]

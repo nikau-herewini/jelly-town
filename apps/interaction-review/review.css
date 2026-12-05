@@ -1,0 +1,64 @@
+body { margin: 0; background: #171a18; }
+#review[hidden], #practice-shell[hidden], #review-error[hidden], #start-practice[hidden] { display: none; }
+.review-shell, .capture-dialog, .review-error, .practice-toolbar {
+  --review-paper: #f3e9d4;
+  --review-muted: #c9c3b4;
+  --review-gold: #f5c76e;
+  --review-border: #666753;
+  color: var(--review-paper);
+  font: 1rem/1.55 system-ui, sans-serif;
+  box-sizing: border-box;
+}
+.review-shell { width: min(100%, 80rem); margin: auto; padding: clamp(1rem, 3vw, 3rem); }
+.review-shell :where(h1, h2, p) { margin: 0 0 .6rem; }
+.review-shell :where(p, ol) { max-width: 75ch; }
+.review-shell .review-tag { font-size: .82rem; letter-spacing: .13em; font-weight: 800; text-transform: uppercase; color: var(--review-gold); }
+.review-shell h1, .review-shell h2, .capture-dialog h2 { font-family: system-ui, sans-serif; line-height: 1.15; letter-spacing: normal; }
+.review-shell h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+.review-shell h2, .capture-dialog h2 { font-size: clamp(1.2rem, 3vw, 1.55rem); }
+.review-shell .review-limit { color: var(--review-muted); }
+.review-nav { display: flex; flex-wrap: wrap; gap: .55rem; margin: 1.3rem 0; }
+.review-nav a, .review-shell button, .capture-dialog button, .practice-toolbar button {
+  display: inline-flex; place-items: center; min-height: 44px; padding: .45rem .8rem;
+  border: 1px solid var(--review-border); border-radius: .3rem;
+  background: #282e26; color: var(--review-paper); font: inherit; text-decoration: none;
+  box-shadow: none; transform: none; cursor: pointer;
+}
+.review-nav a:hover, .review-shell button:hover, .capture-dialog button:hover, .practice-toolbar button:hover { background: #3a4033; }
+.review-shell :focus-visible, .capture-dialog :focus-visible, .practice-toolbar :focus-visible {
+  outline: 3px solid var(--review-gold); outline-offset: 2px;
+}
+.review-block { border-top: 1px solid var(--review-border); padding: 1.2rem 0 1.6rem; }
+.capture-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.capture-grid a {
+  display: block; border: 1px solid var(--review-border); border-radius: .4rem; overflow: hidden;
+  color: var(--review-paper); background: #272c25; text-decoration: none;
+}
+.capture-grid a:hover b { text-decoration: underline; }
+.capture-grid img { display: block; width: 100%; height: auto; aspect-ratio: 8/5; object-fit: contain; background: #0e100f; }
+.capture-grid span { display: flex; justify-content: space-between; padding: .65rem .75rem; gap: .5rem; align-items: center; }
+.capture-grid small { color: var(--review-muted); }
+.review-prompts { display: grid; grid-template-columns: minmax(11rem, 16rem) 1fr; gap: .7rem; }
+.review-prompts dt { font-weight: 700; color: var(--review-gold); }
+.review-prompts dd { margin: 0; }
+#practice-status { display: inline-block; margin: .5rem; }
+.practice-toolbar { display: flex; justify-content: space-between; gap: .6rem; align-items: center; padding: .45rem .75rem; background: #282e26; }
+.practice-toolbar p { margin: 0; }
+.review-error { margin: .5rem; background: #3c231b; padding: .65rem 1rem; border: 1px solid #d8a396; }
+.capture-dialog {
+  width: min(94vw, 84rem); max-width: none; max-height: 92vh; max-height: 92dvh; overflow: auto;
+  padding: .8rem; background: #21251f; border: 1px solid var(--review-border); border-radius: .45rem;
+}
+.capture-dialog::backdrop { background: #000b; }
+.capture-header, .capture-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+.capture-header { justify-content: space-between; }
+.capture-header h2 { margin: 0; }
+.capture-dialog button[aria-pressed="true"] { color: #171a18; background: var(--review-gold); }
+.capture-image { overflow: auto; max-height: 68vh; max-height: 68dvh; background: #0e100f; }
+.capture-image img { display: block; width: 100%; height: auto; max-width: 1280px; margin: auto; }
+.capture-image[data-native] img { width: 1280px; max-width: none; margin: 0; }
+@media (max-width: 700px) {
+  .capture-grid, .review-prompts { grid-template-columns: minmax(0, 1fr); }
+  .review-prompts dd:not(:last-child) { margin-bottom: .65rem; }
+}
+#practice-shell { color-scheme: light; background: var(--paper, #f3e4c6); }
