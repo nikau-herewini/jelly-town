@@ -189,7 +189,10 @@ export async function run(evidence) {
       } catch { rec.cleanup = 'stop not confirmed'; }
       try { audits.push({ case: label, ...await h.audit() }); }
       catch { audits.push({ case: label, unreadable: true }); }
-      await h.c.close().catch(() => {});
+      await h.c.close().catch(() => { rec.cleanup ??= 'context close not confirmed'; });
+      // Preserve the original stage on a failed body. Never pass an otherwise
+      // successful trial with an unconfirmed teardown.
+      if (!rec.stage && rec.cleanup) check(false, rec.cleanup);
     }
   });
   try {

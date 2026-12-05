@@ -223,5 +223,12 @@ export async function continuity(h, open, id, method, oracle, details) {
   details.saved.frames = resumedEnd.frames;
   await tid(p, 'stop').click();
   details.resumedPlayback = await verifyPlayback(h, resume, id, method, { diagnostics: details.resumedMediaCorrelation = {} });
+  // An accepted server stop can precede the refreshed directory and React commit.
+  // Do not let teardown mistake a control that is about to disappear for a live player.
+  details.stage = 'resumed-stop-return';
+  await wait(async () => !await tid(p, 'stop').isVisible() && await tid(p, 'details').isVisible() &&
+    await p.evaluate(() => document.activeElement?.id === 'film-title') && (await p.locator('#film-title').innerText()) === title,
+  'resumed stop did not restore the selected details and visible title focus');
+  details.resumedStopReturned = true;
   delete details.stage;
 }
