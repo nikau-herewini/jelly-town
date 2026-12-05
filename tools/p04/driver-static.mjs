@@ -4,14 +4,23 @@ import { createServer } from 'node:http';
 import { join, posix } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { inputDigest } from './fingerprint.ts';
+import { posters } from '../../apps/workshop/fixtures/art-manifest.ts';
+import { makeCatalogue } from '../../apps/benchmark/model-catalogue.ts';
 
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const fileName = value => typeof value === 'string' && value.split('/').every(part => /^[\w][\w.-]*$/.test(part));
 const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.png': 'image/png',
   '.mp4': 'video/mp4', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.md': 'text/plain; charset=utf-8' };
-const sourceArts = ['art-deco', 'futuristic', 'gothic', 'industrial', 'storybook-cottage']
+const sourceArts = ['art-deco', 'futuristic', 'gothic', 'storybook-cottage', 'industrial']
   .flatMap(name => [1, 2, 3, 4].map(index => `${name}-${index}`));
+function correctPrint(design, item, tag) {
+  if (!/^movie-\d{5}$/.test(item ?? '') || !posters[design]) return false;
+  const ordinal = Number(item.slice(6));
+  const designIndex = Math.floor((ordinal - 1) / 5) % 4 + (ordinal - 1) % 5 * 4;
+  return ordinal >= 1 && ordinal <= 20000 && ordinal % 19 !== 0 && sourceArts[designIndex] === design &&
+    tag === `${posters[design].tag}-${item.slice(6)}`;
+}
 const png = bytes => bytes.length >= 33 && bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex')) &&
   bytes.toString('ascii', 12, 16) === 'IHDR' ? [bytes.readUInt32BE(16), bytes.readUInt32BE(20)] : [];
 function unfilteredRGB(bytes, [width, height]) {
@@ -133,12 +142,18 @@ export async function loadBuild(root, check) {
     const original = await readFile(join(root, `apps/workshop/fixtures/art/${design}.png`));
     const dimsOriginal = png(original);
     Object.assign(asset.record, { design, originalSha256: sha256(original), dimensions: dims, originalDimensions: dimsOriginal });
-    check('each P02 design has one 4x PNG', !originals.has(design) && dims.length === 2 && dimsOriginal.length === 2 &&
+    check('each P02 design has one 4x PNG', sha256(original) === posters[design]?.sha256 && !originals.has(design) && dims.length === 2 && dimsOriginal.length === 2 &&
       dims.every((dim, i) => dim > 0 && dim === 4 * dimsOriginal[i]) && exactExpansion(original, asset.bytes, dimsOriginal, dims), file);
     originals.add(design);
     designHashes.add(asset.record.sha256);
   }
   check('20 distinct 4x PNGs', originals.size === 20 && designHashes.size === 20);
+  // All families, all print variants and absent art before opening a browser. Keep
+  // ordinal selection independent of the app while checking it against real row tags.
+  const controls = makeCatalogue(100).rows;
+  check('per-item print selector admits only the correct design and exact source tag', controls.every(({ input, artId }) =>
+    sourceArts.every(design => correctPrint(design,input.itemId,input.art?.tag) === (design === artId)) &&
+    !correctPrint(artId,input.itemId,'wrong-tag')));
   const leaderHash = sha256(await readFile(join(root, 'apps/interaction-review/leader.mp4')));
   const videos = [...assets.values()].filter(asset => asset.type === 'video/mp4');
   check('exact original P05 leader', videos.length === 1 && videos[0].record.sha256 === leaderHash);
@@ -160,10 +175,7 @@ export async function serve(assets) {
         if (design?.design) {
           const item = url.searchParams.get('item');
           if (/^movie-\d{5}$/.test(item ?? '') && [...url.searchParams.keys()].length === 2) {
-            const ordinal = Number(item.slice(6));
-            const designIndex = Math.floor((ordinal - 1) / 5) % 4 + (ordinal - 1) % 5 * 4;
-            valid = ordinal >= 1 && ordinal <= 20000 && ordinal % 19 !== 0 && sourceArts[designIndex] === design.design &&
-              url.searchParams.get('tag') === `${design.originalSha256.slice(0, 19)}-${item.slice(6)}`;
+            valid = correctPrint(design.design, item, url.searchParams.get('tag'));
             if (valid) itemId = item;
           }
         } else valid = !url.search || (path === 'index.html' && /^\?size=(100|1000|5000|20000)$/.test(url.search));
