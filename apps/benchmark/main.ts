@@ -76,9 +76,13 @@ async function init() {
     const since=performance.now(), [{createBenchRenderer},{createRouteDriver}] = await Promise.all([import('./renderer.ts'),import('./route.ts')]);
     report.rendererImportMs=ms(performance.now()-since); const mounting=performance.now();
     renderer=createBenchRenderer(id<HTMLCanvasElement>('canvas')); report.device=renderer.device;
+    window.addEventListener('p04-station', event => {
+      const { name, stats } = (event as CustomEvent<{name:string;stats:ReturnType<BenchRenderer['stats']>}>).detail;
+      id('extent').textContent=`${size.toLocaleString('en-US')} on file / ${stats.resident.entries} at ${name === 'return' ? 'home' : name} stop`;
+    });
     driver=createRouteDriver(index,renderer); await driver.home(); report.home=renderer.stats(); await paint();
     report.firstMountMs=ms(performance.now()-mounting); report.streetMs=ms(performance.now()); report.streetFromOptInMs=ms(performance.now()-start);
-    sampleHeap(report,'first street'); id('extent').textContent=`${size.toLocaleString('en-US')} on file / ${report.home.resident.entries} in detail`;
+    sampleHeap(report,'first street');
     id('message').textContent='Arrival · fixed Eco candidate · ready to measure'; button('run-route').disabled=false; stage(report,'street');
   }
   button('run-route').onclick = () => { if (report.stage==='street') void run().catch(fail); };

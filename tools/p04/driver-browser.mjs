@@ -60,15 +60,16 @@ export async function launch({ headed }) {
   }
 }
 
-function instruments({ size }) {
+function instruments({ size, files }) {
   const stats = { glRequests: 0, glContexts: 0, glLosses: 0, calls: 0, triangles: 0, uploads: 0, bitmapsStarted: 0,
     bitmapsDone: 0, bitmapsFailed: 0, bitmapsClosed: 0, bitmapsOpen: 0, bitmapsPeak: 0, jobsPeak: 0, frames: 0,
     maxRows: 0, errors: 0, rejections: 0, cspViolations: 0, offscreenAttempts: 0 };
   const marks = {};
   const actions = { search: 0, titleSearch: 0, panel: 0, back: 0, street: 0, route: 0, presentation: 0 };
-  let gl, camera, canvas, visibilityArmed = false;
+  let gl, camera, canvas, program, batchProgram, visibilityArmed = false;
+  const allowedFiles = new Set(files);
   const visibility = [], stationEvents = [], presentation = { samples: [] };
-  const contexts = new WeakSet(), uniforms = new WeakMap(), bitmaps = new WeakSet();
+  const contexts = new WeakSet(), bitmaps = new WeakSet();
   const selected = `movie-${String(size).padStart(5, '0')}`;
   const test = name => document.querySelector(`[data-testid="${name}"]`);
   const rows = () => test('movies')?.querySelectorAll('button[data-item-id]');
@@ -128,6 +129,18 @@ function instruments({ size }) {
   window.addEventListener('securitypolicyviolation', () => { stats.cspViolations++; });
   window.addEventListener('p04-station', event => {
     const { name, repeat, size: stationSize, eye, feet, cell, key, address, yaw, pitch } = event.detail ?? {};
+    // A Lambert program can optimize viewMatrix out. The drawn instanced batches
+    // have no mesh transform except the shared 0.01 metre/cm parent scale.
+    // Read the retained uniform of the actual instanced draw, not an app pose.
+    camera = null;
+    if (gl && batchProgram && !gl.isContextLost() && gl.isProgram(batchProgram)) {
+      const location = gl.getUniformLocation(batchProgram, 'modelViewMatrix');
+      const m = location && gl.getUniform(batchProgram, location);
+      const scale = 0.01;
+      if (m?.length === 16 && [0, 4, 8].every(i => Math.abs(Math.hypot(m[i], m[i + 1], m[i + 2]) - scale) < 1e-6))
+        camera = { via: 'instanced modelViewMatrix', position: [0, 4, 8].map(i => -(m[i] * m[12] + m[i + 1] * m[13] + m[i + 2] * m[14]) / scale),
+          facing: [-m[2] / scale, -m[6] / scale, -m[10] / scale] };
+    }
     stationEvents.push({ name, repeat, size: stationSize, camera, calls: stats.calls, eye, feet, cell, key, address, yaw, pitch });
   });
   function intercept(proto, name, observe) {
@@ -158,6 +171,7 @@ function instruments({ size }) {
       intercept(proto, name, (context, _, [mode, p1, p2, p3, p4]) => {
         if (!contexts.has(context)) return;
         stats.calls++;
+        if (name.includes('Instanced') && context === gl) batchProgram = program;
         const count = name.includes('Arrays') ? p2 : p1;
         const instances = name.includes('Instanced') ? (name.includes('Arrays') ? p3 : p4) : 1;
         if (mode === 4) stats.triangles += Math.floor(count / 3) * instances;
@@ -167,12 +181,7 @@ function instruments({ size }) {
     for (const name of ['texImage2D', 'texSubImage2D', 'texImage3D', 'texSubImage3D', 'compressedTexImage2D', 'compressedTexSubImage2D']) {
       intercept(proto, name, context => { if (contexts.has(context)) stats.uploads++; });
     }
-    intercept(proto, 'getUniformLocation', (_, location, [, name]) => { if (location && name === 'viewMatrix') uniforms.set(location, name); });
-    intercept(proto, 'uniformMatrix4fv', (context, _, [location, transpose, m]) => {
-      if (!transpose && m?.length === 16 && uniforms.has(location) && contexts.has(context)) {
-        camera = { position: [0, 4, 8].map(i => -(m[i] * m[12] + m[i + 1] * m[13] + m[i + 2] * m[14])), facing: [-m[2], -m[6], -m[10]] };
-      }
-    });
+    intercept(proto, 'useProgram', (context, _, [value]) => { if (context === gl) program = value; });
   }
   const create = window.createImageBitmap;
   if (typeof create === 'function') window.createImageBitmap = async function (...args) {
@@ -217,7 +226,7 @@ function instruments({ size }) {
       if (presentation.samples.length < 200 && (fullscreen || fullscreenEntered || candidate)) {
         presentation.samples.push({ at: performance.now(), fullscreen, sameVideo: !!video && video === candidate,
           time: video?.currentTime ?? null, decodedFrames: video?.getVideoPlaybackQuality().totalVideoFrames ?? null, rvfc,
-          file: url?.origin === location.origin ? url.pathname.slice(1) : null,
+          file: url?.origin === location.origin && allowedFiles.has(url.pathname.slice(1)) ? url.pathname.slice(1) : null,
           paused: video?.paused ?? null, readyState: video?.readyState ?? null, dimensions: video ? [video.videoWidth, video.videoHeight] : null,
           calls: stats.calls, frames: stats.frames, uploads: stats.uploads, focused: document.hasFocus(), visible: document.visibilityState === 'visible' });
       }
@@ -243,7 +252,8 @@ function instruments({ size }) {
     } };
 }
 
-export async function cold(browser, origin, size) {
+export async function cold(browser, origin, size, files) {
+  const allowed = new Set([...files, 'favicon.ico']);
   const context = await browser.newContext({ viewport, screen: viewport, deviceScaleFactor: 1, reducedMotion: 'no-preference',
     serviceWorkers: 'block', acceptDownloads: false, locale: 'en-US' });
   try {
@@ -255,7 +265,7 @@ export async function cold(browser, origin, size) {
       return route.abort('blockedbyclient');
     });
     await context.routeWebSocket(/.*/, route => { transport.sockets++; route.close(); });
-    await context.addInitScript(instruments, { size });
+    await context.addInitScript(instruments, { size, files });
     const page = await context.newPage();
     context.on('page', extra => { if (extra !== page) { transport.unexpectedPages++; extra.close().catch(() => {}); } });
     page.setDefaultTimeout(stepTimeout);
@@ -269,17 +279,28 @@ export async function cold(browser, origin, size) {
       if (url.origin !== origin) { transport.unauthorizedResponses++; return; }
       const type = response.request().resourceType();
       const count = Number(response.headers()['content-length']);
-      transport.responses.push({ file: url.pathname === '/' ? 'index.html' : url.pathname.slice(1), type,
+      const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+      transport.responses.push({ file: allowed.has(file) ? file : null, type,
         status: response.status(), bytes: Number.isFinite(count) ? count : null, noStore: response.headers()['cache-control'] === 'no-store',
         serviceWorker: response.fromServiceWorker() });
     });
     const cdp = await context.newCDPSession(page);
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+    // CDP includes repeated data: images (e.g. Chromium's native media controls).
+    // Distinguish embedded image bytes from cold or cached app/network assets.
+    const classes = new Map();
+    cdp.on('Network.requestWillBeSent', ({ requestId, request, type }) => {
+      classes.set(requestId, type === 'Image' && /^data:image\/(svg\+xml|png|webp)[;,]/i.test(request.url) ? 'embeddedImage' : 'networkOrUnknown');
+    });
     transport.cacheHits = 0;
-    cdp.on('Network.requestServedFromCache', () => transport.cacheHits++);
+    transport.embeddedImageCacheHits = 0;
+    cdp.on('Network.requestServedFromCache', ({ requestId }) => {
+      if (classes.get(requestId) === 'embeddedImage') transport.embeddedImageCacheHits++;
+      else transport.cacheHits++;
+    });
     await cdp.send('Performance.enable');
-    return { context, page, cdp, transport };
+    return { context, page, cdp, transport, files: [...allowed] };
   } catch (error) {
     await context.close();
     throw error;
@@ -288,12 +309,12 @@ export async function cold(browser, origin, size) {
 
 export async function snapshot(run) {
   const [sample, { metrics }] = await Promise.all([
-    run.page.evaluate(() => ({ app: window.p04Report ?? null, independent: window.__p04Witness.snapshot(),
+    run.page.evaluate(files => ({ app: window.p04Report ?? null, independent: window.__p04Witness.snapshot(),
       resources: performance.getEntriesByType('resource').map(resource => {
         const url = new URL(resource.name);
-        return { file: url.origin === location.origin ? url.pathname.slice(1) : null, type: resource.initiatorType,
+        return { file: url.origin === location.origin && files.includes(url.pathname.slice(1)) ? url.pathname.slice(1) : null, type: resource.initiatorType,
           decodedBytes: resource.decodedBodySize, transferredBytes: resource.transferSize, worker: resource.workerStart > 0 };
-      }) })), run.cdp.send('Performance.getMetrics')]);
+      }) }), run.files), run.cdp.send('Performance.getMetrics')]);
   return safeReceipt({ ...sample, cdp: Object.fromEntries(metrics.filter(({ name }) => ['JSHeapUsedSize', 'JSHeapTotalSize', 'Documents', 'Nodes',
     'LayoutCount', 'Frames', 'TaskDuration', 'ScriptDuration', 'LayoutDuration', 'ProcessTime'].includes(name)).map(({ name, value }) => [name, value])) });
 }

@@ -118,7 +118,7 @@ async function runTrial(browser, server, build, config, trial, output) {
     trial.images[name] = await capture(run.page, join(output.path, file), `${output.id}/${file}`);
   };
   try {
-    run = await cold(browser, server.origin, size);
+    run = await cold(browser, server.origin, size, [...build.assets.keys()]);
     const { page, context, transport } = run;
     const id = name => page.getByTestId(name);
     const rows = id('movies').locator('button[data-item-id]');
