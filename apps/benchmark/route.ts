@@ -136,7 +136,9 @@ export function createRouteDriver(index: BenchIndex, renderer: BenchRenderer): R
   }
 
   function mark(session: Session, phase: Phase, operation: string, pose: WalkPose, step?: number) {
-    session.checkpoint = { phase, operation, pose: snapshot(pose), cell: windowCell(pose.feet), step };
+    const checkpoint: Checkpoint = { phase, operation, pose: snapshot(pose), cell: windowCell(pose.feet), step };
+    session.checkpoint = checkpoint;
+    return checkpoint;
   }
 
   function observe(session: Session, stats: RenderStats) {
@@ -153,13 +155,13 @@ export function createRouteDriver(index: BenchIndex, renderer: BenchRenderer): R
   async function enter(session: Session, phase: Phase, pose: WalkPose, step?: number): Promise<boolean> {
     const cell = windowCell(pose.feet);
     if (active?.cell === cell) return false;
-    mark(session, phase, 'mount', pose, step);
+    const checkpoint = mark(session, phase, 'mount', pose, step);
     session.signal.throwIfAborted();
     assertVisible();
     const started = performance.now();
     const expected = windows.get(cell) ?? expectedWindow(index, cell);
     windows.set(cell, expected);
-    session.checkpoint!.windowKeys = expected.keys;
+    checkpoint.windowKeys = expected.keys;
     check(expected.keys.length <= LIMITS.entries, 'Eligible parcel count exceeds the detail cap', LIMITS.entries,
       { count: expected.keys.length, keys: expected.keys });
     const local = index.windowAt(pose.feet);

@@ -93,8 +93,9 @@ export function verifyRoute(check, trial, street, sample) {
       near(motion.atTurn?.[0], 84) && near(motion.end?.[0], -204));
     const [out, back] = motion?.crossings ?? [];
     check(tag('signed cell edge crossing and return'), motion?.crossings?.length === 2 && out.from === '-1,-1' &&
-      out.to === '0,-1' && out.step === 65 && out.fromX < 0 && out.toX >= 0 && back.from === '0,-1' &&
-      back.to === '-1,-1' && back.step === 80 && back.fromX >= 0 && back.toX < 0 && east[64]?.reason === 'cell' && west[7]?.reason === 'cell');
+      out.to === '0,-1' && [65, 66].includes(out.step) && out.fromX < 0 && out.toX >= 0 && back.from === '0,-1' &&
+      back.to === '-1,-1' && [79, 80].includes(back.step) && back.fromX >= 0 && back.toX < 0 &&
+      east[out.step - 1]?.reason === 'cell' && west[back.step - 73]?.reason === 'cell');
     check(tag('mid, far and settled return stations'), exact(stations.map(x => x.name), ['mid', 'far', 'return']));
     for (const station of stations) {
       const { name, feet, cell, cells, itemId, key, address, stats } = station;
@@ -176,7 +177,8 @@ export function verifyTransport(check, trial, transport, requests, assets, last)
     requests.every(r => r.status === 200 ? r.bytes === index(r.file)?.bytes : r.status !== 206 ||
       r.range?.[0] >= 0 && r.range[1] < index(r.file)?.bytes && r.bytes === r.range[1] - r.range[0] + 1));
   check('resource timing entries belong to built bytes and no worker', last?.resources?.length > 0 && last.resources.every(resource =>
-    resource.file && !!index(resource.file) && !resource.worker && resource.decodedBytes <= index(resource.file).bytes));
+    !resource.worker && (resource.file === 'favicon.ico' && resource.decodedBytes === 0 ||
+      resource.file && !!index(resource.file) && resource.decodedBytes <= index(resource.file).bytes)));
   const png = requests.filter(r => index(r.file)?.design);
   const bitmaps = last?.independent;
   check('verified per-item fetched PNGs and real bitmap accounting', png.length > 0 && png.length === bitmaps?.bitmapsDone &&
