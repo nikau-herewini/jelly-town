@@ -1,6 +1,6 @@
 # Phase 4 foundation plan | Checkpoint A
 
-**Proposal: evolve `apps/client/index.html`, the entry used by the P06 drop-in build. First make it a complete, permission-safe movie directory with one session-owned player. Then add the street as a view of that same directory.** Do not start another app, change the generator rules or move files simply to match an ideal tree. This plan awaits review. The [foundation report](FOUNDATION_REPORT.md) records what was actually tested.
+**Proposal: evolve `apps/client/index.html`, the entry used by the P06 drop-in build. First make it a complete, permission-safe movie directory with one session-owned player. Then add the street as a view of that same directory.** Do not start another app, change the generator rules or move files simply to match an ideal tree. Checkpoint A review accepted this sequence at `75c87ea`. The [foundation report](FOUNDATION_REPORT.md) records what was actually tested.
 
 ## Intake: what exists
 
@@ -61,4 +61,4 @@ Keep UI state, generation inputs, plans, settings and resource handles in RAM. O
 - **High, release-specific:** tested root MP4 native delivery uses a transient query credential; prefixes use guarded HLS rather than trusting same-origin native redirects. Require trusted HTTPS and log redaction for real deployments. Keep data/config paths stable, preserve a verified stock copy and qualify the exact payload. MIT covers independent work only: inventory emitted dependencies/assets and notices, exact MPL SDK source and applicable stock GPL sources/build inputs before distribution.
 - **Medium / later:** compact layout reproduces identical inputs, not permanent addresses. Reserve-capacity or neighbourhood-local expansion can be compared later against the same edit controls; no saved placements. P02/P05 show recognisable families and a readable ticket, not final cozy lighting/materials or a complete pixel-art system. Preserve visual references; defer polish.
 
-**Decision now:** approve or revise this media-first sequence, with the compact planner behind a replaceable boundary and no new stack. No Decision 00 exception is needed. Physical-GPU and human assistive-technology evidence require people at D, not before B. Broader compatibility and redistribution clearance remain separate release decisions.
+**Checkpoint A decision:** proceed to B using this media-first sequence, with the compact planner behind a replaceable boundary and no new stack. No Decision 00 exception is needed. Physical-GPU and human assistive-technology evidence require people at D, not before B. Broader compatibility and redistribution clearance remain separate release decisions.

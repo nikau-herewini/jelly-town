@@ -1,6 +1,6 @@
 # Phase 4 foundation report | Checkpoint A
 
-**F01 baseline established; consolidation plan awaiting review.** The existing client, Workshop, interaction harness and benchmark build and pass their local checks at `96d7591`. The P06 static candidate matches the accepted seven-file payload byte for byte. This is a baseline for change, not validation of an integrated application. No production code, tests, dependencies or historical baselines were changed.
+**F01 baseline established; Checkpoint A accepted.** The existing client, Workshop, interaction harness and benchmark build and pass their local checks at `96d7591`. The P06 static candidate matches the accepted seven-file payload byte for byte. This is a baseline for change, not validation of an integrated application. No production code, tests, dependencies or historical baselines were changed.
 
 [Consolidation proposal](FOUNDATION_PLAN.md) · [F01 command results, inventories and receipt hashes](foundation/F01-baseline/run.json) · [Phase 3 evidence index](VALIDATION_REPORT.md)
 
@@ -10,7 +10,7 @@ Implementation and validation below refer to **Phase 4**, not to the prototypes 
 
 | Workstream | Implementation | Validation | Review | Status |
 |---|---|---|---|---|
-| F01: audit and consolidation plan | Audit, ownership decisions and baseline recorded | Non-live replay below; export reconciled | A pending | Ready for review |
+| F01: audit and consolidation plan | Audit, ownership decisions and baseline recorded | Non-live replay below; export reconciled | A accepted | Complete |
 | F02: production shell and build boundaries | Proposed: evolve P06 entry | New static payload not tested | B pending | Not started |
 | F03: session and Jellyfin integration | Proposed: consolidate existing account scope | Integrated restore/switch/denial not tested | B pending | Not started |
 | F04: DOM directory and playback | Proposed: paged catalogue, one native player | Integrated media round trip not tested | B pending | Not started |
@@ -92,4 +92,4 @@ This was a one-off observation, **not** an extra Playwright suite. It used the l
 
 Retain adverse cases as regression inputs. [P01](validation/P01-jellyfin/RESULTS.md) initially got zero HLS frames, selected the wrong audio and missed a transient non-auth write in an empty-store snapshot. [P03](validation/P03-streets/HISTORY.md) exposed a late decode rejection after a catalogue change. [P04](validation/P04-world/HISTORY.md) records failed trials as well as final receipts. None of these historical failures was erased or counted as a new F01 failure.
 
-**Checkpoint A decision requested:** proceed to B using the existing drop-in entry and shared player, or revise the [plan](FOUNDATION_PLAN.md). B-E have not started. No installation, new ZIP or Phase 5 work is authorised by this report.
+**Checkpoint A decision:** the reviewer replied "LGTM" to proceeding to B on the [proposed basis](FOUNDATION_PLAN.md) at `75c87ea`. Approval covers the plan and non-live baseline only, not the integrated product, hardware or release.
