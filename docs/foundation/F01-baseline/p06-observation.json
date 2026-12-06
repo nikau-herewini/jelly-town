@@ -1,0 +1,111 @@
+{
+  "revision": "96d75918991dee085dd4bbf4f7d7ecf37f5bb623",
+  "source": "built P06 index and assets; synthetic P05 fixture HTTP at root; no real Jellyfin, official web or media playback",
+  "backend": "headless system Chromium",
+  "version": "156.0.8078.108",
+  "viewport": [
+    1280,
+    800
+  ],
+  "dpr": 1,
+  "calls": {
+    "local.getItem.auth": 6,
+    "local.removeItem.auth": 2,
+    "local.setItem.auth": 1
+  },
+  "snapshots": {
+    "directory": {
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0,
+      "glAttempts": 0
+    },
+    "details": {
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0,
+      "glAttempts": 0
+    },
+    "optIn": {
+      "local": 1,
+      "authFields": [
+        "deviceId",
+        "serverId",
+        "token"
+      ],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0,
+      "glAttempts": 0
+    },
+    "restored": {
+      "local": 1,
+      "authFields": [
+        "deviceId",
+        "serverId",
+        "token"
+      ],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0,
+      "glAttempts": 0
+    },
+    "signedOut": {
+      "local": 0,
+      "authFields": [],
+      "session": 0,
+      "idb": 0,
+      "cache": 0,
+      "sw": 0,
+      "opfs": 0,
+      "cookies": 0,
+      "glAttempts": 0
+    }
+  },
+  "images": {
+    "directory": {
+      "file": "p06-directory.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 33494,
+      "sha256": "813795df17db00e7a9b53e20daf23d07fd58e24069d9f88ea278a38e5cfe2517"
+    },
+    "details": {
+      "file": "p06-details.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 61362,
+      "sha256": "21fb54189829841e9c77012a2a870f327f83095edfd94626109dd792a480d88a"
+    }
+  },
+  "assets": [
+    "index-CNBxnQyu.js",
+    "index-q78ljPQQ.css",
+    "index.html",
+    "rolldown-runtime-DRW34idl.js",
+    "sdk-transport-BGEQev7M.js"
+  ],
+  "external": 0,
+  "glAttemptsAfterReload": 0,
+  "pass": true
+}

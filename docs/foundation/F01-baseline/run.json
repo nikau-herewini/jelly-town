@@ -1,0 +1,405 @@
+{
+  "scope": "F01 clean non-live replay only; app code unchanged. No Jellyfin, release, hardware, or human qualification.",
+  "revision": "96d75918991dee085dd4bbf4f7d7ecf37f5bb623",
+  "tree": "6e62deaeb6177f4bd3b49fc4ccd4ffa53bf79336",
+  "lockfileSha256": "4cba57464c7ddc02140896a91781c01a939abf91d63e1a13265a305068fd7e29",
+  "environment": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "chromium": "156.0.8078.108",
+    "platform": "Debian 12 x86_64",
+    "backend": "headless ANGLE Vulkan SwiftShader Device (Subzero); WebGL 2",
+    "referenceHardware": "BLOCKED",
+    "balanced": "NOT TESTED"
+  },
+  "commands": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "wallSeconds": 2
+    },
+    {
+      "command": "npm ls --depth=0 --offline",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "wallSeconds": 4
+    },
+    {
+      "command": "npm run build:client",
+      "exit": 0,
+      "wallSeconds": 1
+    },
+    {
+      "command": "npm run test:browser",
+      "exit": 0,
+      "wallSeconds": 18
+    },
+    {
+      "command": "npm run build:p06:fallback",
+      "exit": 0,
+      "wallSeconds": 1
+    },
+    {
+      "command": "npm run build:p06",
+      "exit": 0,
+      "wallSeconds": 1
+    },
+    {
+      "command": "npm run test:p05",
+      "exit": 0,
+      "wallSeconds": 230
+    },
+    {
+      "command": "npm run test:p05:review",
+      "exit": 0,
+      "wallSeconds": 4
+    },
+    {
+      "command": "npm run test:p03",
+      "exit": 0,
+      "wallSeconds": 21
+    },
+    {
+      "command": "npm run test:p03:survey",
+      "exit": 0,
+      "wallSeconds": 9
+    },
+    {
+      "command": "npm run test:p02",
+      "exit": 0,
+      "wallSeconds": 65
+    },
+    {
+      "command": "node tools/p03/check-regressions.mjs",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "npm run test:p04",
+      "exit": 0,
+      "wallSeconds": 126
+    }
+  ],
+  "builds": {
+    "digestMethod": "P06 tree algorithm: byte-sort paths, SHA-256 of newline-terminated JSON [relativePath,contentSha256 or d] pairs. Bytes are uncompressed regular files. Fallback inventoried in a separate output directory.",
+    "outputs": {
+      "client": {
+        "files": 8,
+        "bytes": 1086063,
+        "treeSha256": "5ad724b979416a576f1ef2b09d5d902f9bc190dd6d5ea56fafb44bef0d93a4b7"
+      },
+      "p06": {
+        "files": 7,
+        "bytes": 1085169,
+        "treeSha256": "3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae",
+        "contents": [
+          {
+            "file": "index.html",
+            "bytes": 959,
+            "sha256": "6993e66845ad50e4b7e107c56a4e1067100273b70c973c14011c7355fdd75030"
+          },
+          {
+            "file": "p06-assets/hls-CCsf8DEd.js",
+            "bytes": 579037,
+            "sha256": "9f3809916e5ae83264613dd5c914baaaa59c41aab75877c95b803dcb5046f88a"
+          },
+          {
+            "file": "p06-assets/index-CNBxnQyu.js",
+            "bytes": 269652,
+            "sha256": "0ef1f7ec79f3577e7d85eea8e214c001a1f397233432a84bf8ce994297bf9860"
+          },
+          {
+            "file": "p06-assets/index-q78ljPQQ.css",
+            "bytes": 3831,
+            "sha256": "6905da57345b3fa869574c6250f25dad747b116c13ab085ae076c36001d1cca4"
+          },
+          {
+            "file": "p06-assets/notices.md",
+            "bytes": 22672,
+            "sha256": "2add4e505bb23d0e32726665517c3d49ec6f3f26e07ce06f82e693b3ad413f6e"
+          },
+          {
+            "file": "p06-assets/rolldown-runtime-DRW34idl.js",
+            "bytes": 299,
+            "sha256": "8739228c365a1e470365d6f0c662977553b7b5c500f8c08a7d4bf34457510027"
+          },
+          {
+            "file": "p06-assets/sdk-transport-BGEQev7M.js",
+            "bytes": 208719,
+            "sha256": "88a851e825641fd3789ad54d77b623aa54c133fae77d0c07a22c853980a56025"
+          }
+        ]
+      },
+      "p06Fallback": {
+        "files": 7,
+        "bytes": 1085160,
+        "treeSha256": "42278a876af784ca021784b742d8c5c2bec6d294f4f9fa7cfc0c98390d4b4434"
+      },
+      "p05": {
+        "files": 9,
+        "bytes": 1665467,
+        "treeSha256": "c3a9d1b7b9de09bd8a6307733f64c58563d4f6870d67a6f6887c0eeebf5add03"
+      },
+      "p05Review": {
+        "files": 15,
+        "bytes": 2118511,
+        "treeSha256": "452adc891cf2074d9b3c1c7795415a55224167213aa47d82c76b50e555901281"
+      },
+      "workshop": {
+        "files": 25,
+        "bytes": 622860,
+        "treeSha256": "ea6ae1a694891cb670c97bfd16021d2e1d4ccdc0a138edf692d7ab8cc54f4f10"
+      },
+      "streetWorkshop": {
+        "files": 26,
+        "bytes": 636282,
+        "treeSha256": "9c51f3ae4488597f4d4ba5510da48e2b8cdb5fcae714589fa29af69af96cb975"
+      },
+      "p04": {
+        "files": 32,
+        "bytes": 776006,
+        "treeSha256": "36727d9052844f8e7f222064d0620a6f7753d53aaad1c4c4fbbb30924810528c"
+      }
+    }
+  },
+  "unit": {
+    "files": 12,
+    "pass": 189
+  },
+  "playwright": {
+    "p01": 22,
+    "p06": 2
+  },
+  "p06": {
+    "releaseClearance": false,
+    "layout": "official",
+    "notices": {
+      "sha256": "2add4e505bb23d0e32726665517c3d49ec6f3f26e07ce06f82e693b3ad413f6e",
+      "bundled": [
+        {
+          "name": "@jellyfin/sdk",
+          "version": "1.0.2",
+          "license": "MPL-2.0"
+        },
+        {
+          "name": "axios",
+          "version": "1.21.1",
+          "license": "MIT"
+        },
+        {
+          "name": "hls.js",
+          "version": "1.7.4",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "react-dom",
+          "version": "19.3.1",
+          "license": "MIT"
+        },
+        {
+          "name": "react",
+          "version": "19.3.1",
+          "license": "MIT"
+        },
+        {
+          "name": "scheduler",
+          "version": "0.28.0",
+          "license": "MIT"
+        }
+      ]
+    },
+    "unchangedPayload": true
+  },
+  "p02": {
+    "descriptors": 100,
+    "descriptorInventory": "28fc69c35326dd8b45cd45c3d0b0bd98b779a2ad002f36834f4b370e90f89033",
+    "jpegs": 201,
+    "sheets": 10,
+    "cycles": 2,
+    "structuralErrors": 0
+  },
+  "p03": {
+    "planDigests": {
+      "empty": "099d121778386d9091108407c536c672b2c66eac86aef16646f7c60fc8eaad07",
+      "single": "6dd555cb77f4d85f3842e41b61d1c57adba406f30ce0f3dad65bf81b6a55973f",
+      "short": "e8d3cea883f6dd6f4cbba74dbe5c3671eccdeef2f989eb95b447eaf65e095a0e",
+      "blocks": "93bfd098fa4d24bff25a7155fd748aea24600571b9ffdb09046ec182e7a19d9d",
+      "restricted": "803906167e3c5ebed299d3055daadbedd6ad2bef6757d8125d2c19e3af99a4a9"
+    },
+    "comparedWithHistory": true,
+    "restrictedRebuild": {
+      "before": 250,
+      "after": 215,
+      "survivorsMoved": 209
+    },
+    "surveyMatched": 12
+  },
+  "p04": {
+    "sizes": {
+      "100": {
+        "coldPass": 3,
+        "modelFullKeys": 100,
+        "settledReturns": 5,
+        "peakCinemas": 12,
+        "peakEstimatedTextureBytes": 66025948,
+        "medianMs": [
+          22.8,
+          22.6,
+          24
+        ],
+        "p95Ms": [
+          117.1,
+          123.7,
+          124.7
+        ],
+        "localFullscreen": {
+          "decodedFrames": 42,
+          "worldFrames": 0,
+          "glCalls": 0,
+          "uploads": 0
+        }
+      },
+      "1000": {
+        "coldPass": 3,
+        "modelFullKeys": 1000,
+        "settledReturns": 5,
+        "peakCinemas": 12,
+        "peakEstimatedTextureBytes": 66025868,
+        "medianMs": [
+          23.5,
+          22.9,
+          22.6
+        ],
+        "p95Ms": [
+          113.4,
+          119.6,
+          121.5
+        ],
+        "localFullscreen": {
+          "decodedFrames": 42,
+          "worldFrames": 0,
+          "glCalls": 0,
+          "uploads": 0
+        }
+      },
+      "5000": {
+        "coldPass": 3,
+        "modelFullKeys": 5000,
+        "settledReturns": 5,
+        "peakCinemas": 13,
+        "peakEstimatedTextureBytes": 69836636,
+        "medianMs": [
+          22.4,
+          22.6,
+          22.4
+        ],
+        "p95Ms": [
+          114,
+          122.6,
+          135.7
+        ],
+        "localFullscreen": {
+          "decodedFrames": 42,
+          "worldFrames": 0,
+          "glCalls": 0,
+          "uploads": 0
+        }
+      },
+      "20000": {
+        "coldPass": 3,
+        "modelFullKeys": 20000,
+        "settledReturns": 5,
+        "peakCinemas": 12,
+        "peakEstimatedTextureBytes": 66468316,
+        "medianMs": [
+          22.5,
+          23,
+          24.5
+        ],
+        "p95Ms": [
+          111.4,
+          116.4,
+          122
+        ],
+        "localFullscreen": {
+          "decodedFrames": 42,
+          "worldFrames": 0,
+          "glCalls": 0,
+          "uploads": 0
+        }
+      }
+    },
+    "hardware": "BLOCKED",
+    "balanced": "NOT TESTED",
+    "platesMatched": 8,
+    "closeout": {
+      "browser": {
+        "browserClosed": true,
+        "privateHomeRemoved": true
+      },
+      "server": {
+        "listenerClosed": true
+      }
+    }
+  },
+  "p05": {
+    "casesPass": 16,
+    "domOnlyFixture": {
+      "graphicsAttempts": 0,
+      "negotiatedMovie": "matinee-02",
+      "mediaStatus": 415
+    },
+    "comparedWithHistoricalPlates": {
+      "same": [
+        "normal-establishing.jpg",
+        "reduce-establishing.jpg"
+      ],
+      "different": [
+        "normal-preview.jpg",
+        "normal-details.jpg",
+        "reduce-preview.jpg",
+        "reduce-details.jpg"
+      ]
+    },
+    "normalDetails": {
+      "file": "p05-normal-details.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 106269,
+      "sha256": "4022aef4685fda736cfbe81d93e6debcb7b0e460b4021149577d07869b56548a",
+      "view": "details",
+      "motion": "normal",
+      "movie": "matinee-01",
+      "poseCm": {
+        "x": -335.899376276588,
+        "y": 164.99999412281312,
+        "z": -525.6892641671346,
+        "yaw": 1.1170000347116975,
+        "pitch": -6.8000001666840015
+      }
+    }
+  },
+  "rawReceiptSha256": {
+    "dist/p01-build.json": "762a467c64937ff7eecf287755b398f5bfc49116c468285949c18d87f33fabd8",
+    "dist/p02-run/node.json": "afbe70ac2c1b8ef2bc4c55f553dbfa54b6ef921a9004261b8b9bf2d540b4967d",
+    "dist/p02-run/browser.json": "75c3652cf981ffd0ac1088a8a3c472228069d7ab5349fb1e326b9f2d7965ac25",
+    "dist/p02-run/isolation.json": "28024de6c6e1235e293bf5813af95cafdf8d5b83bfbb1dd623fb6ab2db58d4b9",
+    "dist/p03-run/node.json": "c4822c3002cf2863158b7e32c002fe72fb2104ef8c220ae8b5e343f2031284e0",
+    "dist/p03-run/browser.json": "5ddcf6901ec1af9a6678c162dd9c21e7165ca4afb38bab6b5dfc1790c7495321",
+    "dist/p03-run/regressions.json": "0016318f7edd5bc5cadc27fd9dd67201b4da7805138bc09c0aa15166e4ebacce",
+    "dist/p04-model.json": "fa511c7bdbc143d9cae99caeed2c92fd0889277eab082bd4db232276eb779982",
+    "dist/p04-run/browser.json": "ca3884a33ecc4d8b3d34162767c73ab59684b38e87cb69da021bd525a282ce6b",
+    "dist/p05-fixture/evidence.json": "f484fd1b93130e880c9148bc86179985d410d1f389b1a5e8f0b9f3f576cfb2bf"
+  }
+}
