@@ -1,0 +1,33 @@
+{
+  "revision": "3859732e9db7b7c78331c924fa4920a81fefb774",
+  "pass": true,
+  "p02": {
+    "descriptors": 100,
+    "descriptorInventory": "28fc69c35326dd8b45cd45c3d0b0bd98b779a2ad002f36834f4b370e90f89033",
+    "jpegs": 201,
+    "sheets": 10,
+    "cycles": 2
+  },
+  "p06Revision": "4e9852d47c0878d9717e725baeeeee91b639c4c8",
+  "p06StaticPayload": {
+    "files": 7,
+    "directories": 1,
+    "sha256": "3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae"
+  },
+  "clientStaticPayload": {
+    "files": 7,
+    "directories": 1,
+    "sha256": "6f3a43933d609a85267144c3617abddd5a67a0701955788b71ee727444353dd8"
+  },
+  "clientChunks": [
+    "client-assets/hls-CCsf8DEd.js",
+    "client-assets/index-CIGtSdJG.js",
+    "client-assets/rolldown-runtime-DRW34idl.js",
+    "client-assets/sdk-transport-BGEQev7M.js"
+  ],
+  "streetChunks": [
+    "assets/street-DBhpxbo-.js",
+    "assets/street-engine-B8u5CYFW.js"
+  ],
+  "errors": []
+}
