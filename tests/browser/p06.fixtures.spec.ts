@@ -28,8 +28,20 @@ async function login(page: Page, name: string, remember = false) {
 for (const { mode, prefix, href } of [
   { mode: 'p06', prefix: '/family', href: './official/index.html#/dashboard' },
   { mode: 'p06-fallback', prefix: '', href: './stock.html#/dashboard' },
+  // Run the same stock-link/role/restore oracle against the actual production payload too.
+  { mode: 'client', prefix: '/family', href: './official/index.html#/dashboard' },
 ]) {
   test(`${mode} mounts ${prefix || '/'} with safe dashboard and hash navigation`, async ({ page, context, baseURL }) => {
+    const isClient = mode === 'client';
+    const root = isClient ? 'dist/client' : join(output, mode);
+    const calls = new Set<string>();
+    if (isClient) {
+      // Use the before-start prototype audit from P01. A transient probe write must fail
+      // even if localStorage is empty when the assertion eventually runs.
+      const { storageProbe } = await import(new URL('../../tools/p01/audit.mjs', import.meta.url).href);
+      await context.exposeBinding('p01Access', (_source, kind: string) => { calls.add(kind); });
+      await context.addInitScript(storageProbe);
+    }
     const entry = `${prefix}/web/index.html`;
     const dashboard = `${prefix}/web/${href.slice(2)}`;
     const unexpected: string[] = [];
@@ -40,11 +52,11 @@ for (const { mode, prefix, href } of [
     let currentUserRequests = 0;
     let dashboardRequests = 0;
     let roleIsAdmin = true;
-    let tokenExpired = false;
+    let tokenExpired = false, restoreOutage = false;
     await context.route('**/*', async (route) => {
       const url = new URL(route.request().url());
       if (url.origin === baseURL && url.pathname === entry) {
-        return route.fulfill({ path: join(output, mode, 'index.html') });
+        return route.fulfill({ path: join(root, 'index.html') });
       }
       if (url.origin === baseURL && url.pathname === dashboard.split('#')[0]) {
         dashboardRequests++;
@@ -58,9 +70,9 @@ for (const { mode, prefix, href } of [
         unexpected.push(url.origin + url.pathname);
         return route.abort();
       }
-      if (/^\/web\/p06-assets\/[\w.-]+\.(js|css)$/.test(path)) {
+      if ((isClient ? /^\/web\/client-assets\/[\w.-]+\.(js|css)$/ : /^\/web\/p06-assets\/[\w.-]+\.(js|css)$/).test(path)) {
         if (path.includes('/hls-')) lazyChunk = true;
-        return route.fulfill({ path: join(output, mode, path.slice('/web/'.length)) });
+        return route.fulfill({ path: join(root, path.slice('/web/'.length)) });
       }
       if (path === '/System/Info/Public') {
         return route.fulfill({ json: { Id: 'fixture', ProductName: 'Jellyfin Server' } });
@@ -73,6 +85,7 @@ for (const { mode, prefix, href } of [
       expect(route.request().headers().authorization).toContain('Token="fixture-token"');
       if (path === '/Users/Me') {
         currentUserRequests++;
+        if (restoreOutage) return route.fulfill({ status: 503 });
         if (tokenExpired) return route.fulfill({ status: 401 });
         return route.fulfill({ json: { Id: account, Name: account, Policy: { IsAdministrator: account === 'admin' && roleIsAdmin } } });
       }
@@ -150,6 +163,18 @@ for (const { mode, prefix, href } of [
     await page.getByTestId('pager-next').click();
     await page.getByTestId('movie-select-second').click();
     await expect(page.getByTestId('details')).toBeVisible();
+    if (isClient) {
+      await expect(page.getByText(/signs in separately/)).toBeVisible();
+      restoreOutage = true;
+      await page.reload();
+      await expect(page.getByTestId('login-error')).toContainText('Cannot reach the server');
+      await expect(page.getByTestId('account-name')).toHaveCount(0);
+      await expect(page.getByTestId('movie-list')).toHaveCount(0);
+      expect(await page.evaluate(() => localStorage.length)).toBe(1);
+      restoreOutage = false;
+      await page.getByTestId('login-retry').click();
+      await expect(page.getByTestId('account-name')).toContainText('admin');
+    }
     const beforeRestore = currentUserRequests;
     const key = `jelly-town.auth.v1:${baseURL}${prefix}`;
     expect(await page.evaluate((key) => ({ keys: Object.keys(localStorage),
@@ -197,6 +222,14 @@ for (const { mode, prefix, href } of [
     await page.reload();
     await expect(page.getByTestId('login-username')).toBeVisible();
     await expect(page.getByTestId('official-dashboard')).toHaveCount(0);
+    if (isClient) {
+      type Audited = Window & { p01Audit(): Promise<{ local: number; authFields: string[]; session: number; idb: number; cache: number; sw: number; opfs: number }> };
+      expect(await page.evaluate(() => (window as unknown as Audited).p01Audit())).toMatchObject({
+        local: 0, authFields: [], session: 0, idb: 0, cache: 0, sw: 0, opfs: 0,
+      });
+      expect([...calls].sort()).toEqual(['local.getItem.auth', 'local.removeItem.auth', 'local.setItem.auth']);
+      expect(await context.cookies()).toEqual([]);
+    }
     expect(unexpected).toEqual([]);
   });
 }

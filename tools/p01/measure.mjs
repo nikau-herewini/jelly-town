@@ -18,7 +18,7 @@ const ev={revision:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).tr
   fixtureFiles:readPrivate(dir,'fixtures.json'),cases:{},observations:{},audits:[],externalAttempts:0};
 const hash=x=>createHash('sha256').update(x).digest('hex');
 ev.entrySha256=hash(readFileSync(join(dir,'sysroot/usr/share/jellyfin/web/p01.html')));
-if(ev.entrySha256!==hash(readFileSync('dist/client/p01.html')))throw Error('Installed entry differs from local build');
+if(ev.entrySha256!==hash(readFileSync('dist/p01/p01.html')))throw Error('Installed entry differs from local build');
 const cases=ev.cases;let phase='setup';
 const check=(ok,message)=>{if(!ok){const e=Error(message);e.safe=true;throw e;}};
 async function test(key,body){phase=key;try{const result=await body();cases[key]={status:'PASS',...result};}catch(e){cases[key]={status:'FAIL',reason:e.safe?e.message:e.name==='TimeoutError'?'Timed out waiting for the required browser state':`Runner or integration error (${e.name})`};}console.log(key,cases[key].status,cases[key].reason??'');return cases[key].status==='PASS';}

@@ -29,4 +29,4 @@ export type PlaybackIntent = {
 
 export type LoginMessage = { kind: ErrorKind | 'expired'; text: string } | null;
 
-export type BrowseError = { kind: 'network' | 'denied' } | null;
+export type BrowseError = { kind: 'network' | 'denied' | 'malformed' } | null;
