@@ -8,6 +8,8 @@ Jelly Town is an independent project and is not officially affiliated with or en
 
 ## Project status
 
+[Phase 4 foundation tracker](docs/FOUNDATION_REPORT.md): the static movie directory is the first integration checkpoint. It is not a released web replacement. [Build and test the media entry](docs/foundation/B-media/REPRODUCE.md) without touching a Jellyfin installation.
+
 Product design is defined. The initial development milestone is **v0.1 — The First Street**, a polished movie-focused vertical slice. The features below describe the intended product, not verified functionality in a released build.
 
 The first [technical validation experiment](docs/validation/P01-jellyfin/RESULTS.md) tested a restricted movie round trip against a disposable Jellyfin installation. Its diagnostic page is not a drop-in release. [P06](docs/validation/P06-deployment/RESULTS.md) tested replacing and restoring the web entry and opening the real official dashboard at two URL mounts. [P02's building gallery](docs/validation/P02-buildings/REVIEW.md) shows all 100 fixed cinemas with and without artwork. Its structural checks passed; the gallery was accepted for progression. [P03's street survey](docs/validation/P03-streets/REVIEW.md) shows how a synthetic authorised catalogue becomes a connected street and [how far films move](docs/validation/P03-streets/RESULTS.md) when that catalogue changes. The street survey was accepted at review. [P05](docs/validation/P05-interaction/RESULTS.md) then tested opening the cinema door or bypassing the street entirely: actual Direct and HLS playback continued after the renderer was lost. The [combined street and film panel](docs/validation/P05-interaction/REVIEW.md) was accepted at visual review; human keyboard-only and screen-reader use remain untested. No release archive is offered. See the [Phase 3 tracker](docs/VALIDATION_REPORT.md) for what has and has not been tested.
@@ -53,7 +55,7 @@ See [the roadmap](docs/ROADMAP.md) for details. Milestones are not delivery comm
 
 The planned distribution methods are static release archives, Docker packaging with the existing Jellyfin backend, and source builds. Installation should preserve server configuration, accounts and media data, and allow restoration of the official web client. The validation candidate retains the matching official administration client. Compatibility beyond the tested pairing and permission to redistribute a combined archive are not established.
 
-Verified build commands, installation instructions, supported server versions and browser requirements will be documented once the implementation is established. Do not replace a working Jellyfin web directory without retaining a restorable copy.
+`npm run build:client` builds the media entry in `dist/client/`. It does not install anything or include the official client. There is no supported installation or compatibility matrix yet. Do not replace a working Jellyfin web directory without retaining a restorable copy.
 
 ## Project documentation
 
