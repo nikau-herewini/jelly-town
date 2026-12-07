@@ -1,10 +1,12 @@
+import { useState } from 'react';
 import type { PosterView } from './types';
 
 export function Poster(props: { title: string; view: PosterView }) {
   const { title, view } = props;
-  if (view.status === 'ready' && view.url) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+  if (view.status === 'ready' && view.url && failedUrl !== view.url) {
     return (
-      <img className="poster" src={view.url} alt={`Poster for ${title}`} data-testid="poster" />
+      <img key={view.url} className="poster" src={view.url} onError={() => setFailedUrl(view.url)} alt={`Poster for ${title}`} data-testid="poster" />
     );
   }
   if (view.status === 'loading') {
@@ -19,7 +21,7 @@ export function Poster(props: { title: string; view: PosterView }) {
       </div>
     );
   }
-  if (view.status === 'error') {
+  if (view.status === 'error' || (view.status === 'ready' && view.url === failedUrl)) {
     return (
       <div
         className="poster poster--placeholder poster--error"

@@ -16,7 +16,7 @@ type Row = { Id?: string; Name: string; Genres?: string[]; Overview?: string; Im
 type ItemsRequest = { reader: Reader; start: number; limit: number };
 type ArtRequest = { reader: Reader; id: string; tag: string };
 type PageReply = { items: Row[]; total: number } | 401 | 403 | 'outage';
-type ArtReply = { width: number } | 401 | 403 | 'outage';
+type ArtReply = { width: number } | 401 | 403 | 'outage' | 'unreadable';
 
 function film(id: string, name: string, tag?: string, genres?: string[]): Row {
   return { Id: id, Name: name, Genres: genres, Overview: `Synopsis: ${name}`, ImageTags: tag ? { Primary: tag } : undefined };
@@ -95,6 +95,7 @@ async function fixture(page: Page, origin: string, handlers: {
       peakArt = Math.max(peakArt, activeArt);
       try {
         const result = await handlers.poster?.(q) ?? { width: 16 };
+        if (result === 'unreadable') return await route.fulfill({ contentType: 'image/png', body: 'Not an image' });
         if (typeof result !== 'object') return await fail(route, result);
         const { width } = result;
         return await route.fulfill({ contentType: 'image/svg+xml',
@@ -293,6 +294,21 @@ test('poster denial removes only that item, while an art outage preserves the mo
   expect(mock.pages.map(q => q.start)).toEqual([0, 3]);
   expect(mock.artwork.filter(q => q.id === 'denied')).toHaveLength(1);
   expect(mock.logout).toEqual([]);
+  mock.audit();
+});
+
+test('unreadable art does not block keyboard selection or focus return', async ({ page, baseURL }) => {
+  const mock = await fixture(page, baseURL!, {
+    items: () => ({ items: [film('a', 'First film'), film('b', 'Second film', 'broken')], total: 2 }),
+    poster: () => 'unreadable',
+  });
+  await page.goto(entry); await signIn(page);
+  await expect(page.getByRole('img', { name: 'Poster unavailable for Second film' })).toBeVisible();
+  const button = page.getByRole('button', { name: 'Details for Second film' });
+  await button.focus(); await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Second film' })).toBeFocused();
+  await expect(page.getByTestId('play')).toBeEnabled();
+  await page.goBack(); await expect(button).toBeFocused();
   mock.audit();
 });
 

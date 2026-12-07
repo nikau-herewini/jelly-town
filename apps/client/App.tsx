@@ -18,6 +18,7 @@ export function App({ officialHref, production = false }: { officialHref?: strin
   const connection = useRef<Connection | null>(null);
   const auth = useRef<AbortController | null>(null);
   const owner = useRef<Account | null>(null);
+  const visit = useRef(0);
 
   function begin() {
     auth.current?.abort();
@@ -25,6 +26,7 @@ export function App({ officialHref, production = false }: { officialHref?: strin
     return auth.current.signal;
   }
   function admit(session: Session) {
+    visit.current++;
     owner.current = openAccount(session, createPlayer);
     setPhase('browse');
   }
@@ -98,5 +100,5 @@ export function App({ officialHref, production = false }: { officialHref?: strin
   const account = owner.current;
   if (!account || phase === 'login') return <LoginScreen production={production} busy={busy} message={message}
     canRetry={retry} onLogin={login} onRetry={() => void boot()} />;
-  return <MovieDirectory account={account} officialHref={officialHref} production={production} leave={leave} />;
+  return <MovieDirectory key={visit.current} account={account} officialHref={officialHref} production={production} leave={leave} />;
 }
