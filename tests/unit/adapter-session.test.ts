@@ -63,9 +63,10 @@ async function setup(options: { remember?: boolean; deviceIdFactory?: () => stri
 }
 
 describe('login and remembered auth', () => {
-  it('logs in by name and exposes only the account name', async () => {
+  it('logs in by name and exposes the account name and verified server identity', async () => {
     const { session, mock } = await setup();
     expect(session.name).toBe('Alice');
+    expect(session.serverId).toBe(SERVER_ID);
     const auth = mock.requests.find((r) => r.url.pathname === '/Users/AuthenticateByName');
     expect(auth?.method).toBe('post');
     expect(auth?.body).toEqual({ Username: 'alice', Pw: 'pw' });
@@ -92,6 +93,95 @@ describe('login and remembered auth', () => {
     const { mock } = await setup();
     const me = mock.requests.find((r) => r.url.pathname === '/Users/Me');
     expect(me?.headers['authorization']).toContain(`Token="${encodeURIComponent(TOKEN)}"`);
+  });
+
+  it('does not send credentials for an already aborted login', async () => {
+    const { connection, store, mock } = await setup({ remember: true });
+    const record = store.get();
+    const count = mock.requests.length;
+    await expect(connection.login('alice', 'pw', false, AbortSignal.abort())).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mock.requests).toHaveLength(count);
+    expect(store.get()).toEqual(record);
+  });
+
+  it.each([
+    ['/Users/AuthenticateByName', true],
+    ['/Users/Me', true],
+    ['/Users/Me', false],
+  ] as const)('fences a login aborted after %s replies (remember: %s)', async (path, remember) => {
+    const { connection, store, mock } = await setup();
+    const prior = { token: 'existing-token', serverId: SERVER_ID, deviceId: 'existing-device' };
+    store.set(prior);
+    const controller = new AbortController();
+    const arrived = deferred<void>();
+    const gate = deferred<void>();
+    mock.instance.interceptors.response.use(async response => {
+      if (new URL(response.config.url!).pathname === path) {
+        arrived.resolve();
+        await gate.promise;
+      }
+      return response;
+    });
+    const count = mock.requests.length;
+    const pending = connection.login('alice', 'pw', remember, controller.signal);
+    await arrived.promise;
+    controller.abort();
+    gate.resolve();
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    const requests = mock.requests.slice(count);
+    expect(requests.map(req => req.url.pathname)).toEqual(path === '/Users/Me'
+      ? ['/Users/AuthenticateByName', '/Users/Me']
+      : ['/Users/AuthenticateByName']);
+    expect(requests.every(req => req.signal === controller.signal)).toBe(true);
+    expect(store.get()).toEqual(prior);
+  });
+
+  it.each([
+    [true, false, 'verification'],
+    [true, true, 'verification'],
+    [false, false, 'verification'],
+    [false, true, 'verification'],
+    [true, true, 'authentication'],
+  ] as const)('keeps a newer verified record (prior=%s, remember=%s, held at %s)', async (hasPrior, remember, stage) => {
+    const { connection, mock, store } = await setup({ remember: hasPrior });
+    const entry = 'https://host/web/p01.html';
+    const otherConnection = await connect(entry, {
+      baseUrl: entry, axiosInstance: mock.instance, authStore: store, deviceIdFactory: () => 'other-device',
+    });
+    const reached = deferred<void>();
+    const release = deferred<void>();
+    const otherToken = 'other-token';
+    const otherUser = { Id: 'user-b', Name: 'Bob', ServerId: SERVER_ID };
+    mock.post('/Users/AuthenticateByName', async req => {
+      const username = (req.body as { Username: string }).Username;
+      if (username === 'bob') return { data: { AccessToken: otherToken, ServerId: SERVER_ID } };
+      if (stage === 'authentication') { reached.resolve(); await release.promise; }
+      return { data: { AccessToken: TOKEN, ServerId: SERVER_ID } };
+    });
+    mock.get('/Users/Me', async req => {
+      if (req.headers.authorization.includes(`Token="${otherToken}"`)) return { data: otherUser };
+      if (stage === 'verification') { reached.resolve(); await release.promise; }
+      return { data: USER };
+    });
+
+    const pending = connection.login('alice', 'pw', remember);
+    try {
+      await reached.promise;
+      const writer = await otherConnection.login('bob', 'pw', true);
+      expect(writer.name).toBe('Bob');
+      const replacement = { token: otherToken, deviceId: 'other-device', serverId: SERVER_ID };
+      expect(store.get()).toEqual(replacement);
+      release.resolve();
+      const session = await pending;
+      expect(session.name).toBe('Alice');
+      expect(store.get()).toEqual(replacement);
+      mock.get('/Items', req => {
+        expect(req.headers.authorization).toContain(`Token="${TOKEN}"`);
+        expect(req.url.searchParams.get('userId')).toBe(USER_ID);
+        return { data: { Items: [], TotalRecordCount: 0 } };
+      });
+      await expect(session.page(0, 1, new AbortController().signal)).resolves.toEqual({ items: [], total: 0, consumed: 0 });
+    } finally { release.resolve(); }
   });
 
   it('removes a previous opt-in record after a default login', async () => {
@@ -178,6 +268,7 @@ describe('restore()', () => {
     mock.get('/Users/Me', () => ({ data: USER }));
     const session = await connection.restore();
     expect(session?.name).toBe('Alice');
+    expect(session?.serverId).toBe(SERVER_ID);
     const me = mock.requests.find((r) => r.url.pathname === '/Users/Me');
     expect(me?.headers['authorization']).toContain(`Token="${encodeURIComponent(TOKEN)}"`);
   });
@@ -187,6 +278,44 @@ describe('restore()', () => {
     mock.get('/Users/Me', () => unauthorized());
     await expect(connection.restore()).resolves.toBeNull();
     expect(store.get()).toBeNull();
+  });
+
+  it.each([
+    { data: USER },
+    { data: { ...USER, ServerId: 'wrong-server' } },
+    unauthorized(),
+  ])('discards a stale restore result without removing a replacement record: %j', async (response) => {
+    const { connection, mock, store } = await connectWithStore(validRecord);
+    const arrived = deferred<void>();
+    const gate = deferred<typeof response>();
+    mock.get('/Users/Me', () => { arrived.resolve(); return gate.promise; });
+    const pending = connection.restore();
+    await arrived.promise;
+    const replacement = { ...validRecord, deviceId: 'device-2' };
+    store.set(replacement);
+    gate.resolve(response);
+    await expect(pending).resolves.toBeNull();
+    expect(store.get()).toEqual(replacement);
+  });
+
+  it('keeps the current record if an aborted restore gets a delayed 401', async () => {
+    const { connection, mock, store } = await connectWithStore(validRecord);
+    const arrived = deferred<void>();
+    const gate = deferred<void>();
+    mock.get('/Users/Me', () => unauthorized());
+    mock.instance.interceptors.response.use(undefined, async error => {
+      arrived.resolve();
+      await gate.promise;
+      throw error;
+    });
+    const controller = new AbortController();
+    const pending = connection.restore(controller.signal);
+    await arrived.promise;
+    controller.abort();
+    gate.resolve();
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mock.requests.at(-1)?.signal).toBe(controller.signal);
+    expect(store.get()).toEqual(validRecord);
   });
 
   it('keeps the record and surfaces network failure for retry', async () => {
@@ -210,7 +339,7 @@ describe('restore()', () => {
 });
 
 describe('catalogue page()', () => {
-  it('maps authorised rows into plain movies and exposes only the total', async () => {
+  it('maps authorised rows into plain movies and returns the server total and count', async () => {
     const { session, mock } = await setup();
     mock.get('/Items', (req) => {
       expect(req.url.searchParams.get('userId')).toBe(USER_ID);
@@ -221,6 +350,7 @@ describe('catalogue page()', () => {
 
     const page = await session.page(0, 20, new AbortController().signal);
     expect(page.total).toBe(7);
+    expect(page.consumed).toBe(1);
     expect(page.items).toHaveLength(1);
     const movie: Movie = page.items[0];
     expect(movie).toMatchObject({
@@ -250,12 +380,14 @@ describe('catalogue page()', () => {
       return { data: { Items: [movieDto({ Id: 'm2', Name: 'Second' })], TotalRecordCount: 3 } };
     });
 
-    const first = await session.page(0, 2, new AbortController().signal);
+    const first = await session.page(0, 3, new AbortController().signal);
     expect(first.items.map((m) => m.id)).toEqual(['m1', 'm1']);
     expect(first.total).toBe(3);
+    expect(first.consumed).toBe(2);
 
-    const second = await session.page(2, 2, new AbortController().signal);
+    const second = await session.page(first.consumed, 2, new AbortController().signal);
     expect(second.items.map((m) => m.id)).toEqual(['m2']);
+    expect(second.consumed).toBe(1);
     expect(calls).toBe(2);
 
     // Both consumed IDs are in the authorised projection.
@@ -267,17 +399,108 @@ describe('catalogue page()', () => {
   it('drops rows without a stable ID without crashing', async () => {
     const { session, mock } = await setup();
     mock.get('/Items', () => ({
-      data: { Items: [{ Name: 'No id' }, movieDto()], TotalRecordCount: 2 },
+      data: { Items: [null, { Name: 'No id' }, movieDto()], TotalRecordCount: 3 },
     }));
     const page = await session.page(0, 20, new AbortController().signal);
     expect(page.items.map((m) => m.id)).toEqual(['m1']);
+    expect(page.consumed).toBe(3);
+  });
+
+  it.each([
+    ['HTML', '<!doctype html><html></html>'],
+    ['missing items', { TotalRecordCount: 0 }],
+    ['non-array items', { Items: {}, TotalRecordCount: 0 }],
+    ['null items', { Items: null, TotalRecordCount: 0 }],
+    ['missing total', { Items: [movieDto()] }],
+    ['string total', { Items: [], TotalRecordCount: '0' }],
+    ['negative total', { Items: [], TotalRecordCount: -1 }],
+    ['fractional total', { Items: [], TotalRecordCount: 0.5 }],
+    ['unsafe total', { Items: [], TotalRecordCount: Number.MAX_SAFE_INTEGER + 1 }],
+    ['total smaller than row count', { Items: [movieDto()], TotalRecordCount: 0 }],
+  ] as const)('rejects a successful HTTP response with %s without permitting its rows', async (_label, data) => {
+    const { session, mock } = await setup();
+    const signal = new AbortController().signal;
+    mock.get('/Items', () => ({ data }));
+    await expect(session.page(0, 20, signal)).rejects.toMatchObject({ code: 'malformed' });
+    await expect(session.poster('m1', signal)).rejects.toMatchObject({ code: 'denied' });
+  });
+
+  it('accepts an empty page at the end of a nonempty library', async () => {
+    const { session, mock } = await setup();
+    mock.get('/Items', () => ({ data: { Items: [], TotalRecordCount: 7 } }));
+    await expect(session.page(7, 20, new AbortController().signal)).resolves.toEqual({ items: [], total: 7, consumed: 0 });
   });
 
   it('returns an empty library as a valid browse state', async () => {
     const { session, mock } = await setup();
     mock.get('/Items', () => ({ data: { Items: [], TotalRecordCount: 0 } }));
     const page = await session.page(0, 20, new AbortController().signal);
-    expect(page).toEqual({ items: [], total: 0 });
+    expect(page).toEqual({ items: [], total: 0, consumed: 0 });
+  });
+});
+
+describe('catalogue revocation', () => {
+  it.each(['reset', 'deny'] as const)('fences held page, poster and negotiation after %s', async (action) => {
+    const { session, mock } = await setup();
+    const signal = new AbortController().signal;
+    const catalogue = { data: { Items: [movieDto(), movieDto({ Id: 'm2' })], TotalRecordCount: 2 } };
+    const playback = { data: {
+      PlaySessionId: 'ps-late', MediaSources: [{ Id: 'src-late', Protocol: 'File', SupportsDirectPlay: true }],
+    } };
+    mock.get('/Items', () => catalogue);
+    await session.page(0, 2, signal);
+
+    const pageArrived = deferred<void>();
+    const posterArrived = deferred<void>();
+    const negotiationArrived = deferred<void>();
+    const pageResponse = deferred<typeof catalogue>();
+    const posterResponse = deferred<{ data: Blob }>();
+    const negotiationResponse = deferred<typeof playback>();
+    mock.get('/Items', () => { pageArrived.resolve(); return pageResponse.promise; });
+    mock.get('/Items/m1/Images/Primary', () => { posterArrived.resolve(); return posterResponse.promise; });
+    mock.post('/Items/m1/PlaybackInfo', () => { negotiationArrived.resolve(); return negotiationResponse.promise; });
+    const page = session.page(0, 2, signal);
+    const poster = session.poster('m1', signal);
+    const negotiation = session.negotiate('m1', { startTicks: 0 }, signal);
+    await Promise.all([pageArrived.promise, posterArrived.promise, negotiationArrived.promise]);
+
+    if (action === 'reset') {
+      session.resetCatalogue();
+      await expect(session.setWatched('m1', true)).rejects.toMatchObject({ code: 'denied' });
+      // A new listing can reauthorize the same ID without reviving old requests.
+      mock.get('/Items', () => ({ data: { Items: [movieDto()], TotalRecordCount: 1 } }));
+      await session.page(0, 2, signal);
+    } else {
+      session.denyItem('m1');
+      await expect(session.setWatched('m1', true)).rejects.toMatchObject({ code: 'denied' });
+    }
+    const revoked = action === 'reset' ? { name: 'AbortError' } : { code: 'denied' };
+    const checked = Promise.all([
+      action === 'reset'
+        ? expect(page).rejects.toMatchObject(revoked)
+        : expect(page).resolves.toMatchObject({ items: [{ id: 'm2' }], consumed: 2, total: 2 }),
+      expect(poster).rejects.toMatchObject(revoked),
+      expect(negotiation).rejects.toMatchObject(revoked),
+    ]);
+    pageResponse.resolve(catalogue);
+    posterResponse.resolve({ data: fakeBlob() });
+    negotiationResponse.resolve(playback);
+    await checked;
+
+    if (action === 'deny') {
+      // Even a fresh response cannot reauthorize a denied ID in this listing.
+      await expect(session.page(0, 2, signal)).resolves.toMatchObject({ items: [{ id: 'm2' }] });
+      await expect(session.poster('m1', signal)).rejects.toMatchObject({ code: 'denied' });
+      session.resetCatalogue();
+      await expect(session.page(0, 2, signal)).resolves.toMatchObject({ items: [{ id: 'm1' }, { id: 'm2' }] });
+    } else {
+      await expect(session.poster('m2', signal)).rejects.toMatchObject({ code: 'denied' });
+    }
+    mock.post('/Items/m1/PlaybackInfo', req => {
+      expect(req.body).not.toHaveProperty('MediaSourceId');
+      return playback;
+    });
+    await expect(session.negotiate('m1', { startTicks: 0 }, signal)).resolves.toMatchObject({ sourceId: 'src-late' });
   });
 });
 
@@ -296,6 +519,31 @@ describe('poster()', () => {
     await expect(session.poster('m1', new AbortController().signal)).rejects.toEqual(
       expect.objectContaining({ code: 'unsupported' as const }),
     );
+  });
+
+  it('refreshes the tag for a repeated ID and rejects a held result for the old tag', async () => {
+    const { session, mock } = await setup();
+    const signal = new AbortController().signal;
+    mock.get('/Items', () => ({ data: { Items: [movieDto()], TotalRecordCount: 2 } }));
+    await session.page(0, 1, signal);
+    const arrived = deferred<void>();
+    const gate = deferred<{ data: Blob }>();
+    mock.get('/Items/m1/Images/Primary', req => {
+      expect(req.url.searchParams.get('tag')).toBe('tag1');
+      arrived.resolve();
+      return gate.promise;
+    });
+    const pending = session.poster('m1', signal);
+    await arrived.promise;
+    mock.get('/Items', () => ({ data: { Items: [movieDto({ ImageTags: { Primary: 'tag2' } })], TotalRecordCount: 2 } }));
+    await session.page(1, 1, signal);
+    gate.resolve({ data: fakeBlob() });
+    await expect(pending).rejects.toMatchObject({ name: 'AbortError' });
+    mock.get('/Items/m1/Images/Primary', req => {
+      expect(req.url.searchParams.get('tag')).toBe('tag2');
+      return { data: fakeBlob() };
+    });
+    await expect(session.poster('m1', signal)).resolves.toBeInstanceOf(Blob);
   });
 
   it('fetches a bounded, tagged primary image and returns a Blob', async () => {
@@ -675,6 +923,33 @@ describe('report() and release()', () => {
     await session.release(plan);
   });
 
+  it.each(['reset', 'deny'] as const)('allows only final work for an owned plan after %s', async (action) => {
+    const { session, mock } = await setup();
+    const plan = await negotiated(session, mock, { liveStreamId: 'live-1', requiresClosing: true });
+    if (action === 'reset') {
+      session.resetCatalogue();
+      await session.page(0, 20, new AbortController().signal);
+    } else {
+      session.denyItem('m1');
+    }
+    expect(() => plan.mediaRequest(plan.url, {})).toThrow();
+    await expect(session.report(plan, 'progress', 20, false)).rejects.toMatchObject(
+      action === 'reset' ? { name: 'AbortError' } : { code: 'denied' },
+    );
+    mock.post('/Sessions/Playing/Stopped', req => {
+      expect(req.body).toMatchObject({ ItemId: 'm1', PlaySessionId: 'ps-1', PositionTicks: 20 });
+      expect(req.headers['authorization']).toContain(`Token="${TOKEN}"`);
+      return { data: undefined };
+    });
+    mock.post('/LiveStreams/Close', () => ({ data: undefined }));
+    await session.release({ ...plan }); // An unowned copy cannot consume the real plan.
+    await session.report(plan, 'stop', 20, false);
+    await session.release(plan);
+    await session.release(plan);
+    expect(mock.requests.filter(req => req.url.pathname === '/LiveStreams/Close')).toHaveLength(1);
+    expect(mock.requests.some(req => req.url.pathname === '/Sessions/Playing/Progress')).toBe(false);
+  });
+
   it('stops the active HLS encoder on release', async () => {
     const { session, mock } = await setup({ deviceIdFactory: () => 'device-42' });
     mock.get('/Items', () => ({ data: { Items: [movieDto()], TotalRecordCount: 1 } }));
@@ -725,6 +1000,31 @@ describe('setWatched()', () => {
       return { data: undefined };
     });
     await session.setWatched('m1', false);
+  });
+
+  it.each([true, false])('forwards cancellation and discards a late watched=%s result', async watched => {
+    const { session, mock } = await setup();
+    await paged(session, mock);
+    const controller = new AbortController();
+    mock.route(watched ? 'post' : 'delete', '/UserPlayedItems/m1', req => {
+      expect(req.signal).toBe(controller.signal);
+      return { data: undefined };
+    });
+    mock.instance.interceptors.response.use(response => {
+      // Axios has the response by this point, so the session must fence completion.
+      controller.abort();
+      return response;
+    });
+    await expect(session.setWatched('m1', watched, controller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mock.requests.at(-1)?.method).toBe(watched ? 'post' : 'delete');
+  });
+
+  it('does not send a watched update with an already aborted signal', async () => {
+    const { session, mock } = await setup();
+    await paged(session, mock);
+    const count = mock.requests.length;
+    await expect(session.setWatched('m1', true, AbortSignal.abort())).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mock.requests).toHaveLength(count);
   });
 
   it('rejects IDs outside the authorised projection', async () => {

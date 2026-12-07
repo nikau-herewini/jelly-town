@@ -1,9 +1,14 @@
 // Subtitle cue loading: one safe, bounded, authorised fetch of the adapter's
 // chosen subtitleUrl. Parsing stays DOM-free so it can be tested in isolation.
 import { MediaError, type Plan } from '../media/contracts';
-import { decodeText, guardDestination, readBounded } from './net';
+import { decodeText, guardDestination, readBounded, sameInstallationOrigin } from './net';
 
 export type SubtitleCue = { start: number; end: number; text: string };
+
+// Only a confirmed response from the guarded fetch can produce this error.
+export class SubtitleAccessError extends MediaError {
+  constructor(override readonly code: 'invalid' | 'denied') { super(code); }
+}
 
 const MAX_SUBTITLE_BYTES = 2 * 1024 * 1024;
 const MAX_CUES = 2000;
@@ -24,11 +29,14 @@ export async function loadSubtitleCues(
     redirect: 'error',
   });
   const response = await fetch(request);
+  signal.throwIfAborted();
+  if (response.redirected || (response.url && !sameInstallationOrigin(response.url, allowedOrigin))) {
+    throw new MediaError('unsafe');
+  }
+  if (response.status === 401) throw new SubtitleAccessError('invalid');
+  if (response.status === 403) throw new SubtitleAccessError('denied');
   if (!response.ok) {
     throw new Error(`subtitle request failed (HTTP ${response.status})`);
-  }
-  if (response.redirected) {
-    throw new MediaError('unsafe');
   }
   const buffer = await readBounded(response, MAX_SUBTITLE_BYTES);
   return parseSubtitleText(decodeText(buffer));

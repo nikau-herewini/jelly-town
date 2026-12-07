@@ -9,8 +9,8 @@ import { getSystemApi } from '@jellyfin/sdk/lib/utils/api/system-api';
 import { getUserApi } from '@jellyfin/sdk/lib/utils/api/user-api';
 
 import type { Connection, Session } from '../media/contracts';
-import type { AdapterContext } from './context';
-import { isAuthInvalidError, mediaError, toMediaError } from './errors';
+import type { AdapterContext, VerifiedAdapterContext } from './context';
+import { checkAbort, isAuthInvalidError, mediaError, toMediaError } from './errors';
 import { assertSafeInstallationUrl, isPublicSystemInfo, resolveInstallation, type ResolvedInstallation } from './installation';
 import { CLIENT_NAME, CLIENT_VERSION, DEVICE_NAME, createDeviceId } from './profile';
 import { JellyfinSession } from './session';
@@ -19,6 +19,7 @@ import {
   createLocalStorageStore,
   createMemoryStore,
   hasLocalStorage,
+  isCurrentAuthRecord,
   type AuthRecord,
   type AuthStore,
 } from './storage';
@@ -30,6 +31,8 @@ const HTTP_TIMEOUT_MS = 30_000;
 export interface ConnectOptions {
   /** Current document URL used to resolve the entry and enforce same-origin. */
   baseUrl?: string;
+  /** Cancels the precredential installation probe. */
+  signal?: AbortSignal;
   /** Axios instance; injectable for tests. Defaults to a fetch-adapter client. */
   axiosInstance?: AxiosInstance;
   /** Auth store; defaults to the browser auth store when present, otherwise RAM-only. */
@@ -79,11 +82,6 @@ function defaultAuthStore(installation: ResolvedInstallation): AuthStore {
   return createMemoryStore();
 }
 
-function recordMatches(record: AuthRecord, installation: ResolvedInstallation): boolean {
-  // Origin and prefix are bound by the storage key; the verified server must match.
-  return !installation.serverId || record.serverId === installation.serverId;
-}
-
 interface UserIdentity {
   Id?: string;
   Name?: string | null;
@@ -99,46 +97,50 @@ function readUser(data: unknown): UserIdentity {
 }
 
 class JellyfinConnection implements Connection {
-  constructor(private readonly ctx: AdapterContext) {}
+  constructor(private readonly ctx: VerifiedAdapterContext) {}
 
-  async restore(): Promise<Session | null> {
-    const record = this.ctx.authStore.get();
-    if (!record) return null;
-    if (!recordMatches(record, this.ctx.installation)) {
-      this.ctx.authStore.remove();
+  async restore(signal?: AbortSignal): Promise<Session | null> {
+    checkAbort(signal);
+    const { authStore, serverId } = this.ctx;
+    const stored = authStore.get();
+    if (!stored) return null;
+    const record = { ...stored };
+    const current = () => {
+      checkAbort(signal);
+      return isCurrentAuthRecord(authStore, record);
+    };
+    const clear = () => {
+      if (current()) authStore.remove();
       return null;
-    }
+    };
+    // Origin and prefix are bound by the storage key; the verified server must match.
+    if (record.serverId !== serverId) return clear();
 
     const api = makeApi(this.ctx, record.deviceId, record.token);
-    let user: UserIdentity;
+    let data: unknown;
     try {
-      user = readUser((await getUserApi(api).getCurrentUser()).data);
+      ({ data } = await getUserApi(api).getCurrentUser({ signal }));
     } catch (error) {
-      // Confirmed invalid credentials: clear the record and require login.
-      if (isAuthInvalidError(error)) {
-        this.ctx.authStore.remove();
-        return null;
-      }
-      // Network failure is not evidence of expiry; surface a retry state without data.
+      // Only confirmed invalid credentials clear a record. Network failures permit retry.
+      if (isAuthInvalidError(error)) return clear();
+      if (!current()) return null;
       throw toMediaError(error);
     }
+    if (!current()) return null;
 
-    if (
-      typeof user.ServerId === 'string' &&
-      user.ServerId.length > 0 &&
-      this.ctx.installation.serverId &&
-      user.ServerId !== this.ctx.installation.serverId
-    ) {
-      this.ctx.authStore.remove();
-      return null;
-    }
+    const user = readUser(data);
+    if (user.ServerId && user.ServerId !== serverId) return clear();
     if (typeof user.Id !== 'string' || user.Id.length === 0) {
       throw mediaError('malformed', 'missing user id');
     }
     return new JellyfinSession(this.ctx, api, user.Id, user.Name ?? '', record.deviceId, user.Policy?.IsAdministrator === true);
   }
 
-  async login(username: string, password: string, remember: boolean): Promise<Session> {
+  async login(username: string, password: string, remember: boolean, signal?: AbortSignal): Promise<Session> {
+    checkAbort(signal);
+    const { authStore } = this.ctx;
+    const stored = authStore.get();
+    const recordAtStart = stored ? { ...stored } : null;
     const deviceId = this.ctx.deviceIdFactory();
     const api = makeApi(this.ctx, deviceId, '');
 
@@ -147,22 +149,19 @@ class JellyfinConnection implements Connection {
       authResult = (
         await getAuthenticationApi(api).authenticateUserByName({
           authenticateUserByName: { Username: username, Pw: password },
-        })
+        }, { signal })
       ).data;
     } catch (error) {
+      checkAbort(signal);
       throw toMediaError(error);
     }
+    checkAbort(signal);
 
     const token = authResult?.AccessToken;
     if (typeof token !== 'string' || token.length === 0) {
       throw mediaError('malformed', 'missing access token');
     }
-    if (
-      typeof authResult.ServerId === 'string' &&
-      authResult.ServerId.length > 0 &&
-      this.ctx.installation.serverId &&
-      authResult.ServerId !== this.ctx.installation.serverId
-    ) {
+    if (authResult.ServerId && authResult.ServerId !== this.ctx.serverId) {
       throw mediaError('unsafe', 'server identity mismatch');
     }
 
@@ -173,36 +172,42 @@ class JellyfinConnection implements Connection {
     // Authoritative current user; also validates the freshly issued token.
     let user: UserIdentity;
     try {
-      user = readUser((await getUserApi(api).getCurrentUser()).data);
+      const { data } = await getUserApi(api).getCurrentUser({ signal });
+      checkAbort(signal);
+      user = readUser(data);
     } catch (error) {
+      checkAbort(signal);
       throw toMediaError(error);
     }
     if (typeof user.Id !== 'string' || user.Id.length === 0) {
       throw mediaError('malformed', 'missing user id');
     }
 
-    if (user.ServerId && user.ServerId !== this.ctx.installation.serverId) {
+    if (user.ServerId && user.ServerId !== this.ctx.serverId) {
       throw mediaError('unsafe', 'current user server identity mismatch');
     }
     const session = new JellyfinSession(this.ctx, api, user.Id, user.Name ?? '', deviceId, user.Policy?.IsAdministrator === true);
 
+    checkAbort(signal);
+    // Another tab may have changed the remembered login during verification.
+    // Keep this session in RAM rather than replacing or clearing that record.
+    if (!isCurrentAuthRecord(authStore, recordAtStart)) return session;
+    checkAbort(signal);
     if (remember) {
-      const record: AuthRecord = {
-        token,
-        serverId: this.ctx.installation.serverId ?? '',
-        deviceId,
-      };
+      const record: AuthRecord = { token, serverId: this.ctx.serverId, deviceId };
       // An unavailable store still yields a working RAM-only session.
-      this.ctx.authStore.set(record);
-    } else {
-      // A default RAM-only login must not leave a previously remembered session behind.
-      this.ctx.authStore.remove();
+      authStore.set(record);
+    } else if (recordAtStart) {
+      // Clear an unchanged opt-in record for a RAM-only login.
+      authStore.remove();
     }
     return session;
   }
 }
 
 export async function connect(entry: string, options: ConnectOptions = {}): Promise<Connection> {
+  const { signal } = options;
+  checkAbort(signal);
   const baseUrl = options.baseUrl ?? defaultBaseUrl();
   const installation = resolveInstallation(entry, baseUrl);
   const axiosInstance = options.axiosInstance ?? createAxiosInstance(installation);
@@ -225,18 +230,15 @@ export async function connect(entry: string, options: ConnectOptions = {}): Prom
   // Probe before any credential is sent. The derived prefix must return Jellyfin JSON.
   let info: unknown;
   try {
-    info = (await getSystemApi(makeApi(ctx, deviceIdFactory(), '')).getPublicSystemInfo()).data;
+    info = (await getSystemApi(makeApi(ctx, deviceIdFactory(), '')).getPublicSystemInfo({ signal })).data;
   } catch (error) {
+    checkAbort(signal);
     throw toMediaError(error);
   }
+  checkAbort(signal);
   if (!isPublicSystemInfo(info)) {
     throw mediaError('unsafe', 'installation probe did not return Jellyfin JSON');
   }
 
-  installation.serverId = info.Id ?? undefined;
-  installation.serverName = info.ServerName ?? undefined;
-  installation.version = info.Version ?? undefined;
-  installation.productName = info.ProductName ?? undefined;
-
-  return new JellyfinConnection(ctx);
+  return new JellyfinConnection({ ...ctx, serverId: info.Id });
 }

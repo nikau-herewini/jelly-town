@@ -23,11 +23,17 @@ export interface MediaOps {
 }
 export interface Session extends MediaOps {
   readonly name: string;
+  readonly serverId: string;
   readonly isAdministrator: boolean;
   verifyAdministrator(signal: AbortSignal): Promise<boolean>;
-  page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number }>;
+  // Advance the offset by consumed server rows, including duplicates and unusable rows.
+  page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number; consumed: number }>;
+  // Revoke the current projection and start a new listing.
+  resetCatalogue(): void;
+  // Revoke an item and exclude it from pages until the next reset.
+  denyItem(id: string): void;
   poster(id: string, signal: AbortSignal): Promise<Blob>;
-  setWatched(id: string, watched: boolean): Promise<void>;
+  setWatched(id: string, watched: boolean, signal?: AbortSignal): Promise<void>;
   // Drop only this session's opt-in record before awaiting any final playback reports.
   forgetLogin(): void;
   // Fence future calls and clear local credentials immediately; return false if remote logout failed.
@@ -36,8 +42,8 @@ export interface Session extends MediaOps {
   invalidate(): void;
 }
 export interface Connection {
-  restore(): Promise<Session | null>;
-  login(username: string, password: string, remember: boolean): Promise<Session>;
+  restore(signal?: AbortSignal): Promise<Session | null>;
+  login(username: string, password: string, remember: boolean, signal?: AbortSignal): Promise<Session>;
 }
 export class MediaError extends Error {
   constructor(public readonly code: 'invalid' | 'denied' | 'network' | 'unsupported' | 'unsafe' | 'malformed') { super(code); }

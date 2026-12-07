@@ -3,6 +3,7 @@
 // segment, key and playlist request goes through the adapter's guarded
 // mediaRequest and is rejected on redirects or foreign origins.
 import type {
+  ErrorData,
   HlsConfig,
   Loader,
   LoaderCallbacks,
@@ -24,17 +25,14 @@ const LOADER_ERROR_NETWORK = -2;
 
 export interface HlsLike {
   destroy(): void;
-}
-
-interface HlsInstanceLike extends HlsLike {
-  on(event: string, cb: (event: string, data: unknown) => void): void;
+  on(event: 'hlsError', cb: (event: string, data: ErrorData) => void): void;
   attachMedia(media: HTMLMediaElement): void;
   loadSource(url: string): void;
 }
 
 interface HlsConstructorLike {
   isSupported(): boolean;
-  new (config?: Partial<HlsConfig>): HlsInstanceLike;
+  new (config?: Partial<HlsConfig>): HlsLike;
 }
 
 function makeStats(): LoaderStats {
@@ -70,6 +68,7 @@ function maxBytesFor(context: LoaderContext): number {
 export function makeGuardedLoader(
   mediaRequest: Plan['mediaRequest'],
   allowedOrigin: string,
+  onAccessFailure?: (failure: HlsFailure) => void,
 ): new (config: HlsConfig) => Loader<LoaderContext> {
   return class GuardedLoader implements Loader<LoaderContext> {
     context: LoaderContext | null = null;
@@ -83,6 +82,7 @@ export function makeGuardedLoader(
 
     load(context: LoaderContext, _config: LoaderConfiguration, callbacks: LoaderCallbacks<LoaderContext>): void {
       this.context = context;
+      this.lastResponse = null;
       const stats = this.stats;
       Object.assign(stats, makeStats());
       stats.loading.start = performance.now();
@@ -122,6 +122,7 @@ export function makeGuardedLoader(
 
       fetch(request)
         .then((response) => {
+          controller.signal.throwIfAborted();
           stats.loading.first = performance.now();
           if (response.redirected || (response.url && !sameInstallationOrigin(response.url, allowedOrigin))) {
             controller.abort();
@@ -132,10 +133,15 @@ export function makeGuardedLoader(
           if (!response.ok) {
             stats.loading.end = performance.now();
             callbacks.onError({ code: response.status, text: `HTTP ${response.status}` }, context, response, stats);
+            // Some hls.js loaders retry or handle HTTP errors without emitting
+            // hlsError. Use the guarded response as the source of truth.
+            const failure = describeAccessFailure(response.status);
+            if (failure) onAccessFailure?.(failure);
             return;
           }
           this.lastResponse = response;
           return readBounded(response, maxBytesFor(context)).then((buffer) => {
+            controller.signal.throwIfAborted();
             stats.loaded = buffer.byteLength;
             stats.total = buffer.byteLength;
             stats.loading.end = performance.now();
@@ -145,7 +151,7 @@ export function makeGuardedLoader(
             callbacks.onSuccess({ url: context.url, data }, stats, context, response);
           });
         })
-        .catch((err: unknown) => {
+        .catch(() => {
           if (controller.signal.aborted) {
             stats.aborted = true;
             stats.loading.end = performance.now();
@@ -153,8 +159,8 @@ export function makeGuardedLoader(
             return;
           }
           stats.loading.end = performance.now();
-          const text = err instanceof Error ? err.message : 'network error';
-          callbacks.onError({ code: LOADER_ERROR_NETWORK, text }, context, this.lastResponse, stats);
+          // Fetch errors can contain the request URL; never forward their text.
+          callbacks.onError({ code: LOADER_ERROR_NETWORK, text: 'media fetch failed' }, context, this.lastResponse, stats);
         });
     }
 
@@ -181,31 +187,39 @@ export function makeGuardedLoader(
   };
 }
 
-function describeHlsError(data: unknown): string {
-  const details = (data as { type?: string; details?: string } | null | undefined) ?? {};
-  if (details.type === 'networkError') return 'Network error while loading stream.';
-  if (details.type === 'mediaError') return 'This media could not be decoded.';
-  if (details.type === 'muxError') return 'Stream processing failed.';
-  if (
-    details.details === 'manifestLoadError' ||
-    details.details === 'levelLoadError' ||
-    details.details === 'manifestParsingError'
-  ) {
-    return 'Could not load the stream manifest.';
-  }
-  return 'Stream playback failed.';
+type HlsFailure = { message: string; code?: MediaError['code'] };
+
+function describeAccessFailure(status: number | undefined): HlsFailure | undefined {
+  if (status === 401) return { message: 'Playback session ended. Sign in again.', code: 'invalid' };
+  if (status === 403) return { message: 'Playback is not permitted.', code: 'denied' };
 }
 
-export async function attachHls(
-  video: HTMLMediaElement,
+function terminalHlsFailure(data: ErrorData): HlsFailure | undefined {
+  if (data.type === 'networkError') {
+    // hls.js can emit the failure synchronously from the loader callback.
+    const failure = describeAccessFailure(data.response?.code);
+    if (failure) return failure;
+    if (data.fatal) return { message: 'Network error while loading stream.', code: 'network' };
+  }
+  if (!data.fatal) return;
+  if (data.type === 'mediaError') return { message: 'This media could not be decoded.' };
+  if (data.type === 'muxError') return { message: 'Stream processing failed.' };
+  if (
+    data.details === 'manifestLoadError' ||
+    data.details === 'levelLoadError' ||
+    data.details === 'manifestParsingError'
+  ) {
+    return { message: 'Could not load the stream manifest.' };
+  }
+  return { message: 'Stream playback failed.' };
+}
+
+export async function createHls(
   plan: Plan,
-  onFatal: (message: string) => void,
+  onFatal: (failure: HlsFailure) => void,
   isCurrent: () => boolean,
 ): Promise<HlsLike | null> {
   const mod = await import('hls.js');
-  // Ownership must be re-checked after the lazy import and before touching the
-  // shared media element. A stale attach would attach a second MediaSource over
-  // a replacement player's, and a later destroy would detach it.
   if (!isCurrent()) return null;
 
   const Hls = mod.default as HlsConstructorLike;
@@ -214,22 +228,20 @@ export async function attachHls(
   }
 
   const allowedOrigin = new URL(plan.url).origin;
-  const GuardedLoader = makeGuardedLoader(plan.mediaRequest, allowedOrigin);
+  const GuardedLoader = makeGuardedLoader(plan.mediaRequest, allowedOrigin, (failure) => {
+    if (isCurrent()) onFatal(failure);
+  });
   const hls = new Hls({
+    debug: false,
     enableWorker: false,
     enableSoftwareAES: true,
     loader: GuardedLoader,
   });
 
   hls.on('hlsError', (_event, data) => {
-    if (data && (data as { fatal?: boolean }).fatal) {
-      onFatal(describeHlsError(data));
-    }
+    if (!data || !isCurrent()) return;
+    const failure = terminalHlsFailure(data);
+    if (failure) onFatal(failure);
   });
-
-  // No await between the isCurrent() check above and these synchronous calls,
-  // so ownership cannot change in between.
-  hls.attachMedia(video);
-  hls.loadSource(plan.url);
   return hls;
 }

@@ -8,7 +8,8 @@ import type { PlayMethod } from '@jellyfin/sdk/lib/generated-client/models/play-
 import { MediaStreamType } from '@jellyfin/sdk/lib/generated-client/models/media-stream-type';
 import type { Movie, Track } from '../media/contracts';
 
-export function toMovie(dto: BaseItemDto): Movie | null {
+export function toMovie(dto: BaseItemDto | null | undefined): Movie | null {
+  if (!dto) return null;
   const id = dto.Id;
   if (typeof id !== 'string' || id.length === 0) {
     // A row without a stable ID cannot be referenced; it is not part of the projection.
