@@ -1,6 +1,6 @@
 # Phase 4 foundation report | Checkpoints A and B
 
-**Checkpoint B: the static media client is ready for review.** `npm run build:client` now emits the directory at `dist/client/index.html`. The verified account owns one native player across directory, details and fullscreen. There is no street in this payload. This is not an installed release or approval to start C.
+**Checkpoint B accepted: the static movie directory and player.** `npm run build:client` emits the directory at `dist/client/index.html`. The verified account owns one native player across directory, details and fullscreen. There is no street in this payload. This is not an installed release.
 
 [Checkpoint B results](#checkpoint-b--the-media-client) · [B reproduction](foundation/B-media/REPRODUCE.md) · [accepted consolidation plan](FOUNDATION_PLAN.md) · [F01 baseline receipt](foundation/F01-baseline/run.json) · [Phase 3 evidence index](VALIDATION_REPORT.md)
 
@@ -11,9 +11,9 @@ Implementation and validation below refer to **Phase 4**, not to the prototypes 
 | Workstream | Implementation | Validation | Review | Status |
 |---|---|---|---|---|
 | F01: audit and consolidation plan | Audit, ownership decisions and baseline recorded | Non-live replay below; export reconciled | A accepted | Complete |
-| F02: production shell and build boundaries | P06-derived production index; separate P01/P06 targets | Static inventory, eager/lazy graphs, root and prefix fixtures, original P06 byte control | B pending | Ready for review |
-| F03: session and Jellyfin integration | Shared account lifetime, verified identity, abortable auth and revision-scoped media authority | Restore, switch, late success/denial, role recheck and real restricted membership | B pending | Ready for review |
-| F04: DOM directory and playback | Paged directory, poster window, hash details, single native player | Built browser cases and private media trials below | B pending | Ready for review |
+| F02: production shell and build boundaries | P06-derived production index; separate P01/P06 targets | Static inventory, eager/lazy graphs, root and prefix fixtures, original P06 byte control | B accepted | Complete |
+| F03: session and Jellyfin integration | Shared account lifetime, verified identity, abortable auth and revision-scoped media authority | Restore, switch, late success/denial, role recheck and real restricted membership | B accepted | Complete |
+| F04: DOM directory and playback | Paged directory, poster window, hash details, single native player | Built browser cases and private media trials below | B accepted | Complete |
 | F05: optional world | Proposed: lazy street view of the same catalogue | Integrated enter/play/return/loss not tested | C pending | Not started |
 | F06: generation and layout boundaries | Proposed: retain families, isolate replaceable planner | No new planner or extraction tested | C pending | Not started |
 | F07: Workshop | Proposed: retain internal previews against shared rules | Baseline only; post-integration parity not tested | C pending | Not started |
@@ -57,7 +57,7 @@ A fifth live case resumed Encode at 97.162 s (stock saved 97.141 s). Decoded aud
 - **Retry history:** an early combined regression run hit a busy preview port; the clean sequential run passed. Three earlier live attempts qualified the lab but blocked stock in Chromium: the final diagnostic identified an external HTTPS attempt. Firefox stock then matched the catalogue, but both independent stock decode/resume checks timed out. Binding the already pinned lab FFmpeg libraries to the test Firefox process enabled H.264. A pre-final build then passed the four original cases. Only the final byte-bound five-case run supplies the figures above. No destination guard was relaxed to admit an external fetch.
 - [Directory](foundation/B-media/directory.jpg), [non-first movie details](foundation/B-media/details.jpg) and [390 x 844 directory](foundation/B-media/narrow.jpg): the real emitted app rendered with **synthetic HTTP and poster art**, no playback and no graphics context. [Capture receipt](foundation/B-media/capture.json). They show the media fallback, not a real library or a physical phone.
 
-**Review boundary:** no Checkpoint B acceptance yet. B does not qualify installation, rollback or upgrade of these bytes, a compatibility matrix, redistribution, physical Eco/Balanced, human keyboard-only use, a named screen reader or motion comfort. Checkpoint C (an optional street view of the same directory) remains unstarted.
+**Checkpoint B decision:** the reviewer replied "LGTM" to [PR #9](https://github.com/nikau-herewini/jelly-town/pull/9) as presented at `050ac80`. This accepts F02-F04 with the evidence and limits above. It does not qualify installation, rollback or upgrade of these bytes, a compatibility matrix, redistribution, physical Eco/Balanced, human keyboard-only use, a named screen reader or motion comfort. The optional street is a separate checkpoint.
 
 ## Checkpoint A | Baseline and reproduction
 
