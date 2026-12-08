@@ -19,6 +19,13 @@ export interface AuthStore {
   remove(): void;
 }
 
+// Compare values: localStorage returns a new object on each read.
+export function isCurrentAuthRecord(store: AuthStore, record: AuthRecord | null): boolean {
+  const current = store.get();
+  if (!current || !record) return current === record;
+  return current.token === record.token && current.serverId === record.serverId && current.deviceId === record.deviceId;
+}
+
 function isAuthRecord(value: unknown): value is AuthRecord {
   if (typeof value !== 'object' || value === null) return false;
   const record = value as Partial<AuthRecord>;

@@ -37,6 +37,10 @@ export function abortError(): DOMException {
   return new DOMException('The operation was aborted.', 'AbortError');
 }
 
+export function checkAbort(signal?: AbortSignal): void {
+  if (signal?.aborted) throw abortError();
+}
+
 /** True when the request never produced an HTTP response (not a 401/403 denial). */
 export function isNetworkError(error: unknown): boolean {
   if (isAxiosError(error)) {

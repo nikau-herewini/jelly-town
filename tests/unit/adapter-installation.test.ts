@@ -100,6 +100,30 @@ describe('connect() probe', () => {
     expect(probe.headers['authorization'] ?? '').toContain('Token=""');
   });
 
+  it('does not probe for a cancelled connection', async () => {
+    const mock = createMockAxios();
+    const entry = 'https://host/web/p01.html';
+    await expect(connect(entry, {
+      baseUrl: entry, axiosInstance: mock.instance, signal: AbortSignal.abort(),
+    })).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mock.requests).toHaveLength(0);
+  });
+
+  it('discards a valid probe response if the connection was cancelled', async () => {
+    const mock = createMockAxios();
+    const entry = 'https://host/web/p01.html';
+    const controller = new AbortController();
+    mock.get('/System/Info/Public', () => ({ data: PUBLIC_INFO }));
+    mock.instance.interceptors.response.use(response => {
+      controller.abort();
+      return response;
+    });
+    await expect(connect(entry, {
+      baseUrl: entry, axiosInstance: mock.instance, signal: controller.signal,
+    })).rejects.toMatchObject({ name: 'AbortError' });
+    expect(mock.requests[0].signal).toBe(controller.signal);
+  });
+
   it('probes under the derived prefix for /family/web/index.html', async () => {
     const mock = createMockAxios();
     mock.get('/family/System/Info/Public', () => ({ data: PUBLIC_INFO }));

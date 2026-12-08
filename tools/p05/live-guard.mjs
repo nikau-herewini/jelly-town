@@ -36,7 +36,7 @@ async function served(path) {
 }
 function argFor(args, key) { return args[args.indexOf(key) + 1]; }
 
-export async function qualify(out, stage = () => {}) {
+export async function qualifyLab(out, stage = () => {}) {
   stage('owner-and-attestation');
   check(/^Max core file size\s+0\s/m.test(readFileSync('/proc/self/limits', 'utf8')), 'set ulimit -c 0 before running');
   check(process.getuid() !== 0, 'run as the unprivileged lab owner');
@@ -88,6 +88,11 @@ export async function qualify(out, stage = () => {}) {
       statSync(path).size === f.bytes && await fileHash(path) === f.sha256, 'original media fixture did not match');
   }
   out.lab = { freshWizardAttested: true, ownedLoopback: true, server: '12.4.0', stockWeb: '12.4.0', pinnedManifestSha256: hash(manifest), originalSignals: true };
+  return { dir, state, web, checkListener: () => requireListener(dir) };
+}
+
+export async function qualify(out, stage = () => {}) {
+  const { dir, state, web, checkListener } = await qualifyLab(out, stage);
   stage('fresh-build-inventory');
   const build = 'dist/p05';
   const inventoryPath = 'dist/p05-build.json', sourcePath = 'dist/p05-source.json';
@@ -132,5 +137,5 @@ export async function qualify(out, stage = () => {}) {
   check(versions.every(safeVersion), 'missing locked dependency versions');
   out.build = { revision: git, sourceSha256, payloadSha256: hash(hashes.join('\n')), inventorySha256: hash(inventoryBytes), lockSha256: hash(lock),
     sdk: versions[0], three: versions[1], playwright: versions[2], files: paths.length, javascript: entries.size, threeChunks: [...entries.values()].filter(e => e.three).length };
-  return { dir, state, entries, checkListener: () => requireListener(dir), safeVersion };
+  return { dir, state, entries, checkListener, safeVersion };
 }

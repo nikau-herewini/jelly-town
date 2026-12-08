@@ -1,6 +1,6 @@
 // Account-scoped session. One SDK Api instance per authenticated session; the
-// adapter owns the token and never exposes it. All async work is fenced by an epoch so
-// late completions after logout/invalidation are discarded.
+// adapter owns the token and never exposes it. Closing the account fences its work;
+// a separate catalogue epoch fences late results after the listing is revoked.
 
 import type { Api } from '@jellyfin/sdk';
 import { ImageType } from '@jellyfin/sdk/lib/generated-client/models/image-type';
@@ -22,11 +22,12 @@ import { getUserApi } from '@jellyfin/sdk/lib/utils/api/user-api';
 import { getUserDataApi } from '@jellyfin/sdk/lib/utils/api/user-data-api';
 
 import type { Choice, Movie, Plan, ReportKind, Session } from '../media/contracts';
-import type { AdapterContext } from './context';
-import { mediaError, toMediaError } from './errors';
+import type { VerifiedAdapterContext } from './context';
+import { abortError, checkAbort, mediaError, toMediaError } from './errors';
 import { assertSafeInstallationUrl } from './installation';
 import { chooseMediaSource, resolvePlayMethod, toMovie, toTracks } from './mapping';
 import { makeDeviceProfile } from './profile';
+import { isCurrentAuthRecord } from './storage';
 
 const POSTER_MAX_WIDTH = 512;
 const POSTER_MAX_HEIGHT = 512;
@@ -41,11 +42,7 @@ interface PlaybackContext {
   startTimeTicks: number;
   liveStreamId: string | null;
   requiresClosing: boolean;
-}
-
-interface PermittedMeta {
-  primaryTag?: string;
-  primaryHash?: string;
+  assertPermitted: () => void;
 }
 
 function normalizeTicks(value: number): number {
@@ -55,20 +52,22 @@ function normalizeTicks(value: number): number {
 
 export class JellyfinSession implements Session {
   readonly name: string;
+  readonly serverId: string;
 
   private readonly userId: string;
   private readonly deviceId: string;
   private readonly api: Api;
-  private readonly ctx: AdapterContext;
-  private readonly permitted = new Map<string, PermittedMeta>();
-  private readonly playbacks = new Map<string, PlaybackContext>();
+  private readonly ctx: VerifiedAdapterContext;
+  private readonly permitted = new Map<string, string | undefined>();
+  private readonly denied = new Set<string>();
+  private readonly playbacks = new Map<Plan, PlaybackContext>();
   // A track index is relative to a server media source, not to a movie in general.
   private readonly sourceForItem = new Map<string, string>();
-  private epoch = 0;
+  private catalogueEpoch = 0;
   private closed = false;
 
   constructor(
-    ctx: AdapterContext,
+    ctx: VerifiedAdapterContext,
     api: Api,
     userId: string,
     name: string,
@@ -80,59 +79,73 @@ export class JellyfinSession implements Session {
     this.userId = userId;
     this.name = name;
     this.deviceId = deviceId;
+    this.serverId = ctx.serverId;
   }
 
-  private activeEpoch(): number {
-    if (this.closed) {
-      throw mediaError('invalid', 'session is closed');
-    }
-    return this.epoch;
+  private assertOpen(): void {
+    if (this.closed) throw mediaError('invalid', 'session is closed');
   }
 
-  private assertSameEpoch(started: number): void {
-    if (this.closed || started !== this.epoch) {
-      throw mediaError('invalid', 'session changed');
-    }
-  }
-
-  private async call<T>(started: number, fn: () => Promise<T>): Promise<T> {
+  private async call<T>(check: () => void, fn: () => Promise<T>): Promise<T> {
+    check();
+    let result: T;
     try {
-      const result = await fn();
-      this.assertSameEpoch(started);
-      return result;
+      result = await fn();
     } catch (error) {
+      check();
       throw toMediaError(error);
     }
+    check();
+    return result;
   }
 
-  private assertPermitted(id: string): void {
-    if (!this.permitted.has(id)) {
-      throw mediaError('denied', 'item is not in the authorised projection');
-    }
+  private catalogueGuard(signal?: AbortSignal, id?: string): () => void {
+    const epoch = this.catalogueEpoch;
+    return () => {
+      this.assertOpen();
+      checkAbort(signal);
+      if (epoch !== this.catalogueEpoch) throw abortError();
+      if (id !== undefined && !this.permitted.has(id)) {
+        throw mediaError('denied', 'item is not in the authorised projection');
+      }
+    };
+  }
+
+  resetCatalogue(): void {
+    this.catalogueEpoch += 1;
+    this.permitted.clear();
+    this.denied.clear();
+    this.sourceForItem.clear();
+    // Keep issued plans for final stop and release; they cannot start new work.
+  }
+
+  denyItem(id: string): void {
+    if (this.closed) return;
+    this.denied.add(id);
+    this.permitted.delete(id);
+    this.sourceForItem.delete(id);
   }
 
   /** Fence new work only; the token is cleared by logout/invalidate, not here. */
   private fence(): void {
-    if (this.closed) return;
     this.closed = true;
-    this.epoch += 1;
-    this.permitted.clear();
+    this.resetCatalogue();
     this.playbacks.clear();
-    this.sourceForItem.clear();
   }
 
   async verifyAdministrator(signal: AbortSignal): Promise<boolean> {
-    const epoch = this.activeEpoch();
-    const { data } = await this.call(epoch, () => getUserApi(this.api).getCurrentUser({ signal }));
-    if (data?.Id !== this.userId || (data.ServerId && data.ServerId !== this.ctx.installation.serverId)) {
+    const check = () => { this.assertOpen(); checkAbort(signal); };
+    const { data } = await this.call(check, () => getUserApi(this.api).getCurrentUser({ signal }));
+    check();
+    if (data?.Id !== this.userId || (data.ServerId && data.ServerId !== this.serverId)) {
       throw mediaError('invalid', 'current user identity changed');
     }
     return data.Policy?.IsAdministrator === true;
   }
 
-  async page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number }> {
-    const epoch = this.activeEpoch();
-    const response = await this.call(epoch, () =>
+  async page(start: number, limit: number, signal: AbortSignal): Promise<{ items: Movie[]; total: number; consumed: number }> {
+    const check = this.catalogueGuard(signal);
+    const response = await this.call(check, () =>
       getLibraryApi(this.api).getItems(
         {
           userId: this.userId,
@@ -153,45 +166,45 @@ export class JellyfinSession implements Session {
       ),
     );
 
-    const result = response.data;
-    const rows = Array.isArray(result?.Items) ? result.Items : [];
+    check();
+    const rows = response.data?.Items;
+    const total = response.data?.TotalRecordCount;
+    if (!Array.isArray(rows) || typeof total !== 'number' || !Number.isSafeInteger(total) || total < rows.length) {
+      throw mediaError('malformed', 'unexpected catalogue response');
+    }
     const items: Movie[] = [];
     for (const row of rows) {
       const movie = toMovie(row);
-      if (!movie) continue;
+      if (!movie || this.denied.has(movie.id)) continue;
       items.push(movie);
-      // Deduplicate only the permission set. Duplicate rows are still returned so the
-      // caller pages by actually-consumed rows, not by the unique count.
-      if (!this.permitted.has(movie.id)) {
-        this.permitted.set(movie.id, {
-          primaryTag: movie.primaryTag,
-          primaryHash: movie.primaryHash,
-        });
-      }
+      // Keep duplicate rows in the result, but always refresh the permission metadata.
+      this.permitted.set(movie.id, movie.primaryTag);
     }
-    const total = typeof result?.TotalRecordCount === 'number' ? result.TotalRecordCount : items.length;
-    return { items, total };
+    return { items, total, consumed: rows.length };
   }
 
   async poster(id: string, signal: AbortSignal): Promise<Blob> {
-    const epoch = this.activeEpoch();
-    this.assertPermitted(id);
-    const meta = this.permitted.get(id);
-    if (!meta || typeof meta.primaryTag !== 'string' || meta.primaryTag.length === 0) {
-      throw mediaError('unsupported', 'no primary image');
-    }
-    const response = await this.call(epoch, () =>
+    const checkItem = this.catalogueGuard(signal, id);
+    checkItem();
+    const tag = this.permitted.get(id);
+    if (typeof tag !== 'string' || tag.length === 0) throw mediaError('unsupported', 'no primary image');
+    const check = () => {
+      checkItem();
+      if (tag !== this.permitted.get(id)) throw abortError();
+    };
+    const response = await this.call(check, () =>
       getImageApi(this.api).getItemImage(
         {
           itemId: id,
           imageType: ImageType.Primary,
           maxWidth: POSTER_MAX_WIDTH,
           maxHeight: POSTER_MAX_HEIGHT,
-          tag: meta.primaryTag,
+          tag,
         },
         { responseType: 'blob', signal },
       ),
     );
+    check();
     const blob = response.data;
     if (!blob || typeof blob !== 'object' || typeof (blob as Blob).size !== 'number') {
       throw mediaError('malformed', 'unexpected image response');
@@ -199,26 +212,25 @@ export class JellyfinSession implements Session {
     return blob as Blob;
   }
 
-  async setWatched(id: string, watched: boolean): Promise<void> {
-    const epoch = this.activeEpoch();
-    this.assertPermitted(id);
+  async setWatched(id: string, watched: boolean, signal?: AbortSignal): Promise<void> {
+    const check = this.catalogueGuard(signal, id);
     const userDataApi = getUserDataApi(this.api);
     if (watched) {
-      await this.call(epoch, () => userDataApi.markPlayedItem({ itemId: id, userId: this.userId }));
+      await this.call(check, () => userDataApi.markPlayedItem({ itemId: id, userId: this.userId }, { signal }));
     } else {
-      await this.call(epoch, () => userDataApi.markUnplayedItem({ itemId: id, userId: this.userId }));
+      await this.call(check, () => userDataApi.markUnplayedItem({ itemId: id, userId: this.userId }, { signal }));
     }
+    check();
   }
 
   async negotiate(id: string, choice: Choice, signal: AbortSignal): Promise<Plan> {
-    const epoch = this.activeEpoch();
-    this.assertPermitted(id);
+    const check = this.catalogueGuard(signal, id);
     const startTimeTicks = normalizeTicks(choice.startTicks);
     const prefixed = this.ctx.installation.apiPathPrefix !== '';
 
     // Request a full VOD timeline (start at 0). Resume is applied by the player
     // seeking inside that timeline, never by assuming the server shifted the stream.
-    const response = await this.call(epoch, () =>
+    const response = await this.call(check, () =>
       getMediaInfoApi(this.api).getPostedPlaybackInfo(
         {
           itemId: id,
@@ -244,6 +256,7 @@ export class JellyfinSession implements Session {
       ),
     );
 
+    check();
     const info = response.data;
     if (info?.ErrorCode) {
       const code = info.ErrorCode;
@@ -280,6 +293,7 @@ export class JellyfinSession implements Session {
     const url = this.buildStreamUrl(id, sourceId, source, playMethod);
     const subtitleUrl = this.buildSubtitleUrl(source, choice.subtitleIndex);
 
+    const assertPermitted = this.catalogueGuard(undefined, id);
     const plan: Plan = {
       itemId: id,
       sourceId,
@@ -289,12 +303,16 @@ export class JellyfinSession implements Session {
       tracks: toTracks(source.MediaStreams),
       // Explicit VOD timeline: media time 0 equals absolute tick 0 for every plan.
       timelineOriginTicks: 0,
-      mediaRequest: (mediaUrl, init) => this.mediaRequest(mediaUrl, init),
+      mediaRequest: (mediaUrl, init) => {
+        assertPermitted();
+        if (!this.playbacks.has(plan)) throw mediaError('denied', 'play session released');
+        return this.mediaRequest(mediaUrl, init);
+      },
       subtitleUrl,
     };
 
     this.sourceForItem.set(id, sourceId);
-    this.playbacks.set(playSessionId, {
+    this.playbacks.set(plan, {
       itemId: id,
       sourceId,
       playSessionId,
@@ -302,24 +320,21 @@ export class JellyfinSession implements Session {
       startTimeTicks,
       liveStreamId: typeof source.LiveStreamId === 'string' ? source.LiveStreamId : null,
       requiresClosing: source.RequiresClosing === true,
+      assertPermitted,
     });
     return plan;
   }
 
   async report(plan: Plan, kind: ReportKind, ticks: number, paused: boolean): Promise<void> {
-    const epoch = this.activeEpoch();
-    const context = this.playbacks.get(plan.playSessionId);
-    if (!context) {
-      throw mediaError('malformed', 'unknown play session');
-    }
-    if (context.itemId !== plan.itemId || context.sourceId !== plan.sourceId) {
-      throw mediaError('malformed', 'plan does not match play session');
-    }
+    this.assertOpen();
+    const context = this.playbacks.get(plan);
+    if (!context) throw mediaError('malformed', 'unknown play session');
+    const check = kind === 'stop' ? () => this.assertOpen() : context.assertPermitted;
     const positionTicks = normalizeTicks(ticks);
     const sessionApi = getSessionApi(this.api);
 
     if (kind === 'start') {
-      await this.call(epoch, () =>
+      await this.call(check, () =>
         sessionApi.reportPlaybackStart({
           playbackStartInfo: {
             ItemId: context.itemId,
@@ -334,7 +349,7 @@ export class JellyfinSession implements Session {
         }),
       );
     } else if (kind === 'progress') {
-      await this.call(epoch, () =>
+      await this.call(check, () =>
         sessionApi.reportPlaybackProgress({
           playbackProgressInfo: {
             ItemId: context.itemId,
@@ -349,7 +364,7 @@ export class JellyfinSession implements Session {
         }),
       );
     } else {
-      await this.call(epoch, () =>
+      await this.call(check, () =>
         sessionApi.reportPlaybackStopped({
           playbackStopInfo: {
             ItemId: context.itemId,
@@ -364,9 +379,9 @@ export class JellyfinSession implements Session {
   }
 
   async release(plan: Plan): Promise<void> {
-    const context = this.playbacks.get(plan.playSessionId);
+    const context = this.playbacks.get(plan);
     if (!context) return;
-    this.playbacks.delete(plan.playSessionId);
+    this.playbacks.delete(plan);
 
     if (context.playMethod !== 'DirectPlay') {
       // Standard active HLS encoder cleanup for VOD transcodes/remuxes.
@@ -376,7 +391,7 @@ export class JellyfinSession implements Session {
         // Best effort: final encoder cleanup is not guaranteed after network loss.
       }
     }
-    if (context.requiresClosing && context.liveStreamId) {
+    if (!this.closed && context.requiresClosing && context.liveStreamId) {
       try {
         await getMediaInfoApi(this.api).closeLiveStream({ liveStreamId: context.liveStreamId });
       } catch {
@@ -386,7 +401,11 @@ export class JellyfinSession implements Session {
   }
 
   forgetLogin(): void {
-    if (this.ctx.authStore.get()?.token === this.api.accessToken) this.ctx.authStore.remove();
+    const { authStore } = this.ctx;
+    const token = this.api.accessToken;
+    if (token && isCurrentAuthRecord(authStore, { token, serverId: this.serverId, deviceId: this.deviceId })) {
+      authStore.remove();
+    }
   }
 
   async logout(): Promise<boolean> {
@@ -483,7 +502,6 @@ export class JellyfinSession implements Session {
 
   /** Auth-safe same-installation request construction (header, never query). */
   private mediaRequest(rawUrl: string, init: RequestInit): Request {
-    this.activeEpoch();
     const url = this.cleanUrl(rawUrl);
     const headers = new Headers(init?.headers);
     headers.set('Authorization', this.api.authorizationHeader);

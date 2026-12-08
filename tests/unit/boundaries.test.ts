@@ -9,11 +9,16 @@ function sources(root: string): string[] {
   });
 }
 // Source-policy check, supplemented by emitted module and before-start browser audits.
-test('the P01 media path does not depend on a renderer, lab, or persistent general store',()=>{
+test('the media path does not depend on a renderer, lab, or persistent general store',()=>{
   for (const file of [...sources('src'), ...sources('apps/client')]) {
     const text=readFileSync(file,'utf8').replace(/^\s*\/\/.*$/gm,'');
     expect(text,file).not.toMatch(/(?:from\s*|import\s*\(\s*)['"][^'"]*(?:\/tools\/|\/tests\/|\/workshop\/)/);
     if (!file.startsWith('src/rendering/')) expect(text,file).not.toMatch(/(?:from\s*|import\s*\(\s*)['"][^'"]*(?:\bthree\b|\/rendering\/)/);
+    if (file.startsWith('apps/client/') || (/^src\/(?:ui|media|playback|jellyfin)\//.test(file) && file !== 'src/media/movie-building.ts')) {
+      for (const [,id] of text.matchAll(/(?:from\s*|import\s*\(\s*)['"]([^'"]+)['"]/g)) {
+        expect(id,file).not.toMatch(/(?:^|\/)(?:interaction(?:-review)?|generation|rendering|benchmark|workshop|tests?|fixtures?|tools|movie-building)(?:\/|\.|$)/);
+      }
+    }
     if (file.startsWith('src/generation/')) {
       expect(text,file).not.toMatch(/\b(?:window\.|document\.|fetch\s*\(|XMLHttpRequest|WebGLRenderingContext|Date\.now|Math\.random)/);
       for (const [,id] of text.matchAll(/(?:from\s*|import\s*\(\s*)['"]([^'"]+)['"]/g)) {

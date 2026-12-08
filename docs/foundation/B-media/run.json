@@ -1,0 +1,336 @@
+{
+  "scope": "F02/F03/F04 media integration at Checkpoint B. Static client; private synthetic server; no installation, upgrade, hardware, or human qualification.",
+  "revision": "3859732e9db7b7c78331c924fa4920a81fefb774",
+  "tree": "9119919357a4bd141a8074eb771c1e2f1e14e52a",
+  "lockfileSha256": "4cba57464c7ddc02140896a91781c01a939abf91d63e1a13265a305068fd7e29",
+  "detachedReplayClean": true,
+  "environment": {
+    "platform": "Debian 12 x86_64",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "chromium": "156.0.8078.108",
+    "stockFirefox": "159.0",
+    "jellyfin": "12.4.0",
+    "physicalGpu": "NOT TESTED"
+  },
+  "commands": [
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0,
+      "wallSeconds": 1
+    },
+    {
+      "command": "npm ls --depth=0 --offline",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "exit": 0,
+      "wallSeconds": 1
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "wallSeconds": 4
+    },
+    {
+      "command": "npm run build:client",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "SHA-256 of every client file and the emitted inventory (first build)",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "npm run test:p03:regressions",
+      "exit": 0,
+      "wallSeconds": 103
+    },
+    {
+      "command": "SHA-256 of every client file and the emitted inventory (browser-suite rebuild)",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "cmp first and second inventories",
+      "exit": 0,
+      "wallSeconds": 0
+    },
+    {
+      "command": "npm run build:p06:fallback",
+      "exit": 0,
+      "wallSeconds": 1
+    },
+    {
+      "command": "npm run build:p06",
+      "exit": 0,
+      "wallSeconds": 1
+    },
+    {
+      "command": "npm run test:p05",
+      "exit": 0,
+      "wallSeconds": 230
+    },
+    {
+      "command": "npm run test:p05:review",
+      "exit": 0,
+      "wallSeconds": 4
+    },
+    {
+      "command": "One-off capture against the P05 synthetic HTTP fixture; see REPRODUCE.md",
+      "exit": 0,
+      "wallSeconds": 2
+    }
+  ],
+  "otherChecks": [
+    {
+      "command": "tools/p01/lab/check.sh && npm run build:client && npm run test:foundation:real",
+      "exit": 0,
+      "scope": "Separate lab run on the same revision. Five explicitly checked cases in live.json; stock Firefox."
+    },
+    {
+      "command": "tools/p01/lab/stop.sh",
+      "exit": 0,
+      "loopbackConnectionRefusedAfterStop": true
+    },
+    {
+      "check": "Injected a generation module into the production entry in memory (eager import and lazy import, build.write=false)",
+      "bothBuildsRejected": true
+    }
+  ],
+  "counts": {
+    "unit": {
+      "suites": 12,
+      "passed": 248
+    },
+    "builtBrowser": {
+      "passed": 38,
+      "p01AndP06": 24,
+      "production": 14
+    },
+    "p05Fixture": {
+      "passed": 16
+    },
+    "p05Review": {
+      "phoneTouch": true,
+      "keyboard": true
+    },
+    "live": {
+      "passed": 5
+    }
+  },
+  "client": {
+    "files": [
+      {
+        "path": "client-assets/hls-CCsf8DEd.js",
+        "bytes": 579037,
+        "sha256": "9f3809916e5ae83264613dd5c914baaaa59c41aab75877c95b803dcb5046f88a"
+      },
+      {
+        "path": "client-assets/index-CIGtSdJG.js",
+        "bytes": 273569,
+        "sha256": "e2b16d1bead187b6a0451d73ce77ab891d3b5a595ba7439bfa60f748898c9d92"
+      },
+      {
+        "path": "client-assets/index-DgHOY4D7.css",
+        "bytes": 4455,
+        "sha256": "79bf5f56331041078f2cb5c41852a469dc40d698cc9b5eab941ac836345952d7"
+      },
+      {
+        "path": "client-assets/notices.md",
+        "bytes": 22672,
+        "sha256": "2add4e505bb23d0e32726665517c3d49ec6f3f26e07ce06f82e693b3ad413f6e"
+      },
+      {
+        "path": "client-assets/rolldown-runtime-DRW34idl.js",
+        "bytes": 299,
+        "sha256": "8739228c365a1e470365d6f0c662977553b7b5c500f8c08a7d4bf34457510027"
+      },
+      {
+        "path": "client-assets/sdk-transport-BGEQev7M.js",
+        "bytes": 208719,
+        "sha256": "88a851e825641fd3789ad54d77b623aa54c133fae77d0c07a22c853980a56025"
+      },
+      {
+        "path": "index.html",
+        "bytes": 949,
+        "sha256": "38aedc5bc8df163cd4b2b68473e12b1375012607507aaac092120dc5fb7b7d2e"
+      }
+    ],
+    "bytes": 1089700,
+    "treeSha256": "6f3a43933d609a85267144c3617abddd5a67a0701955788b71ee727444353dd8",
+    "twoBuildsMatch": true,
+    "separateLiveAndDetachedBuildsMatch": true,
+    "liveRoutedFiles": 6,
+    "liveRoutedSha256": "623af00299ab99be238c24a46adaa62914fb257eb1e89de2de0bb8ce650c442e",
+    "warning": "Vite size warning (>500 kB); hls.js is lazy."
+  },
+  "receipts": [
+    {
+      "file": "capture.json",
+      "sha256": "32672bf5d4272226d3ea55d2744841daf9b80c1e2233d5339ff4ff221a4ef22a"
+    },
+    {
+      "file": "live.json",
+      "sha256": "9ca128d37c66bacf0d710c79ef0703444af39d10589ddd145d9e1a8255cca9f8"
+    },
+    {
+      "file": "client-build.json",
+      "sha256": "1fe7b1348f923c1ea73a50d1e4d185a05b65a2afc541d8a41ef46e3676ed00f8"
+    },
+    {
+      "file": "regressions.json",
+      "sha256": "18df35d1d687c2db6da8cb430a21d261fba99920c243393c239417ae8cd8d69e"
+    }
+  ],
+  "liveAttempts": [
+    {
+      "utc": "2026-12-06T20:56:28.250Z",
+      "receiptSha256": "656b93f9653e68a1fdf91cf15890b69b464bdbfe6a7ed6e7d6d22515f0fb5909",
+      "servedPayloadSha256": "d57ab1c1c4b9f42b10e2d0fc4393a941b1caabec35d0a4994bff3e44fd18c506",
+      "stockEngine": "chromium",
+      "finalCandidate": false,
+      "status": "BLOCKED",
+      "cases": {
+        "qualification": {
+          "status": "PASS"
+        },
+        "stock": {
+          "status": "BLOCKED",
+          "stage": "independent-stock-membership",
+          "reason": "stock attempted an unapproved destination or operation"
+        },
+        "direct": {
+          "status": "BLOCKED"
+        },
+        "hls": {
+          "status": "BLOCKED"
+        }
+      }
+    },
+    {
+      "utc": "2026-12-06T20:57:12.877Z",
+      "receiptSha256": "54b3626f1a0a87eae2fd258f3db0c455addef8935d72db8c44d4950533366b00",
+      "servedPayloadSha256": "d57ab1c1c4b9f42b10e2d0fc4393a941b1caabec35d0a4994bff3e44fd18c506",
+      "stockEngine": "chromium",
+      "finalCandidate": false,
+      "status": "BLOCKED",
+      "cases": {
+        "qualification": {
+          "status": "PASS"
+        },
+        "stock": {
+          "status": "BLOCKED",
+          "stage": "independent-stock-membership",
+          "reason": "stock attempted an external destination"
+        },
+        "direct": {
+          "status": "BLOCKED"
+        },
+        "hls": {
+          "status": "BLOCKED"
+        }
+      }
+    },
+    {
+      "utc": "2026-12-06T20:57:59.298Z",
+      "receiptSha256": "81a01f5116e7fee1185ee28127dbc7deec1a81eb8ae00f7644a95d901b60597c",
+      "servedPayloadSha256": "d57ab1c1c4b9f42b10e2d0fc4393a941b1caabec35d0a4994bff3e44fd18c506",
+      "stockEngine": "chromium",
+      "finalCandidate": false,
+      "status": "BLOCKED",
+      "cases": {
+        "qualification": {
+          "status": "PASS"
+        },
+        "stock": {
+          "status": "BLOCKED",
+          "stage": "independent-stock-membership",
+          "reason": "stock attempted an external destination (https:)"
+        },
+        "direct": {
+          "status": "BLOCKED"
+        },
+        "hls": {
+          "status": "BLOCKED"
+        }
+      }
+    },
+    {
+      "utc": "2026-12-06T21:00:12.222Z",
+      "receiptSha256": "545f931948eaf384e91718595ce31a7d7e4a0e9a4ef42e84a380e1597c2daba1",
+      "servedPayloadSha256": "74f7d9b98bbdfd9c6092354a10945716bd2177fb69e0ddc2de006c546d626851",
+      "stockEngine": "firefox",
+      "finalCandidate": false,
+      "status": "FAIL",
+      "cases": {
+        "qualification": {
+          "status": "PASS"
+        },
+        "stock": {
+          "status": "PASS"
+        },
+        "direct": {
+          "status": "FAIL",
+          "stage": "independent-stock-resume",
+          "reason": "browser condition timed out"
+        },
+        "hls": {
+          "status": "FAIL",
+          "stage": "independent-stock-resume",
+          "reason": "browser condition timed out"
+        }
+      }
+    },
+    {
+      "utc": "2026-12-07T01:58:43.147Z",
+      "receiptSha256": "e34b0f53297a130eec1836d121217859e631e766302adca9700cc247a46f8327",
+      "servedPayloadSha256": "74f7d9b98bbdfd9c6092354a10945716bd2177fb69e0ddc2de006c546d626851",
+      "stockEngine": "firefox",
+      "finalCandidate": false,
+      "status": "PASS",
+      "cases": {
+        "qualification": {
+          "status": "PASS"
+        },
+        "stock": {
+          "status": "PASS"
+        },
+        "direct": {
+          "status": "PASS"
+        },
+        "hls": {
+          "status": "PASS"
+        }
+      }
+    },
+    {
+      "utc": "2026-12-07T02:10:47.008Z",
+      "receiptSha256": "9ca128d37c66bacf0d710c79ef0703444af39d10589ddd145d9e1a8255cca9f8",
+      "servedPayloadSha256": "623af00299ab99be238c24a46adaa62914fb257eb1e89de2de0bb8ce650c442e",
+      "stockEngine": "firefox",
+      "finalCandidate": true,
+      "status": "PASS",
+      "cases": {
+        "qualification": {
+          "status": "PASS"
+        },
+        "stock": {
+          "status": "PASS"
+        },
+        "direct": {
+          "status": "PASS"
+        },
+        "hls": {
+          "status": "PASS"
+        },
+        "tracks": {
+          "status": "PASS"
+        }
+      }
+    }
+  ]
+}

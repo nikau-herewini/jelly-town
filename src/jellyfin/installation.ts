@@ -14,11 +14,6 @@ export interface ResolvedInstallation {
   apiPathPrefix: string;
   /** Full SDK base path: origin + apiPathPrefix. */
   apiBasePath: string;
-  /** Verified identity captured from System/Info/Public. */
-  serverId?: string;
-  serverName?: string;
-  version?: string;
-  productName?: string;
 }
 
 /** Return the same-origin installation derived from the deployed entry URL. */
@@ -68,10 +63,7 @@ export function resolveInstallation(entry: string, baseUrl: string): ResolvedIns
 
 /** A response is a plausible Jellyfin public system document only if it is JSON with a non-empty server ID and a non-empty product name or version. */
 export function isPublicSystemInfo(value: unknown): value is {
-  Id?: string | null;
-  ServerName?: string | null;
-  Version?: string | null;
-  ProductName?: string | null;
+  Id: string;
 } {
   if (typeof value !== 'object' || value === null) {
     return false;

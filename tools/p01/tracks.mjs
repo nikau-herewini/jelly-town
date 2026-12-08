@@ -1,13 +1,14 @@
 // Exercise the actual media element, not just stream metadata. All inputs are known synthetic signals.
 import { join } from 'node:path';
-export async function resumeAndTracks({h,title,method,openItem,dir,check,wait,knownStop,test,stats}) {
+export async function resumeAndTracks({h,title,method,openItem,dir,check,wait,knownStop,test,stats,
+  capture=(video,name)=>video.screenshot({path:join(dir,name)})}) {
   const {pg}=h,vid=pg.locator('video'),tid=k=>pg.getByTestId(k);
   const resumed=await test('app-resume-'+method,async()=>{
     const ix=h.log.reports.length;
     await openItem(h,title);await tid('resume').click();
     await pg.waitForFunction(()=>{const v=document.querySelector('video');return v && !v.paused && v.getVideoPlaybackQuality().totalVideoFrames>=4 && !v.seeking && v.currentTime>1;},null,{timeout:15_000});
     const t=await vid.evaluate(v=>{v.pause();return v.currentTime;});stats.appResumeSeconds=t;
-    await vid.screenshot({path:join(dir,'resume-'+method+'.png')});
+    await capture(vid,'resume-'+method+'.png');
     await wait(()=>h.log.reports.slice(ix).some(r=>r.kind==='progress' && r.paused && Math.abs(r.ticks/1e7-t)<=1 && r.status===204),'No accepted absolute progress for resumed session');
     check(Math.abs(t-knownStop)<=5,'Application did not resume on the absolute movie timeline');
     await vid.evaluate(v=>v.play());return {positionSeconds:t};
@@ -35,7 +36,8 @@ export async function resumeAndTracks({h,title,method,openItem,dir,check,wait,kn
       await tid('subtitle-track').selectOption(options[0]);
       await pg.waitForFunction(()=>{const v=document.querySelector('video');return [...v.textTracks].some(t=>t.mode==='showing'&&[...(t.activeCues??[])].some(c=>c.text==='P01 cue '+Math.floor(v.currentTime/5)));},null,{timeout:12_000});
       const observed=await vid.evaluate(v=>({seconds:v.currentTime,cue:[...v.textTracks].flatMap(t=>[...(t.activeCues??[])]).map(c=>c.text).find(s=>/^P01 cue \d+$/.test(s))}));
-      await vid.screenshot({path:join(dir,'selected-subtitle.png')});const starts=h.log.reports.filter(r=>r.kind==='start').length;await tid('subtitle-track').selectOption('');await wait(()=>h.log.reports.filter(r=>r.kind==='start').length>starts,'Disabling subtitle did not resume playback');
+      await capture(vid,'selected-subtitle.png');
+      const starts=h.log.reports.filter(r=>r.kind==='start').length;await tid('subtitle-track').selectOption('');await wait(()=>h.log.reports.filter(r=>r.kind==='start').length>starts,'Disabling subtitle did not resume playback');
       await wait(async()=>vid.evaluate(v=>![...v.textTracks].some(t=>t.mode==='showing'&&t.activeCues?.length)),'Subtitle Off did not clear cues');return observed;
     });
   }

@@ -1,0 +1,48 @@
+{
+  "revision": "3859732e9db7b7c78331c924fa4920a81fefb774",
+  "source": "P05 synthetic HTTP, built client index and assets. No Jellyfin or playback in this capture.",
+  "browser": "156.0.8078.108",
+  "viewport": [
+    1280,
+    800
+  ],
+  "dpr": 1,
+  "graphicsAttempts": 0,
+  "externalAttempts": 0,
+  "assets": [
+    "client-assets/index-CIGtSdJG.js",
+    "client-assets/index-DgHOY4D7.css",
+    "client-assets/rolldown-runtime-DRW34idl.js",
+    "client-assets/sdk-transport-BGEQev7M.js",
+    "index.html"
+  ],
+  "images": {
+    "directory": {
+      "file": "directory.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 61578,
+      "sha256": "4fbb8e7cd8e63ec3dd8b46e1c8377ae1162a4baad122e6cf6b600ad5b7782332"
+    },
+    "details": {
+      "file": "details.jpg",
+      "size": [
+        1280,
+        800
+      ],
+      "bytes": 37761,
+      "sha256": "9723fee4f86d1eb2ec59d75dfc361fff8d64f5b01ccdcb1264e313e883c59984"
+    },
+    "narrow": {
+      "file": "narrow.jpg",
+      "size": [
+        390,
+        844
+      ],
+      "bytes": 50036,
+      "sha256": "654c27cf3cb2c6e939077f41fb9b89fed2f1b1985c37fad66b89e1e15230ae11"
+    }
+  }
+}

@@ -11,12 +11,12 @@ if(!existsSync(marker)) {
   mkdirSync(assetDir); writeFileSync(marker,'p01\n',{flag:'wx',mode:0o600});
 }
 if(realpathSync(assetDir)!==assetDir) throw Error('Unexpected asset directory.');
-for(const name of readdirSync('dist/client/p01-assets')) {
+for(const name of readdirSync('dist/p01/p01-assets')) {
   if(!/^[\w.-]+$/.test(name)) throw Error('Unexpected asset name.');
-  const dst=join(assetDir,name),src=join('dist/client/p01-assets',name);
+  const dst=join(assetDir,name),src=join('dist/p01/p01-assets',name);
   if(!existsSync(dst)) copyFileSync(src,dst,constants.COPYFILE_EXCL);
   else if(name==='notices.md') copyFileSync(src,dst);
   else if(!readFileSync(src).equals(readFileSync(dst))) throw Error('Hash-named asset collision.');
 }
-copyFileSync('dist/client/p01.html',join(web,'p01.html'));
+copyFileSync('dist/p01/p01.html',join(web,'p01.html'));
 console.log('Built entry available alongside the original index at /web/p01.html.');

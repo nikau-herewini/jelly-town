@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { LoginMessage } from './types';
 
 export function LoginScreen(props: {
+  production?: boolean;
   busy: boolean;
   message: LoginMessage;
   canRetry: boolean;
@@ -15,7 +16,7 @@ export function LoginScreen(props: {
   return (
     <main className="screen login-screen">
       <h1 className="login-title">Jelly Town</h1>
-      <p className="login-subtitle">Diagnostic movie client</p>
+      <p className="login-subtitle">{props.production ? 'Sign in to your Jellyfin movie directory.' : 'Diagnostic movie client'}</p>
       <form
         className="card"
         onSubmit={(e) => {

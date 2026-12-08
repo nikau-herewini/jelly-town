@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LoaderContext } from 'hls.js';
+import type { HlsConfig, Loader, LoaderConfiguration, LoaderContext } from 'hls.js';
 import { MediaError, TICKS_PER_SECOND, type Plan } from '../../src/media/contracts';
 import { createPlayer } from '../../src/playback';
 import { makeGuardedLoader } from '../../src/playback/hls';
@@ -226,6 +226,24 @@ function loaderContext(overrides: Record<string, unknown> = {}): LoaderContext {
   } as unknown as LoaderContext;
 }
 
+const loaderConfig: LoaderConfiguration = {
+  loadPolicy: { maxTimeToFirstByteMs: 1000, maxLoadTimeMs: 8000, timeoutRetry: null, errorRetry: null },
+  maxRetry: 1,
+  timeout: 8000,
+  retryDelay: 1000,
+  maxRetryDelay: 8000,
+};
+
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (error: unknown) => void;
+  const promise = new Promise<T>((res, rej) => {
+    resolve = res;
+    reject = rej;
+  });
+  return { promise, resolve, reject };
+}
+
 async function flush(times = 20): Promise<void> {
   for (let i = 0; i < times; i += 1) {
     await Promise.resolve();
@@ -446,6 +464,7 @@ describe('Transcode HLS playback', () => {
 
     expect(hlsMock.FakeHls.instances).toHaveLength(1);
     const hls = hlsMock.FakeHls.instances[0];
+    expect(hls.config.debug).toBe(false);
     expect(hls.config.enableWorker).toBe(false);
     expect(hls.config.enableSoftwareAES).toBe(true);
     expect(typeof hls.config.loader).toBe('function');
@@ -473,11 +492,85 @@ describe('Transcode HLS playback', () => {
     hls.emit('hlsError', { type: 'networkError', details: 'fragLoadError', fatal: true });
     await flush();
 
-    expect(player.snapshot().error).toBe('Network error while loading stream.');
+    expect(player.snapshot()).toMatchObject({ error: 'Network error while loading stream.', errorCode: 'network' });
     expect(player.snapshot().itemId).toBeUndefined();
     expect(ops.report.mock.calls.map((call) => call[1])).toContain('stop');
     expect(ops.release).toHaveBeenCalled();
     expect(hls.destroyed).toBe(true);
+  });
+
+  it.each([
+    { type: 'manifest', details: 'manifestLoadError', started: false, status: 401, code: 'invalid', message: 'Playback session ended. Sign in again.' },
+    { type: 'manifest', details: 'manifestLoadError', started: false, status: 403, code: 'denied', message: 'Playback is not permitted.' },
+    { type: 'media-fragment', details: 'fragLoadError', started: true, status: 401, code: 'invalid', message: 'Playback session ended. Sign in again.' },
+    { type: 'key', details: undefined, started: true, status: 403, code: 'denied', message: 'Playback is not permitted.' },
+  ])('keeps HTTP $status typed for $type requests', async ({ type, details, started, status, code, message }) => {
+    const ops = makeOps();
+    const plan = makePlan({ method: 'Transcode' });
+    ops.negotiate.mockResolvedValue(plan);
+    const player = createPlayer(ops);
+    await player.play('item-1', { startTicks: 0 });
+    if (started) fakeVideo.dispatch('playing');
+
+    const hls = hlsMock.FakeHls.instances[0];
+    const Loader = hls.config.loader as new (config: HlsConfig) => Loader<LoaderContext>;
+    const loader = new Loader({} as HlsConfig);
+    const onSuccess = vi.fn();
+    fetchMock.mockResolvedValue(fakeResponse('not delivered', status));
+    loader.load(loaderContext({ type, url: plan.url }), loaderConfig, {
+      onError: (response) => {
+        // The guarded response must still surface a denial if hls.js does
+        // not emit a corresponding event.
+        if (details) hls.emit('hlsError', {
+          type: 'networkError', details, fatal: !started, response: { ...response, url: plan.url },
+        });
+      },
+      onSuccess,
+      onTimeout: vi.fn(),
+    });
+    await flush();
+
+    expect(onSuccess).not.toHaveBeenCalled();
+    expect(player.snapshot()).toMatchObject({ errorCode: code, error: message, itemId: undefined });
+    expect(JSON.stringify(player.snapshot())).not.toContain(plan.url);
+    expect(hls.destroyed).toBe(true);
+    expect(ops.report.mock.calls.map((call) => call[1])).toEqual(started ? ['start', 'stop'] : []);
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(plan);
+  });
+
+  it('does not start the native element after an HLS error during source setup', async () => {
+    vi.spyOn(hlsMock.FakeHls.prototype, 'loadSource').mockImplementation(function (this: InstanceType<typeof hlsMock.FakeHls>) {
+      this.emit('hlsError', { type: 'networkError', fatal: true, response: { code: 401 } });
+    });
+    const nativePlay = vi.spyOn(fakeVideo, 'play');
+    const ops = makeOps();
+    const plan = makePlan({ method: 'Transcode' });
+    ops.negotiate.mockResolvedValue(plan);
+    const player = createPlayer(ops);
+    await player.play('item-1', { startTicks: 0 });
+    await flush();
+
+    expect(player.snapshot().errorCode).toBe('invalid');
+    expect(hlsMock.FakeHls.instances[0].destroyed).toBe(true);
+    expect(nativePlay).not.toHaveBeenCalled();
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(plan);
+  });
+
+  it('ignores auth errors from an HLS instance after replacement', async () => {
+    const ops = makeOps();
+    const oldPlan = makePlan({ method: 'Transcode', playSessionId: 'old' });
+    const newPlan = makePlan({ itemId: 'item-2', playSessionId: 'new', url: 'https://host.example/new.mp4' });
+    ops.negotiate.mockResolvedValueOnce(oldPlan).mockResolvedValueOnce(newPlan);
+    const player = createPlayer(ops);
+    await player.play('item-1', { startTicks: 0 });
+    const oldHls = hlsMock.FakeHls.instances[0];
+    await player.play('item-2', { startTicks: 0 });
+    oldHls.emit('hlsError', { type: 'networkError', fatal: true, response: { code: 401 } });
+
+    expect(oldHls.destroyed).toBe(true);
+    expect(player.snapshot()).toMatchObject({ itemId: 'item-2', errorCode: undefined });
+    expect(fakeVideo.src).toBe(newPlan.url);
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(oldPlan);
   });
 
   it('uses the transcoded resume offset as the timeline origin', async () => {
@@ -532,27 +625,156 @@ describe('cleanup and fencing', () => {
     expect(ops.release).toHaveBeenCalledTimes(1);
   });
 
-  it('releases a negotiated plan when stopped during negotiation and never attaches it', async () => {
+  it.each([
+    { trigger: 'ended', failure: undefined },
+    { trigger: 'stop', failure: undefined },
+    { trigger: 'ended', failure: 'invalid' as const },
+    { trigger: 'ended', failure: 'denied' as const },
+    { trigger: 'stop', failure: 'denied' as const },
+  ])('joins $trigger teardown and retains the final $failure result', async ({ trigger, failure }) => {
+    const report = deferred<void>();
+    const release = deferred<void>();
     const ops = makeOps();
-    let resolveNegotiate: (plan: Plan) => void = () => {};
-    ops.negotiate.mockImplementation(
-      () => new Promise<Plan>((resolve) => {
-        resolveNegotiate = resolve;
-      }),
-    );
-    ops.release.mockResolvedValue(undefined);
-
+    const plan = makePlan();
+    ops.negotiate.mockResolvedValue(plan);
+    ops.report.mockImplementation((_plan, kind) => kind === 'stop' ? report.promise : Promise.resolve());
+    ops.release.mockReturnValue(release.promise);
     const player = createPlayer(ops);
-    const playPromise = player.play('item-1', { startTicks: 0 });
-    await Promise.resolve();
-
-    await player.stop();
-    resolveNegotiate(makePlan());
-
-    await playPromise;
+    await player.play('item-1', { startTicks: 0 });
+    fakeVideo.currentTime = 5;
+    fakeVideo.dispatch('playing');
+    const first = trigger === 'stop' ? player.stop() : undefined;
+    if (trigger === 'ended') fakeVideo.dispatch('ended');
+    expect(player.snapshot().itemId).toBeUndefined();
     expect(fakeVideo.src).toBe('');
-    expect(ops.report).not.toHaveBeenCalled();
-    expect(ops.release).toHaveBeenCalledTimes(1);
+
+    await flush();
+    expect(ops.report.mock.calls).toEqual([[plan, 'start', 5 * TICKS, false], [plan, 'stop', 5 * TICKS, false]]);
+    expect(ops.release).not.toHaveBeenCalled();
+    const logout = vi.fn();
+    const second = player.stop().then(logout);
+    await flush();
+    expect(logout).not.toHaveBeenCalled();
+    if (failure) report.reject(new MediaError(failure));
+    else report.resolve();
+    await flush();
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(plan);
+    expect(logout).not.toHaveBeenCalled();
+    release.resolve();
+    await Promise.all([first, second]);
+    expect(logout).toHaveBeenCalledTimes(1);
+    expect(player.snapshot()).toMatchObject({ errorCode: failure, reportError: undefined });
+    await player.stop();
+    expect(player.snapshot().errorCode).toBe(failure);
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(plan);
+  });
+
+  it.each(['invalid', 'denied'] as const)('ignores stale %s failures during rapid replacement', async (failure) => {
+    const report = deferred<void>();
+    const release = deferred<void>();
+    const ops = makeOps();
+    const planA = makePlan({ itemId: 'A', sourceId: 'source-A', playSessionId: 'session-A' });
+    const planC = makePlan({ itemId: 'C', sourceId: 'source-C', playSessionId: 'session-C' });
+    ops.negotiate.mockResolvedValueOnce(planA).mockResolvedValueOnce(planC);
+    ops.report.mockReturnValueOnce(report.promise);
+    ops.release.mockReturnValueOnce(release.promise);
+    const player = createPlayer(ops);
+    const snapshots = vi.fn(() => player.snapshot());
+    player.subscribe(snapshots);
+    await player.play('A', { startTicks: 0 });
+    fakeVideo.dispatch('playing');
+    const replaceB = player.play('B', { startTicks: 0 });
+    const replaceC = player.play('C', { startTicks: 0 });
+    report.reject(new MediaError(failure));
+    await flush();
+    expect(ops.negotiate.mock.calls.map(([id]) => id)).toEqual(['A']);
+    release.reject(new MediaError('invalid'));
+    await Promise.all([replaceB, replaceC]);
+    expect(ops.negotiate.mock.calls.map(([id]) => id)).toEqual(['A', 'C']);
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(planA);
+    expect(player.snapshot().itemId).toBe('C');
+    expect(snapshots.mock.results.every(({ value }) => value.errorCode === undefined)).toBe(true);
+  });
+
+  it('does not publish an old final stop denial after replacement starts', async () => {
+    const finalReport = deferred<void>();
+    const ops = makeOps();
+    const old = makePlan({ itemId: 'old' });
+    const next = makePlan({ itemId: 'new', url: 'https://host.example/web/new.mp4' });
+    ops.negotiate.mockResolvedValueOnce(old).mockResolvedValueOnce(next);
+    ops.report.mockImplementation((_plan, kind) => kind === 'stop' ? finalReport.promise : Promise.resolve());
+    const player = createPlayer(ops);
+    const snapshots = vi.fn(() => player.snapshot());
+    player.subscribe(snapshots);
+    await player.play('old', { startTicks: 0 });
+    fakeVideo.dispatch('playing');
+    fakeVideo.dispatch('ended');
+    const stop = player.stop();
+    const replace = player.play('new', { startTicks: 0 });
+    await flush();
+    expect(ops.negotiate).toHaveBeenCalledTimes(1);
+    finalReport.reject(new MediaError('denied'));
+    await Promise.all([stop, replace]);
+
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(old);
+    expect(snapshots.mock.results.every(({ value }) => value.errorCode === undefined)).toBe(true);
+    expect(player.snapshot()).toMatchObject({ itemId: 'new', errorCode: undefined });
+    expect(fakeVideo.src).toBe(next.url);
+  });
+
+  it('releases a late plan on the stopped account before logout, not on its replacement', async () => {
+    const pending = deferred<Plan>();
+    const release = deferred<void>();
+    const oldOps = makeOps();
+    oldOps.negotiate.mockReturnValue(pending.promise);
+    oldOps.release.mockReturnValue(release.promise);
+    const oldVideo = fakeVideo;
+    const oldPlayer = createPlayer(oldOps);
+    const oldPlay = oldPlayer.play('same-id', { startTicks: 0 });
+    await flush();
+    const signal = oldOps.negotiate.mock.calls[0][2];
+    const logout = vi.fn();
+    const stop = oldPlayer.stop().then(logout);
+    expect(signal.aborted).toBe(true);
+
+    fakeVideo = new FakeVideo();
+    const newOps = makeOps();
+    const newPlan = makePlan({ itemId: 'same-id', playSessionId: 'new', url: 'https://host.example/new.mp4' });
+    newOps.negotiate.mockResolvedValue(newPlan);
+    const newPlayer = createPlayer(newOps);
+    await newPlayer.play('same-id', { startTicks: 0 });
+    expect(logout).not.toHaveBeenCalled();
+
+    const oldPlan = makePlan({ itemId: 'same-id', playSessionId: 'old', url: 'https://host.example/old.mp4' });
+    pending.resolve(oldPlan);
+    await flush();
+    expect(oldOps.release).toHaveBeenCalledExactlyOnceWith(oldPlan);
+    expect(logout).not.toHaveBeenCalled();
+    release.reject(new MediaError('invalid'));
+    await Promise.all([oldPlay, stop]);
+
+    expect(logout).toHaveBeenCalledTimes(1);
+    expect(oldVideo.srcWrites).toEqual([]);
+    expect(oldOps.report).not.toHaveBeenCalled();
+    expect(newOps.release).not.toHaveBeenCalled();
+    expect(fakeVideo.src).toBe(newPlan.url);
+    expect(newPlayer.snapshot()).toMatchObject({ itemId: 'same-id', error: undefined });
+  });
+
+  it('ignores a canceled negotiation denial after a same-player replacement starts', async () => {
+    const pending = deferred<Plan>();
+    const ops = makeOps();
+    const plan = makePlan({ itemId: 'B' });
+    ops.negotiate.mockReturnValueOnce(pending.promise).mockResolvedValueOnce(plan);
+    const player = createPlayer(ops);
+    const canceled = player.play('A', { startTicks: 0 });
+    await flush();
+    await player.play('B', { startTicks: 0 });
+    expect(ops.negotiate.mock.calls[0][2].aborted).toBe(true);
+    pending.reject(new MediaError('denied'));
+    await canceled;
+    expect(player.snapshot()).toMatchObject({ itemId: 'B', error: undefined });
+    expect(ops.release).not.toHaveBeenCalled();
   });
 
   it('surfaces negotiate failures as a friendly error without reporting', async () => {
@@ -568,7 +790,7 @@ describe('cleanup and fencing', () => {
   it('surfaces a sanitized reportError when a report fails, keeps playing, and still releases on stop', async () => {
     const ops = makeOps();
     ops.negotiate.mockResolvedValue(makePlan());
-    ops.report.mockRejectedValue(new Error('network down'));
+    ops.report.mockRejectedValue(new MediaError('network'));
     ops.release.mockResolvedValue(undefined);
 
     const player = createPlayer(ops);
@@ -581,6 +803,7 @@ describe('cleanup and fencing', () => {
     expect(player.snapshot().itemId).toBe('item-1');
 
     await player.stop();
+    expect(player.snapshot()).toMatchObject({ errorCode: undefined, reportError: 'Playback progress could not be reported.' });
     expect(ops.release).toHaveBeenCalledTimes(1);
   });
 
@@ -600,6 +823,34 @@ describe('cleanup and fencing', () => {
     expect(player.snapshot().reportError).toBeUndefined();
     expect(player.snapshot().itemId).toBeUndefined();
     expect(ops.release).toHaveBeenCalled();
+  });
+
+  it.each(['start', 'progress'])('ends the current item and releases its plan once on %s denial', async (deniedKind) => {
+    const ops = makeOps();
+    const plan = makePlan();
+    ops.negotiate.mockResolvedValue(plan);
+    const failure = new MediaError('denied');
+    failure.message = `Rejected ${plan.url}`;
+    ops.report.mockImplementation(async (_plan, kind) => { if (kind === deniedKind) throw failure; });
+
+    const player = createPlayer(ops);
+    await player.play('item-1', { startTicks: 0 });
+    fakeVideo.dispatch('playing');
+    if (deniedKind === 'progress') {
+      await flush();
+      fakeVideo.currentTime = 2;
+      fakeVideo.dispatch('seeked');
+    }
+    await flush();
+
+    expect(player.snapshot()).toMatchObject({ itemId: undefined, errorCode: 'denied',
+      error: 'Playback is not permitted.', reportError: undefined });
+    expect(fakeVideo.src).toBe('');
+    await player.stop();
+    const kinds = deniedKind === 'start' ? ['start', 'stop'] : ['start', 'progress', 'stop'];
+    expect(ops.report.mock.calls.map(([ownedPlan, kind]) => [ownedPlan, kind]))
+      .toEqual(kinds.map(kind => [plan, kind]));
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(plan);
   });
 
   it('preserves absolute ticks across a track-switch re-negotiation', async () => {
@@ -679,18 +930,67 @@ describe('subtitle exposure', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('does not surface subtitle failures as playback errors', async () => {
+  it.each([
+    { case: 'missing', response: fakeResponse('', 404) },
+    { case: 'server failure', response: fakeResponse('', 500) },
+    { case: 'foreign denial', response: fakeResponse('', 403, { url: 'https://evil.example/subtitles.vtt' }) },
+    { case: 'redirected 401', response: fakeResponse('', 401, { redirected: true }) },
+    { case: 'offline despite status text', response: null },
+  ])('keeps playing on optional subtitle failure: $case', async ({ response }) => {
     const ops = makeOps();
     const plan = makePlan({ subtitleUrl: 'https://host.example/web/subtitles.vtt' });
     ops.negotiate.mockResolvedValue(plan);
-    fetchMock.mockResolvedValue(fakeResponse('nope', 500));
+    if (response) fetchMock.mockResolvedValue(response);
+    else fetchMock.mockRejectedValue(new TypeError(`401 fetching ${plan.subtitleUrl}`));
 
     const player = createPlayer(ops);
     await player.play('item-1', { startTicks: 0 });
     await flush();
 
-    expect(player.snapshot().error).toBeUndefined();
+    expect(player.snapshot()).toMatchObject({ itemId: 'item-1', error: undefined, errorCode: undefined });
+    expect(fakeVideo.src).toBe(plan.url);
     expect(fakeVideo.textTrack.cues).toHaveLength(0);
+    expect(ops.release).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { status: 401, code: 'invalid', message: 'Playback session ended. Sign in again.', started: false },
+    { status: 403, code: 'denied', message: 'Playback is not permitted.', started: true },
+  ])('ends current playback on a confirmed subtitle $status', async ({ status, code, message, started }) => {
+    const pending = deferred<ReturnType<typeof fakeResponse>>();
+    fetchMock.mockReturnValue(pending.promise);
+    const ops = makeOps();
+    const plan = makePlan({ subtitleUrl: 'https://host.example/web/subtitles.vtt' });
+    ops.negotiate.mockResolvedValue(plan);
+    const player = createPlayer(ops);
+    await player.play('item-1', { startTicks: 0 });
+    if (started) fakeVideo.dispatch('playing');
+    pending.resolve(fakeResponse('', status));
+    await flush();
+
+    expect(player.snapshot()).toMatchObject({ itemId: undefined, error: message, errorCode: code });
+    expect(fakeVideo.src).toBe('');
+    expect(ops.report.mock.calls.map(([, kind]) => kind)).toEqual(started ? ['start', 'stop'] : []);
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(plan);
+  });
+
+  it('ignores a late subtitle denial after replacing the same item', async () => {
+    const pending = deferred<ReturnType<typeof fakeResponse>>();
+    fetchMock.mockReturnValue(pending.promise);
+    const ops = makeOps();
+    const old = makePlan({ subtitleUrl: 'https://host.example/web/subtitles.vtt' });
+    const next = makePlan({ url: 'https://host.example/web/new.mp4' });
+    ops.negotiate.mockResolvedValueOnce(old).mockResolvedValueOnce(next);
+    const player = createPlayer(ops);
+    await player.play('item-1', { startTicks: 0, subtitleIndex: 1 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await player.play('item-1', { startTicks: 0 });
+    pending.resolve(fakeResponse('', 403));
+    await flush();
+
+    expect(player.snapshot()).toMatchObject({ itemId: 'item-1', error: undefined, errorCode: undefined });
+    expect(fakeVideo.src).toBe(next.url);
+    expect(ops.release).toHaveBeenCalledExactlyOnceWith(old);
   });
 });
 
@@ -714,13 +1014,17 @@ describe('bounded fetch', () => {
 // ---------------------------------------------------------------------------
 
 describe('guarded HLS loader', () => {
-  const loaderConfig = {
-    loadPolicy: { maxTimeToFirstByteMs: 1000, maxLoadTimeMs: 8000, timeoutRetry: null, errorRetry: null },
-    maxRetry: 1,
-    timeout: 8000,
-    retryDelay: 1000,
-    maxRetryDelay: 8000,
-  };
+  it('redacts fetch failures and does not infer HTTP status from their text', async () => {
+    const Loader = makeGuardedLoader((url, init) => new Request(url, init), 'https://host.example');
+    const loader = new Loader({} as HlsConfig);
+    const url = 'https://host.example/segment.ts?api_key=redacted-token';
+    fetchMock.mockRejectedValue(new TypeError(`401 while fetching ${url}`));
+    const onError = vi.fn();
+
+    loader.load(loaderContext({ url }), loaderConfig, { onError, onSuccess: vi.fn(), onTimeout: vi.fn() });
+    await flush();
+    expect(onError).toHaveBeenCalledWith({ code: -2, text: 'media fetch failed' }, expect.anything(), null, expect.anything());
+  });
 
   it('rejects a foreign origin before calling mediaRequest or fetch', async () => {
     const mediaRequest = vi.fn();
@@ -823,12 +1127,13 @@ describe('guarded HLS loader', () => {
     expect((mediaRequest.mock.calls[1][1].headers as Record<string, string>).Range).toBe('bytes=0-2');
   });
 
-  it('treats a redirected response as fatal', async () => {
+  it('treats a redirected response as fatal, not as account expiry', async () => {
     const mediaRequest = vi.fn().mockImplementation((url: string, init: RequestInit) => new Request(url, init));
-    const Loader = makeGuardedLoader(mediaRequest, 'https://host.example');
+    const onAccessFailure = vi.fn();
+    const Loader = makeGuardedLoader(mediaRequest, 'https://host.example', onAccessFailure);
     const loader = new Loader({} as never);
 
-    fetchMock.mockResolvedValue(fakeResponse('redirected', 200, { redirected: true, url: 'https://evil.example/segment.ts' }));
+    fetchMock.mockResolvedValue(fakeResponse('redirected', 401, { redirected: true, url: 'https://evil.example/segment.ts' }));
 
     const onError = vi.fn();
     await new Promise<void>((resolve) => {
@@ -841,5 +1146,6 @@ describe('guarded HLS loader', () => {
     });
 
     expect(onError).toHaveBeenCalledWith(expect.objectContaining({ code: -1 }), expect.anything(), expect.anything(), expect.anything());
+    expect(onAccessFailure).not.toHaveBeenCalled();
   });
 });

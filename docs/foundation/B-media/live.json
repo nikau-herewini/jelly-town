@@ -1,0 +1,483 @@
+{
+  "protocol": "Checkpoint B real media",
+  "utc": "2026-12-07T02:10:47.008Z",
+  "status": "PASS",
+  "cases": {
+    "qualification": {
+      "status": "PASS"
+    },
+    "stock": {
+      "status": "PASS",
+      "engine": "firefox",
+      "browser": "159.0",
+      "restrictedReader": true,
+      "permittedFilms": [
+        "Direct",
+        "Encode",
+        "No Poster"
+      ],
+      "restrictedAbsent": true
+    },
+    "direct": {
+      "status": "PASS",
+      "initial": {
+        "restrictedReader": true,
+        "selectedOrdinal": 1,
+        "permittedFilms": 3,
+        "restrictedAbsent": true,
+        "decoded": {
+          "seconds": 30.02,
+          "frames": 721
+        },
+        "afterSeek": {
+          "seconds": 2.045,
+          "frames": 50
+        },
+        "playback": {
+          "method": "DirectPlay",
+          "tupleMatched": true,
+          "negotiations": 1,
+          "reports": [
+            {
+              "kind": "start",
+              "seconds": 0,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 5.219,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 10.266,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 15.313,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 20.36,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 25.407,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 90,
+              "paused": true,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 90,
+              "paused": true,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 90.45,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "stop",
+              "seconds": 92.077,
+              "paused": null,
+              "status": 204
+            }
+          ],
+          "directResponses": 1,
+          "playlistResponses": 0,
+          "uniqueSegments": 0,
+          "stopSeconds": 92.077
+        },
+        "audit": {
+          "external": 0,
+          "unexpectedRequest": 0,
+          "unexpectedStatic": 0,
+          "rendererRequests": 0,
+          "staticResponses": 5,
+          "indexResponses": 1,
+          "sockets": 0,
+          "redirects": 0,
+          "webglOrWebgpuAttempts": 0,
+          "storageCalls": 5,
+          "unexpectedStorageCalls": 0,
+          "diagnostics": 0,
+          "stores": {
+            "local": 0,
+            "session": 0,
+            "idb": 0,
+            "cache": 0,
+            "sw": 0,
+            "opfs": 0
+          },
+          "cookies": 0,
+          "status": "PASS"
+        }
+      },
+      "stockSavedSeconds": 92.077,
+      "reopened": {
+        "restrictedReader": true,
+        "selectedOrdinal": 1,
+        "permittedFilms": 3,
+        "restrictedAbsent": true,
+        "resume": {
+          "stockSavedSeconds": 92.077,
+          "decodedSeconds": 92.095,
+          "deltaSeconds": 0.019
+        },
+        "decoded": {
+          "seconds": 3.034,
+          "frames": 75
+        },
+        "playback": {
+          "method": "DirectPlay",
+          "tupleMatched": true,
+          "negotiations": 1,
+          "reports": [
+            {
+              "kind": "start",
+              "seconds": 92.077,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 97.034,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "stop",
+              "seconds": 97.148,
+              "paused": null,
+              "status": 204
+            }
+          ],
+          "directResponses": 2,
+          "playlistResponses": 0,
+          "uniqueSegments": 0,
+          "stopSeconds": 97.148
+        },
+        "audit": {
+          "external": 0,
+          "unexpectedRequest": 0,
+          "unexpectedStatic": 0,
+          "rendererRequests": 0,
+          "staticResponses": 5,
+          "indexResponses": 1,
+          "sockets": 0,
+          "redirects": 0,
+          "webglOrWebgpuAttempts": 0,
+          "storageCalls": 5,
+          "unexpectedStorageCalls": 0,
+          "diagnostics": 0,
+          "stores": {
+            "local": 0,
+            "session": 0,
+            "idb": 0,
+            "cache": 0,
+            "sw": 0,
+            "opfs": 0
+          },
+          "cookies": 0,
+          "status": "PASS"
+        }
+      },
+      "stockResume": {
+        "savedSeconds": 97.148,
+        "decodedSeconds": 97.27,
+        "deltaSeconds": 0.122
+      }
+    },
+    "hls": {
+      "status": "PASS",
+      "initial": {
+        "restrictedReader": true,
+        "selectedOrdinal": 2,
+        "permittedFilms": 3,
+        "restrictedAbsent": true,
+        "decoded": {
+          "seconds": 30.051,
+          "frames": 720
+        },
+        "afterSeek": {
+          "seconds": 2.026,
+          "frames": 49
+        },
+        "playback": {
+          "method": "Transcode",
+          "tupleMatched": true,
+          "negotiations": 1,
+          "reports": [
+            {
+              "kind": "start",
+              "seconds": 0,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 4.952,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 9.999,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 15.046,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 20.092,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 25.139,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 90,
+              "paused": true,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 90,
+              "paused": true,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 90.19,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "stop",
+              "seconds": 92.057,
+              "paused": null,
+              "status": 204
+            }
+          ],
+          "directResponses": 0,
+          "playlistResponses": 2,
+          "uniqueSegments": 79,
+          "stopSeconds": 92.057
+        },
+        "audit": {
+          "external": 0,
+          "unexpectedRequest": 0,
+          "unexpectedStatic": 0,
+          "rendererRequests": 0,
+          "staticResponses": 6,
+          "indexResponses": 1,
+          "sockets": 0,
+          "redirects": 0,
+          "webglOrWebgpuAttempts": 0,
+          "storageCalls": 5,
+          "unexpectedStorageCalls": 0,
+          "diagnostics": 0,
+          "stores": {
+            "local": 0,
+            "session": 0,
+            "idb": 0,
+            "cache": 0,
+            "sw": 0,
+            "opfs": 0
+          },
+          "cookies": 0,
+          "status": "PASS"
+        }
+      },
+      "encoder": {
+        "newRecords": 1,
+        "originalMpeg2ToH264Hls": 1
+      },
+      "stockSavedSeconds": 92.057,
+      "reopened": {
+        "restrictedReader": true,
+        "selectedOrdinal": 2,
+        "permittedFilms": 3,
+        "restrictedAbsent": true,
+        "resume": {
+          "stockSavedSeconds": 92.057,
+          "decodedSeconds": 92.078,
+          "deltaSeconds": 0.021
+        },
+        "decoded": {
+          "seconds": 3.01,
+          "frames": 72
+        },
+        "playback": {
+          "method": "Transcode",
+          "tupleMatched": true,
+          "negotiations": 1,
+          "reports": [
+            {
+              "kind": "start",
+              "seconds": 92.057,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "progress",
+              "seconds": 97.029,
+              "paused": false,
+              "status": 204
+            },
+            {
+              "kind": "stop",
+              "seconds": 97.141,
+              "paused": null,
+              "status": 204
+            }
+          ],
+          "directResponses": 0,
+          "playlistResponses": 2,
+          "uniqueSegments": 52,
+          "stopSeconds": 97.141
+        },
+        "audit": {
+          "external": 0,
+          "unexpectedRequest": 0,
+          "unexpectedStatic": 0,
+          "rendererRequests": 0,
+          "staticResponses": 6,
+          "indexResponses": 1,
+          "sockets": 0,
+          "redirects": 0,
+          "webglOrWebgpuAttempts": 0,
+          "storageCalls": 5,
+          "unexpectedStorageCalls": 0,
+          "diagnostics": 0,
+          "stores": {
+            "local": 0,
+            "session": 0,
+            "idb": 0,
+            "cache": 0,
+            "sw": 0,
+            "opfs": 0
+          },
+          "cookies": 0,
+          "status": "PASS"
+        }
+      },
+      "stockResume": {
+        "savedSeconds": 97.141,
+        "decodedSeconds": 97.304,
+        "deltaSeconds": 0.163
+      }
+    },
+    "tracks": {
+      "status": "PASS",
+      "restrictedReader": true,
+      "selectedOrdinal": 2,
+      "permittedFilms": 3,
+      "restrictedAbsent": true,
+      "measurements": {
+        "stockSavedSeconds": 97.141,
+        "resumedSeconds": 97.162,
+        "defaultAudioHz": 439,
+        "selectedAudioHz": 879,
+        "audioBeforeSeconds": 98.601,
+        "audioAfterSeconds": 99.061,
+        "subtitleDecodedFrames": 13,
+        "cueIndex": 20,
+        "subtitleBeforeSeconds": 100.103,
+        "selectedCueSeconds": 100.799,
+        "offSeconds": 102.003,
+        "offDecodedFrames": 25,
+        "subtitlesOff": true,
+        "acceptedStarts": 4,
+        "acceptedReplacementStarts": 3,
+        "acceptedStops": 4,
+        "acceptedEncodingReleases": 4,
+        "acceptedSubtitleReads": 1,
+        "position": [
+          {
+            "startSeconds": 97.141,
+            "stopSeconds": 98.607
+          },
+          {
+            "startSeconds": 98.607,
+            "stopSeconds": 100.191
+          },
+          {
+            "startSeconds": 100.191,
+            "stopSeconds": 100.844
+          },
+          {
+            "startSeconds": 100.844,
+            "stopSeconds": 102.16
+          }
+        ]
+      },
+      "audit": {
+        "external": 0,
+        "unexpectedRequest": 0,
+        "unexpectedStatic": 0,
+        "rendererRequests": 0,
+        "staticResponses": 6,
+        "indexResponses": 1,
+        "sockets": 0,
+        "redirects": 0,
+        "webglOrWebgpuAttempts": 0,
+        "storageCalls": 5,
+        "unexpectedStorageCalls": 0,
+        "diagnostics": 0,
+        "stores": {
+          "local": 0,
+          "session": 0,
+          "idb": 0,
+          "cache": 0,
+          "sw": 0,
+          "opfs": 0
+        },
+        "cookies": 0,
+        "status": "PASS"
+      }
+    }
+  },
+  "build": {
+    "checkout": "3859732e9db7b7c78331c924fa4920a81fefb774",
+    "lockSha256": "4cba57464c7ddc02140896a91781c01a939abf91d63e1a13265a305068fd7e29",
+    "servedPayloadSha256": "623af00299ab99be238c24a46adaa62914fb257eb1e89de2de0bb8ce650c442e",
+    "inventorySha256": "1fe7b1348f923c1ea73a50d1e4d185a05b65a2afc541d8a41ef46e3676ed00f8",
+    "allowedStaticFiles": 6
+  },
+  "lab": {
+    "freshWizardAttested": true,
+    "ownedLoopback": true,
+    "server": "12.4.0",
+    "stockWeb": "12.4.0",
+    "pinnedManifestSha256": "c7a836773a019bf7c839d52beccbe69f388dab56c7734360c5548e12bce8c489",
+    "originalSignals": true
+  },
+  "chromium": "156.0.8078.108"
+}

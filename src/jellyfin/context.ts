@@ -14,3 +14,7 @@ export interface AdapterContext {
   deviceName: string;
   deviceIdFactory: () => string;
 }
+
+export interface VerifiedAdapterContext extends AdapterContext {
+  readonly serverId: string;
+}

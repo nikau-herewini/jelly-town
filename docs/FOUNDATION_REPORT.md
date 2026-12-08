@@ -1,8 +1,8 @@
-# Phase 4 foundation report | Checkpoint A
+# Phase 4 foundation report | Checkpoints A and B
 
-**F01 baseline established; Checkpoint A accepted.** The existing client, Workshop, interaction harness and benchmark build and pass their local checks at `96d7591`. The P06 static candidate matches the accepted seven-file payload byte for byte. This is a baseline for change, not validation of an integrated application. No production code, tests, dependencies or historical baselines were changed.
+**Checkpoint B accepted: the static movie directory and player.** `npm run build:client` emits the directory at `dist/client/index.html`. The verified account owns one native player across directory, details and fullscreen. There is no street in this payload. This is not an installed release.
 
-[Consolidation proposal](FOUNDATION_PLAN.md) · [F01 command results, inventories and receipt hashes](foundation/F01-baseline/run.json) · [Phase 3 evidence index](VALIDATION_REPORT.md)
+[Checkpoint B results](#checkpoint-b--the-media-client) · [B reproduction](foundation/B-media/REPRODUCE.md) · [accepted consolidation plan](FOUNDATION_PLAN.md) · [F01 baseline receipt](foundation/F01-baseline/run.json) · [Phase 3 evidence index](VALIDATION_REPORT.md)
 
 ## Workstream tracker
 
@@ -11,18 +11,57 @@ Implementation and validation below refer to **Phase 4**, not to the prototypes 
 | Workstream | Implementation | Validation | Review | Status |
 |---|---|---|---|---|
 | F01: audit and consolidation plan | Audit, ownership decisions and baseline recorded | Non-live replay below; export reconciled | A accepted | Complete |
-| F02: production shell and build boundaries | Proposed: evolve P06 entry | New static payload not tested | B pending | Not started |
-| F03: session and Jellyfin integration | Proposed: consolidate existing account scope | Integrated restore/switch/denial not tested | B pending | Not started |
-| F04: DOM directory and playback | Proposed: paged catalogue, one native player | Integrated media round trip not tested | B pending | Not started |
+| F02: production shell and build boundaries | P06-derived production index; separate P01/P06 targets | Static inventory, eager/lazy graphs, root and prefix fixtures, original P06 byte control | B accepted | Complete |
+| F03: session and Jellyfin integration | Shared account lifetime, verified identity, abortable auth and revision-scoped media authority | Restore, switch, late success/denial, role recheck and real restricted membership | B accepted | Complete |
+| F04: DOM directory and playback | Paged directory, poster window, hash details, single native player | Built browser cases and private media trials below | B accepted | Complete |
 | F05: optional world | Proposed: lazy street view of the same catalogue | Integrated enter/play/return/loss not tested | C pending | Not started |
 | F06: generation and layout boundaries | Proposed: retain families, isolate replaceable planner | No new planner or extraction tested | C pending | Not started |
 | F07: Workshop | Proposed: retain internal previews against shared rules | Baseline only; post-integration parity not tested | C pending | Not started |
-| F08: automated engineering checks | Proposed: wired unit, graph, build and browser checks | No CI workflow at intake | D pending | Not started |
-| F09: foundation quality and accessibility checks | Proposed: storage, permission, keyboard, focus, speech and reduced-motion checks | No integrated or human results | D pending | Not started |
+| F08: automated engineering checks | Wired unit/browser and emitted graph checks extended for B | Local commands below; no hosted CI workflow yet | D pending | In progress |
+| F09: foundation quality and accessibility checks | B storage, permission, focus return and no-renderer checks | Automated, not human keyboard, speech or motion-comfort qualification | D pending | In progress |
 | F10: hardware benchmark workflow | Existing diagnostic identified; no new workflow | Physical Eco blocked; Balanced not tested | D pending | Not started |
-| F11: documentation and readiness | Initial plan/report only | Final install, documentation and export not tested | E pending | Not started |
+| F11: documentation and readiness | Plan, B build recipe and receipts | Final install, documentation and export not tested | E pending | Not started |
 
-## Baseline and reproduction
+## Checkpoint B | The media client
+
+**What is ready:** sign in, page through permitted films, open details, play or resume, change tracks, use fullscreen and return to browsing without walking. The client reuses the SDK adapter and native player. Default login is in RAM; the opt-in record contains only `deviceId`, `serverId` and `token`. A world, official web client and diagnostic assets are not in the payload.
+
+**Tested revision:** `3859732e9db7b7c78331c924fa4920a81fefb774`, not the later evidence-only commit. [Commands, file hashes and retry history](foundation/B-media/run.json) · [emitted module graph](foundation/B-media/client-build.json) · [live measurements](foundation/B-media/live.json) · [historical control replay](foundation/B-media/regressions.json). The [gate definitions](foundation/B-media/CHECKS.md) were committed before implementation.
+
+| Gate | Evidence and result |
+|---|---|
+| B1: static entry and build separation | **PASS.** Seven files, 1,089,700 bytes. The detached checkout built the same index, scripts, CSS, notices and module inventory twice. They also matched the separate live-test build. Three eager scripts (entry, SDK transport, runtime); one lazy HLS script. No world modules in either graph. Negative in-memory builds importing the planner eagerly or lazily both failed as required. Root and `/family/web/` mounts exercised with HTTP fixtures. The prefixed production admin shortcut rechecked `Users/Me`; demotion blocked the shortcut. The dashboard page in that test was a fixture, not an installed dashboard. |
+| B2: account and directory | **PASS on the tested cases.** The 33-film fixture displayed 24 rows, then nine, with at most four poster requests in flight. A short or duplicate page advances by consumed server rows, not distinct films. Empty is distinct from a malformed response. Same-ID metadata and artwork refresh, changed counts, slow/offline/denied states, failed image decode, focus return, and late old-account page/poster success and failure were checked. An unchanged old login record can be removed; a different record written while verification was pending survived. |
+| B3: playback ownership | **PASS.** In the built root fixture a non-first movie decoded from a local reel. Back, another movie's details and fullscreen retained the same native element and play session. Track replacement reported the old stop before the new start. A held stop finished on the old binding even after a new login. In the prefixed fixture a pre-playing manifest 401 expired the account, 403 removed the denied film and 503 did neither. Real decoding and track evidence are separate below. |
+| B4: Decision 00 | **PASS for these paths.** The opt-in/reload/logout fixture observed only auth-key get/set/remove calls and the three allowed fields; no residue after logout. Each of the five real application contexts observed five allowed storage calls, zero other storage calls, zero residual local/session/IndexedDB/cache/service-worker/OPFS entries and zero cookies after logout. Each saw zero external requests, renderer requests and WebGL/WebGPU attempts. These probes do not qualify untested APIs or the separate official client. |
+| B5: real pairing | **PASS on Jellyfin server/web 12.4.0**, Chromium `156.0.8078.108` (Jelly Town), Firefox `159.0` (stock). The private qualified lab retained its original path, pristine stock entry and original synthetic signals. Reader B matched the same three permitted films in both clients; the restricted film and admin shortcut were absent. The observer served only the emitted static entry/assets in application contexts. The API, images, media, reporting and stock browser used the actual server. **No webroot was installed or replaced.** |
+
+**Directory limits are intentional.** Filtering covers the current page, not all permitted movies. The DOM and artwork window are bounded; visited movie metadata can grow in RAM for the duration of a visit. Jellyfin does not give this client a transactional paged snapshot. An explicit refresh or detected incompatible page revokes the projection and its playback before rebuilding it. Ordinary page and details navigation do not stop the player. Cancelling a watched change prevents a stale UI update; it cannot undo a write Jellyfin already received.
+
+### Real playback results
+
+| Film and delivery | Initial decoded playback at 1x | Fresh app resume delta from stock-saved stop | Independent stock decode delta from the second app stop |
+|---|---:|---:|---:|
+| Direct, native MP4 | 721 frames / 30.020 s | 0.019 s | 0.122 s |
+| Encode, second film, actual transcoded HLS | 720 frames / 30.051 s | 0.021 s | 0.163 s |
+
+Both cases sought into the resume window and reported matching start, progress and stop for the same item, source and play session. Stock confirmed the saved positions and decoded within the predeclared 5 s tolerance. One new server encoder record corroborated MPEG-2 to H.264/libx264 HLS, independently of the playlist and segments.
+
+A fifth live case resumed Encode at 97.162 s (stock saved 97.141 s). Decoded audio changed from **439 to 879 Hz** on the 440/880 Hz signals. At 100.799 s the showing track had timed synthetic cue 20. After Off, the video reached 102.003 s with no showing track. Four accepted starts, four matching stops and four accepted encoder releases preceded logout. No live screenshot, delivery URL, raw log, credential or private identifier is part of these receipts. The guarded stop closed the listener after the run.
+
+### Regression checks, review images and limits
+
+- Frozen install, dependency tree and strict types passed. **248/248 units** in 12 files; **38/38 built browser tests** (24 existing diagnostics plus 14 production cases). No dependency or lockfile change. Vite still warns that the lazy HLS chunk exceeds 500 kB. There is no hosted CI result or configured lint command.
+- Both current P06 diagnostic modes built. A separate rebuild of the pinned historical P06 source matched its original seven-file tree SHA-256, `3ccb708d688444059f9be54fa51ff63a89cb99f62668c0ffa133346b9ca2f8ae`. The **new** seven-file tree is `6f3a43933d609a85267144c3617abddd5a67a0701955788b71ee727444353dd8`. `live.json` hashes only the six routable files (not notices); `client-build.json` inventories JavaScript. These are different digest domains.
+- P02 retained 100 descriptors, two resource cycles, 201 exact gallery JPEGs and ten sheets. The P03 street Workshop **build** and graph checks passed. P05's 16 fixture cases and its separate phone/keyboard review passed; its fixture still deliberately refuses a non-first negotiation, and its review plays a **local reel**. B did not rerun the P03 survey, P04 benchmark or real P05/P06 installed trials. No historical baseline was changed.
+- **Retry history:** an early combined regression run hit a busy preview port; the clean sequential run passed. Three earlier live attempts qualified the lab but blocked stock in Chromium: the final diagnostic identified an external HTTPS attempt. Firefox stock then matched the catalogue, but both independent stock decode/resume checks timed out. Binding the already pinned lab FFmpeg libraries to the test Firefox process enabled H.264. A pre-final build then passed the four original cases. Only the final byte-bound five-case run supplies the figures above. No destination guard was relaxed to admit an external fetch.
+- [Directory](foundation/B-media/directory.jpg), [non-first movie details](foundation/B-media/details.jpg) and [390 x 844 directory](foundation/B-media/narrow.jpg): the real emitted app rendered with **synthetic HTTP and poster art**, no playback and no graphics context. [Capture receipt](foundation/B-media/capture.json). They show the media fallback, not a real library or a physical phone.
+
+**Checkpoint B decision:** the reviewer replied "LGTM" to [PR #9](https://github.com/nikau-herewini/jelly-town/pull/9) as presented at `050ac80`. This accepts F02-F04 with the evidence and limits above. It does not qualify installation, rollback or upgrade of these bytes, a compatibility matrix, redistribution, physical Eco/Balanced, human keyboard-only use, a named screen reader or motion comfort. The optional street is a separate checkpoint.
+
+## Checkpoint A | Baseline and reproduction
+
+At `96d7591`, the existing prototypes passed their local checks and the P06 candidate matched the accepted seven-file payload. Checkpoint A changed no product code, tests, dependencies or historical baselines. [PR #8](https://github.com/nikau-herewini/jelly-town/pull/8) merged the accepted audit and sequence. The following baseline commands refer to that pinned revision, not to the new entry layout.
 
 - **Source:** clean `main = origin/main = 96d75918991dee085dd4bbf4f7d7ecf37f5bb623` at intake; tree `6e62deaeb6177f4bd3b49fc4ccd4ffa53bf79336`. No staged, unstaged or untracked non-ignored paths. A fresh detached worktree at that revision remained clean after testing. Generated outputs stayed separate from the original evidence.
 - **Export comparison:** `jelly-town-phase-3-validation.zip`, SHA-256 `ec6ec7f430bc2adb9c182298c985c8557b02a9342a916dcc940004288f172d9b`. Compared archive members with `git ls-tree`/Git blobs, including seven executable files. All 545 matched; all 653 entries of `SHA256SUMS` verified. Of 654 archive files, 109 are export-only. The completion summary, acceptance matrix and technical handoff describe the same historical evidence; they do not supply new implementation or close the hardware gate.
@@ -85,7 +124,7 @@ This was a one-off observation, **not** an extra Playwright suite. It used the l
 
 | Evidence | What it supports | What remains open |
 |---|---|---|
-| [P01 restricted round trip](validation/P01-jellyfin/RESULTS.md), [P05 presentation](validation/P05-interaction/RESULTS.md) | On Jellyfin `12.4.0` and the named Chromium, restricted membership matched stock. Native MP4 and actual transcoded HLS advanced for 30 s in P01; stock resume was within 5 s. P05 preserved the native video and play session through fullscreen and WebGL loss. | No configured disposable `P01_LAB` at F01. Requalify the integrated production entry on restricted accounts; verify selected tracks, real frames, stopped/progress and stock resume, not only successful requests. |
+| [P01 restricted round trip](validation/P01-jellyfin/RESULTS.md), [P05 presentation](validation/P05-interaction/RESULTS.md) | On Jellyfin `12.4.0` and the named Chromium, restricted membership matched stock. Native MP4 and actual transcoded HLS advanced for 30 s in P01; stock resume was within 5 s. P05 preserved the native video and play session through fullscreen and WebGL loss. | There was no configured disposable lab at F01. B now has an independent restricted media/track replay above, not a fresh installed deployment or integrated-world run. |
 | [P06 installed matrix](validation/P06-deployment/RESULTS.md) | Root and `/family/web/`, independent official login/logout, web rollback and same-pin reapply (32/32); stable-path `12.2.0` to `12.4.0` forward migration (17/17). | No fresh installation or upgrade at F01. Relocation lost three library IDs, including in a same-version control. Do not treat a working dashboard as successful state preservation. Broader versions, Docker packaging and public redistribution remain unqualified. |
 | [P02 gallery review](validation/P02-buildings/REVIEW.md), [P03 street review](validation/P03-streets/REVIEW.md), [P05 interaction review](validation/P05-interaction/REVIEW.md) | Historical overall visual approvals. Five families and 15 recipes produced 98 mass/roof signatures; deterministic reconstruction does not guarantee address permanence, variety for every library or final cozy quality. | No new human visual verdict, keyboard-only, named screen-reader or motion-comfort run. Automated focus and AX checks are not these tests. |
 | [P04 original results](validation/P04-world/RESULTS.md), [reference procedure](validation/P04-world/REPRODUCE.md) | The synthetic world bounds local work. Historical first-capture p95 was 108.7-128.5 ms on SwiftShader. The directory and lightweight plan still grow. | **Physical Eco BLOCKED; Balanced NOT TESTED.** No verified foreground physical integrated GPU here. Prepare the same workload for a device operator; record actual adapter, power, density and conditions. No general 20,000-film performance claim. |

@@ -12,8 +12,8 @@ import {
   type ReportKind,
   type Track,
 } from '../media/contracts';
-import { attachHls, type HlsLike } from './hls';
-import { loadSubtitleCues, type SubtitleCue } from './subtitles';
+import { createHls, type HlsLike } from './hls';
+import { loadSubtitleCues, SubtitleAccessError, type SubtitleCue } from './subtitles';
 
 const PROGRESS_THROTTLE_MS = 5000;
 
@@ -46,8 +46,8 @@ type PlayerSnapshot = Readonly<{
 
 export type { PlayerSnapshot };
 
-type ReportOutcome = { failed: boolean; invalid: boolean };
-type ReleaseOutcome = { failed: boolean; invalid: boolean };
+type AccessFailure = 'invalid' | 'denied';
+type Outcome = 'ok' | 'failed' | AccessFailure;
 
 function describeMediaError(error: MediaError | null): string {
   if (!error) return 'Playback failed.';
@@ -80,10 +80,6 @@ function describeSetupError(error: unknown): string {
   return 'Playback could not start.';
 }
 
-function isInvalidSession(error: unknown): boolean {
-  return error instanceof ContractMediaError && error.code === 'invalid';
-}
-
 function isAbortError(error: unknown): boolean {
   return (error as { name?: string } | null | undefined)?.name === 'AbortError';
 }
@@ -99,11 +95,16 @@ export function createPlayer(ops: MediaOps): Player {
 
   let current: Session | null = null;
   let epoch = 0;
+  // A stop cancels negotiations, but only a new play supersedes teardown publication.
+  let playRevision = 0;
   let error: string | undefined;
   let errorCode: ContractMediaError['code'] | undefined;
   let reportError: string | undefined;
   let playController: AbortController | null = null;
   let subtitleTrack: TextTrack | null = null;
+  // Work stays bound to this player's account even after `current` is cleared.
+  let teardown: Promise<void> | undefined;
+  const negotiations = new Set<Promise<Session | null>>();
 
   const listeners = new Set<() => void>();
 
@@ -114,6 +115,17 @@ export function createPlayer(ops: MediaOps): Player {
   function setError(message: string, code?: ContractMediaError['code']): void {
     error = message;
     errorCode = code;
+  }
+
+  function setAccessError(code: AccessFailure): void {
+    reportError = undefined;
+    setError(code === 'invalid' ? 'Playback session ended. Sign in again.' : 'Playback is not permitted.', code);
+  }
+
+  function clearErrors(): void {
+    error = undefined;
+    errorCode = undefined;
+    reportError = undefined;
   }
 
   // Serialised best-effort report queue: start/progress/stop stay ordered and a
@@ -127,57 +139,37 @@ export function createPlayer(ops: MediaOps): Player {
     return run;
   }
 
-  async function sendReport(session: Session, kind: ReportKind, ticks: number, paused: boolean): Promise<ReportOutcome> {
+  function sendReport(session: Session, kind: ReportKind, ticks: number, paused: boolean): Promise<Outcome> {
     return enqueue(async () => {
       try {
         await ops.report(session.plan, kind, ticks, paused);
-        return { failed: false, invalid: false };
+        return 'ok';
       } catch (reportFailure) {
-        return { failed: true, invalid: isInvalidSession(reportFailure) };
+        const code = errorCodeOf(reportFailure);
+        return code === 'invalid' || code === 'denied' ? code : 'failed';
       }
     });
   }
 
-  async function sendRelease(session: Session): Promise<ReleaseOutcome> {
-    return releasePlan(session.plan);
-  }
-
-  async function releasePlan(plan: Plan): Promise<ReleaseOutcome> {
+  function releasePlan(plan: Plan): Promise<Outcome> {
     return enqueue(async () => {
       try {
         await ops.release(plan);
-        return { failed: false, invalid: false };
+        return 'ok';
       } catch (releaseFailure) {
-        return { failed: true, invalid: isInvalidSession(releaseFailure) };
+        return errorCodeOf(releaseFailure) === 'invalid' ? 'invalid' : 'failed';
       }
     });
   }
 
-  function handleReportOutcome(session: Session, outcome: ReportOutcome): void {
-    if (outcome.invalid) {
-      reportError = undefined;
-      setError('Playback session ended. Sign in again.', 'invalid');
-      notify();
-      if (current === session) {
-        void endSession(session);
-      }
+  function handleReportOutcome(session: Session, outcome: Outcome): void {
+    if (current !== session) return;
+    if (outcome === 'invalid' || outcome === 'denied') {
+      setAccessError(outcome);
+      void endSession(session);
       return;
     }
-    if (outcome.failed) {
-      reportError = 'Playback progress could not be reported.';
-    } else {
-      reportError = undefined;
-    }
-    notify();
-  }
-
-  function handleReleaseOutcome(outcome: ReleaseOutcome): void {
-    if (outcome.invalid) {
-      reportError = undefined;
-      setError('Playback session ended. Sign in again.', 'invalid');
-    } else if (outcome.failed) {
-      reportError = 'Playback resources could not be released.';
-    }
+    reportError = outcome === 'failed' ? 'Playback progress could not be reported.' : undefined;
     notify();
   }
 
@@ -189,7 +181,7 @@ export function createPlayer(ops: MediaOps): Player {
     return session.lastTicks;
   }
 
-  function report(session: Session, kind: ReportKind, paused: boolean): Promise<ReportOutcome> {
+  function report(session: Session, kind: ReportKind, paused: boolean): Promise<Outcome> {
     const ticks = absoluteTicks(session);
     session.lastTicks = ticks;
     return sendReport(session, kind, ticks, paused);
@@ -258,18 +250,17 @@ export function createPlayer(ops: MediaOps): Player {
       const cues = await loadSubtitleCues(session.plan, allowedOrigin, session.controller.signal);
       if (current !== session || session.disposed) return;
       await showSubtitles(session, cues, choice);
-    } catch {
-      // Subtitles are optional. Failures (unsafe, oversize, network) are closed.
+    } catch (subtitleFailure) {
+      // Missing or unreadable subtitles are optional. Only a confirmed access
+      // failure for the current playback can end the session.
+      if (current !== session || session.disposed || !(subtitleFailure instanceof SubtitleAccessError)) return;
+      setAccessError(subtitleFailure.code);
+      void endSession(session);
     }
   }
 
-  async function disposeSession(session: Session): Promise<void> {
-    if (session.disposed) return;
+  function detachSession(session: Session): void {
     session.disposed = true;
-
-    const finalTicks = absoluteTicks(session);
-    const finalPaused = Boolean(video.paused);
-
     for (const [name, fn] of session.listeners) {
       video.removeEventListener(name, fn);
     }
@@ -296,20 +287,37 @@ export function createPlayer(ops: MediaOps): Player {
     } catch {
       // Ignore: the element is being released.
     }
-
-    if (session.started) {
-      const outcome = await sendReport(session, 'stop', finalTicks, finalPaused);
-      handleReportOutcome(session, outcome);
-    }
-    const releaseOutcome = await sendRelease(session);
-    handleReleaseOutcome(releaseOutcome);
   }
 
-  async function endSession(session: Session): Promise<void> {
-    if (current !== session) return;
+  function endSession(session: Session, publishOutcome = true): Promise<void> | undefined {
+    if (current !== session) return teardown;
     current = null;
-    await disposeSession(session);
+    const endingRevision = playRevision;
+    const stopped = session.started
+      ? sendReport(session, 'stop', absoluteTicks(session), Boolean(video.paused))
+      : undefined;
+    const released = releasePlan(session.plan);
+    const pending = Promise.all([stopped, released]).then(([stopOutcome, releaseOutcome]) => {
+      if (!publishOutcome || endingRevision !== playRevision) return;
+      const accessFailure = stopOutcome === 'denied' || stopOutcome === 'invalid' ? stopOutcome
+        : releaseOutcome === 'invalid' ? releaseOutcome : undefined;
+      if (accessFailure) {
+        // Cleanup must not replace an access failure already reported for this item.
+        if (errorCode !== 'denied' && errorCode !== 'invalid') setAccessError(accessFailure);
+      } else if (releaseOutcome === 'failed') {
+        reportError = 'Playback resources could not be released.';
+      } else {
+        reportError = stopOutcome === 'failed' ? 'Playback progress could not be reported.' : undefined;
+      }
+      notify();
+    }).finally(() => {
+      if (teardown === pending) teardown = undefined;
+    });
+    // Publish the barrier before teardown or notification can call back into stop().
+    teardown = pending;
+    detachSession(session);
     notify();
+    return pending;
   }
 
   function wire(session: Session, choice: Choice): void {
@@ -384,25 +392,32 @@ export function createPlayer(ops: MediaOps): Player {
   async function beginPlayback(session: Session, choice: Choice): Promise<void> {
     try {
       if (session.plan.method === 'Transcode') {
-        const hls = await attachHls(
-          video,
+        const hls = await createHls(
           session.plan,
-          (message) => {
+          ({ message, code }) => {
             if (current !== session || session.disposed) return;
-            setError(message);
+            setError(message, code);
             void endSession(session);
           },
           () => current === session && !session.disposed,
         );
-        // Ownership was lost while the hls.js chunk loaded; nothing was attached.
         if (hls === null) return;
+        if (current !== session) {
+          hls.destroy(); // The instance has not touched the shared element.
+          return;
+        }
+        // Record ownership before attach/load, which can emit an error synchronously.
         session.hls = hls;
+        hls.attachMedia(video);
+        if (current !== session) return;
+        hls.loadSource(session.plan.url);
       } else if (session.plan.method === 'DirectPlay') {
         video.src = session.plan.url;
       } else {
         throw new ContractMediaError('unsupported');
       }
 
+      if (current !== session) return;
       void loadSubtitles(session, choice);
 
       const playPromise = video.play();
@@ -426,75 +441,83 @@ export function createPlayer(ops: MediaOps): Player {
   }
 
   async function play(id: string, choice: Choice): Promise<void> {
+    playRevision += 1;
     const myEpoch = ++epoch;
-    playController?.abort();
+    const oldController = playController;
     const controller = new AbortController();
     playController = controller;
-    error = undefined;
-    errorCode = undefined;
-    reportError = undefined;
+    clearErrors();
 
-    const old = current;
-    if (old) {
-      current = null;
-      await disposeSession(old);
-    }
-    // Fresh snapshot for the new session; old-session outcomes already flushed.
-    error = undefined;
-    errorCode = undefined;
-    reportError = undefined;
+    const ending = current ? endSession(current, false) : teardown;
+    oldController?.abort();
+    if (ending) await ending;
+    if (myEpoch !== epoch) return;
 
-    let plan: Plan;
-    try {
-      plan = await ops.negotiate(id, choice, controller.signal);
-    } catch (negotiateError) {
-      if (myEpoch !== epoch) return;
+    // Register work before calling the adapter. A canceled negotiation may still
+    // return a plan, which must be released before the account can log out.
+    const negotiation = Promise.resolve().then(async (): Promise<Session | null> => {
+      if (controller.signal.aborted) return null;
+      let plan: Plan;
+      try {
+        plan = await ops.negotiate(id, choice, controller.signal);
+      } catch (negotiateError) {
+        if (myEpoch !== epoch) return null;
+        playController = null;
+        setError(describeSetupError(negotiateError), errorCodeOf(negotiateError));
+        notify();
+        throw negotiateError;
+      }
+
+      if (myEpoch !== epoch) {
+        await releasePlan(plan);
+        return null;
+      }
+
+      const session: Session = {
+        plan,
+        itemId: id,
+        method: plan.method,
+        tracks: plan.tracks ?? [],
+        started: false,
+        lastTicks: plan.timelineOriginTicks,
+        lastProgressMs: 0,
+        hls: null,
+        controller,
+        listeners: [],
+        disposed: false,
+      };
+      current = session;
       playController = null;
-      setError(describeSetupError(negotiateError), errorCodeOf(negotiateError));
-      notify();
-      throw negotiateError;
+      return session;
+    });
+    negotiations.add(negotiation);
+    let session: Session | null;
+    try {
+      session = await negotiation;
+    } finally {
+      negotiations.delete(negotiation);
     }
-
-    if (myEpoch !== epoch || controller.signal.aborted) {
-      // The plan was never played; release it best-effort without touching the
-      // new session's snapshot.
-      await releasePlan(plan);
-      return;
-    }
-
-    const session: Session = {
-      plan,
-      itemId: id,
-      method: plan.method,
-      tracks: plan.tracks ?? [],
-      started: false,
-      lastTicks: plan.timelineOriginTicks,
-      lastProgressMs: 0,
-      hls: null,
-      controller,
-      listeners: [],
-      disposed: false,
-    };
-    current = session;
-    playController = null;
-    notify();
+    if (!session || current !== session) return;
     wire(session, choice);
-    await beginPlayback(session, choice);
+    notify();
+    if (current === session) await beginPlayback(session, choice);
   }
 
   async function stop(): Promise<void> {
     epoch += 1;
-    playController?.abort();
+    const pending: Promise<unknown>[] = [...negotiations];
+    const controller = playController;
     playController = null;
     const session = current;
-    current = null;
-    error = undefined;
-    errorCode = undefined;
-    reportError = undefined;
-    if (session) {
-      await disposeSession(session);
-    }
-    notify();
+    // A caller can join teardown after a native ended event. Keep its access result
+    // available even if it was published before the caller reached this barrier.
+    const retainsAccessError = !session && (errorCode === 'denied' || errorCode === 'invalid');
+    if (!retainsAccessError) clearErrors();
+    const ending = session ? endSession(session) : teardown;
+    if (ending) pending.push(ending);
+    controller?.abort();
+    if (!session && !retainsAccessError) notify();
+    await Promise.allSettled(pending);
   }
 
   const player: Player = {

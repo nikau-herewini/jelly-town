@@ -346,6 +346,18 @@ button.ghost {
   color: var(--muted);
 }
 
+/* The directory is a small programme, not a wall of decoded full-size posters. */
+.programme {
+  border-top: 1px solid var(--wood);
+  padding: 1.25rem 0 0.25rem;
+}
+.programme h1, .programme-screen .details h2 { font: bold 1.8rem Georgia, serif; }
+.eyebrow { color: var(--gold); letter-spacing: .1em; text-transform: uppercase; font-size: .75rem; }
+.programme-screen .movie-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 1rem; }
+.programme-screen .movie-row .poster { width: 74px; height: 111px; }
+.programme-screen .movie-meta, .programme-screen .details-body, .theatre h2 { min-width: 0; overflow-wrap: anywhere; }
+.theatre:fullscreen { border: 0; background: #111; overflow: auto; }
+.theatre:fullscreen video { max-height: 75vh; }
 @media (max-width: 480px) {
   .poster {
     width: 90px;

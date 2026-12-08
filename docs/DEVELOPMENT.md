@@ -2,9 +2,9 @@
 
 Design for a small team working on one polished movie street. [AGENTS.md](../AGENTS.md), [PRD §2](../PRD.md), the [current roadmap](ROADMAP.md) and the [technical decision log](TECHNICAL_DECISIONS.md) are the starting points. Do not scaffold a future milestone or invent a production service to make a local task easier.
 
-## Planned local workflow
+## Local workflow
 
-There is no application scaffold, lockfile or verified build command in Phase 2. The following is the intended sequence **after implementation is authorised**:
+For the current `build:client`, `build:p01`, type, unit and browser commands see [the media checkpoint recipe](foundation/B-media/REPRODUCE.md). The following are the Phase 2 workflow principles:
 
 1. Use the pinned build-time Node/tool versions and a frozen dependency lockfile. Install development dependencies locally; no package registry, dev server or Node runtime is required by the installed Jelly Town client.
 2. Choose the entry for the task: `apps/workshop/` for synthetic generator fixtures and visual review; `apps/client/` for the production shell, SDK adapter and accessible media flows. One private package shares source directly. Do not copy generator code into either entry. The future Demo Town entry has separate licensed fixtures; do not add it for P0.

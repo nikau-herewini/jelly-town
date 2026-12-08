@@ -15,24 +15,40 @@ function practiceVisit(): Visit {
   const life = new AbortController();
   const url = new URL(clip, location.href).href;
   let sequence = 0;
-  const check = (signal: AbortSignal) => { life.signal.throwIfAborted(); signal.throwIfAborted(); };
+  let revision = 0;
+  const listed = new Set<string>();
+  const denied = new Set<string>();
+  const check = (signal?: AbortSignal) => { life.signal.throwIfAborted(); signal?.throwIfAborted(); };
+  const checkItem = (id: string) => {
+    check();
+    if (!listed.has(id)) throw new MediaError('denied');
+  };
   const session: Session = {
     name: 'Local practice',
+    serverId: 'local-review',
     isAdministrator: false,
     async verifyAdministrator(signal) { check(signal); return false; },
     async page(start, limit, signal) {
       check(signal);
-      return { items: rows.slice(start, start + limit), total: rows.length };
+      const slice = rows.slice(start, start + limit);
+      const items = slice.filter(row => !denied.has(row.id));
+      for (const row of items) listed.add(row.id);
+      return { items, total: rows.length, consumed: slice.length };
     },
-    async poster(_id, signal) { check(signal); throw new MediaError('denied'); },
-    async setWatched() { life.signal.throwIfAborted(); },
+    resetCatalogue() { revision += 1; listed.clear(); denied.clear(); },
+    denyItem(id) { listed.delete(id); denied.add(id); },
+    async poster(id, signal) { check(signal); checkItem(id); throw new MediaError('unsupported'); },
+    async setWatched(id) { checkItem(id); },
     async negotiate(id, _choice, signal) {
       check(signal);
-      if (!rows.some(row => row.id === id)) throw new MediaError('denied');
+      checkItem(id);
+      const planRevision = revision;
       return {
         itemId: id, sourceId: 'leader', playSessionId: `practice-${++sequence}`, method: 'DirectPlay',
         url, tracks: [], timelineOriginTicks: 0,
         mediaRequest(source, init) {
+          checkItem(id);
+          if (planRevision !== revision) throw new MediaError('denied');
           if (source !== url) throw new MediaError('unsafe');
           return new Request(source, { ...init, credentials: 'omit', redirect: 'error' });
         },
@@ -44,7 +60,7 @@ function practiceVisit(): Visit {
     async logout() { life.abort(); return true; },
     invalidate() { life.abort(); },
   };
-  return { life, session, serverId: 'local-review', player: createPlayer(session) };
+  return { life, session, serverId: session.serverId, player: createPlayer(session) };
 }
 
 export function mountPractice(element: HTMLElement, end: () => void) {

@@ -1,6 +1,6 @@
 # Testing and evidence strategy
 
-T18 defines two tracks: automated regression checks and release evidence on named installations/devices. This is a design, **not a list of passing tests**. [Product acceptance criteria](ACCEPTANCE_CRITERIA.md) identify required behaviour; [P01-P06](VALIDATION_PLAN.md) specify the experiments. No test harness or production dependencies are installed in Phase 2.
+T18 defines two tracks: automated regression checks and release evidence on named installations/devices. This is a design, **not a list of passing tests**. [Product acceptance criteria](ACCEPTANCE_CRITERIA.md) identify required behaviour; [P01-P06](VALIDATION_PLAN.md) specify the experiments. For the implemented media entry, see the [current commands and evidence boundaries](foundation/B-media/REPRODUCE.md) and [foundation results](FOUNDATION_REPORT.md).
 
 ## Test layers
 
